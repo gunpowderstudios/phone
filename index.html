@@ -99,6 +99,7 @@
   header { position: fixed; left: 24px; top: 20px; pointer-events: none; }
   h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
   header p { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
+  header p.strap { font-size: 15px; font-weight: 600; font-style: italic; color: var(--ink); margin-top: 2px; }
   #hint { position: fixed; left: 24px; bottom: 14px; font-size: 12px; color: var(--mute); pointer-events: none; }
   footer { position: fixed; right: 24px; bottom: 14px; font-size: 12px; color: var(--mute); }
   footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
@@ -148,7 +149,7 @@
 </head>
 <body>
 <div id="gate"><form id="gateForm" autocomplete="off">
-  <h2>The Monk Phone</h2><p>Enter the password to view the model</p>
+  <h2>The Monk Phone</h2><p><em>Time to break the habit.</em></p><p>Enter the password to view the model</p>
   <input id="gatePw" type="password" autocomplete="off" aria-label="Password" autofocus>
   <button type="submit">Enter</button><p id="gateErr"></p>
 </form></div>
@@ -174,6 +175,7 @@
 <div id="pintags"></div>
 <header>
   <h1 id="title">The Monk Phone</h1>
+  <p class="strap">Time to break the habit.</p>
   <p>Open-source e-ink 3D printed phone - concept model</p>
 </header>
 <div id="ver"></div>
