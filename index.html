@@ -120,6 +120,8 @@
   #tabs .tab.on { background: var(--ink); color: #fff; }
   #blurb { position: fixed; left: 50%; top: 62px; transform: translateX(-50%); font-size: 12px; color: var(--mute); pointer-events: none; white-space: nowrap; }
   header { position: fixed; left: 24px; top: 20px; pointer-events: none; }
+  header h1, header p { pointer-events: auto; user-select: text; -webkit-user-select: text; cursor: text; width: fit-content; }
+  #partsPanel header h1, #partsPanel header p, #wirePanel header h1, #wirePanel header p { width: auto; cursor: auto; }
   h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
   header p { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
   header p.about { max-width: 330px; margin-top: 10px; font-size: 12.5px; line-height: 1.45; }
