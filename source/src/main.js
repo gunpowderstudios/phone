@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.30';
+const VERSION = 'v2.31';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -2453,7 +2453,24 @@ document.getElementById('btnStl').addEventListener('click', () => {
   const blob = new Blob([data], { type: 'model/stl' });
   const filename = `bone-phone-${CUR.tab.toLowerCase()}-${curShape}-case.stl`;
   saveFile(blob, filename);
+  saveFrontJpeg(filename.replace(/\.stl$/, '-front.jpg'));
 });
+// a picture of the front of the case, saved next to the STL so people without a 3D printer can still see what they drew
+function saveFrontJpeg(name) {
+  try {
+    const sz = renderer.getSize(new THREE.Vector2()), pos = camera.position.clone(), tgt = controls.target.clone(), asp = camera.aspect;
+    const W = 900, H = 1300;
+    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+    camera.position.set(0, 0, CAM_FRONT.z * camScale() * 1.12); camera.lookAt(0, 0, 0.3);
+    renderer.render(scene, camera);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.fillStyle = '#ebe8df'; g.fillRect(0, 0, W, H); g.drawImage(renderer.domElement, 0, 0, W, H);
+    g.font = '600 26px Arial, sans-serif'; g.fillStyle = '#6b685f'; g.textAlign = 'center'; g.fillText('The Bone Phone: thebonephone.co.uk', W / 2, H - 28);
+    renderer.setSize(sz.x, sz.y, false); camera.aspect = asp; camera.updateProjectionMatrix();
+    camera.position.copy(pos); controls.target.copy(tgt); camera.lookAt(tgt);
+    c.toBlob((b) => { if (b) setTimeout(() => saveFile(b, name), 400); }, 'image/jpeg', 0.92);
+  } catch (e) { console.warn('front picture failed', e); }
+}
 document.getElementById('wireClose').addEventListener('click', () => setWiring(false));
 
 // ---------- Workshop: a full-screen 2D editor for your own case shape ----------
@@ -2489,7 +2506,7 @@ customBtn.textContent = 'Custom'; customBtn.dataset.shape = 'custom'; customBtn.
 customBtn.addEventListener('click', () => chooseShape('custom'));
 shapesEl.appendChild(customBtn);
 const designLink = document.createElement('button');
-designLink.className = 'lnk'; designLink.textContent = 'Design your own →';
+designLink.className = 'lnk big'; designLink.textContent = 'Design your own →';
 designLink.addEventListener('click', () => openWorkshop());
 shapesEl.appendChild(designLink);
 Object.values(PHONES).forEach((c) => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.tab + ' phone'; wPhoneSel.appendChild(o); });
@@ -3449,7 +3466,7 @@ wPicFile.addEventListener('change', async () => {
 document.getElementById('wStl').addEventListener('click', () => {
   if (custom.pieces.length && curShape !== 'custom') chooseShape('custom');
   document.getElementById('btnStl').click();
-  wMsgSet(custom.pieces.length ? 'Both case halves are in the STL, with your shape joined on.' : 'Downloading the plain case, you have not drawn anything yet.');
+  wMsgSet(custom.pieces.length ? 'Both case halves are in the STL, with your shape joined on. A front-view JPEG comes with it, so you can show people your design.' : 'Downloading the plain case, you have not drawn anything yet.');
 });
 const wTemplate = document.getElementById('wTemplate');
 wTemplate.addEventListener('change', () => {

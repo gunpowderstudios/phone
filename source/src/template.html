@@ -131,6 +131,13 @@
     padding: 8px 18px; cursor: pointer; white-space: nowrap; }
   #tabs .tab:hover { background: rgba(0,0,0,.05); }
   #tabs .tab.on { background: var(--ink); color: #fff; }
+  #tabs .tab[data-id="build"] { margin-left: 10px; font-weight: 600; border: 1.5px solid var(--ink); position: relative; }
+  #tabs .tab[data-id="build"]::before { content: ""; position: absolute; left: -9px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+  #tabs .tab[data-id="build"].on { background: var(--ink); color: #fff; }
+  body.aboutopen #shapes { opacity: 0; pointer-events: none; }
+  header p.sub { max-width: 340px; font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+  #shapes button.lnk.big { display: block; width: 100%; margin-top: 8px; padding: 14px 18px; font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; background: #e8553d; border: 0; border-radius: 14px; box-shadow: 0 4px 0 #b53c28, 0 8px 18px rgba(232,85,61,.35); cursor: pointer; }
+  #shapes button.lnk.big:hover { background: #f0624a; color: #fff; transform: translateY(-1px); }
   #blurb { position: fixed; left: 50%; top: 62px; transform: translateX(-50%); font-size: 12px; color: var(--mute); pointer-events: none; white-space: normal; text-align: center; width: 340px; line-height: 1.3; }
   header { position: fixed; left: 24px; top: 20px; pointer-events: none; }
   .titlebone { height: .7em; width: auto; vertical-align: baseline; margin: 0 .05em 0 .3em; position: relative; top: .02em; }
@@ -180,6 +187,9 @@
     header { top: 62px; left: 14px; right: 80px; }
     h1 { font-size: 19px; } header p { font-size: 11.5px; }
     header p.sub { display: none; }
+    header.open p.sub { display: block; font-size: 11.5px; background: rgba(235,232,223,.94); padding: 10px 12px 0; margin-left: -12px; border-radius: 12px 12px 0 0; }
+    header.open p.about { border-radius: 0 0 12px 12px; margin-top: 0; }
+    #shapes button.lnk.big { order: -1; width: auto; flex: 0 0 auto; margin-top: 0; padding: 9px 16px; font-size: 13px; box-shadow: 0 3px 0 #b53c28; }
     header p.about { font-size: 10px; line-height: 1.3; max-width: none; margin-top: 6px; display: none; }
     header.open p.about { display: block; }
     #ver { top: 66px; right: 14px; font-size: 11px; padding: 2px 8px; }
@@ -330,8 +340,8 @@
   <h1 id="title">The Bone Phone</h1>
 <template id="boneSvg"><svg class="titlebone" viewBox="0 0 880.0 408.4" aria-hidden="true"><path fill="#000" d="M21.5,210.0 L23.2,205.3 L22.8,201.3 L15.0,187.8 L7.4,170.7 L2.4,152.5 L0.3,137.0 L0.3,118.4 L2.4,102.9 L6.4,87.7 L10.9,76.0 L18.1,62.1 L28.9,46.8 L39.7,35.2 L51.7,25.1 L67.4,15.1 L78.9,9.7 L96.6,3.9 L112.0,1.0 L121.3,0.2 L134.0,0.2 L146.5,1.4 L155.6,3.1 L164.7,5.5 L176.5,9.7 L193.3,18.2 L208.6,29.0 L222.3,42.0 L230.2,51.6 L237.2,62.1 L241.7,70.3 L246.9,81.8 L250.4,85.4 L255.7,86.9 L626.3,86.7 L629.6,85.4 L633.1,81.8 L638.3,70.3 L642.8,62.1 L649.8,51.6 L657.7,42.0 L671.4,29.0 L686.7,18.2 L695.0,13.6 L706.3,8.6 L715.3,5.5 L727.4,2.5 L736.7,1.0 L752.3,0.0 L771.1,1.4 L780.3,3.1 L792.4,6.5 L801.1,9.7 L812.6,15.1 L823.2,21.5 L830.8,27.0 L844.8,39.6 L851.1,46.8 L858.5,56.7 L865.0,67.6 L869.1,76.0 L873.6,87.7 L876.2,96.6 L879.4,115.1 L880.0,124.5 L879.7,137.0 L878.6,146.5 L876.2,158.8 L872.6,170.7 L869.1,179.4 L863.4,190.7 L857.7,199.9 L856.8,203.3 L857.7,208.7 L865.0,220.8 L872.6,237.9 L876.9,252.9 L879.4,268.3 L880.0,284.1 L878.6,299.7 L876.2,312.0 L871.5,326.8 L865.0,341.0 L856.7,354.5 L844.8,369.0 L830.8,381.6 L818.0,390.4 L801.1,398.9 L783.4,404.7 L768.0,407.6 L758.7,408.4 L746.0,408.4 L733.5,407.2 L724.4,405.5 L715.3,403.1 L703.5,398.9 L686.7,390.4 L671.4,379.6 L657.7,366.6 L649.8,357.0 L642.8,346.5 L638.3,338.3 L633.1,326.8 L629.6,323.2 L624.3,321.7 L253.7,321.9 L250.4,323.2 L246.9,326.8 L240.3,341.0 L233.8,351.9 L228.3,359.5 L220.2,368.9 L211.0,377.6 L203.7,383.5 L187.9,393.5 L176.5,398.9 L164.7,403.1 L155.6,405.5 L143.3,407.6 L134.0,408.4 L121.3,408.4 L108.9,407.2 L96.6,404.7 L81.7,400.0 L67.4,393.5 L56.8,387.1 L44.3,377.6 L33.0,366.6 L23.3,354.5 L15.0,341.0 L8.5,326.8 L3.8,312.0 L1.4,299.7 L0.0,284.1 L0.6,268.3 L3.1,252.9 L7.4,237.9 L15.0,220.8 L21.5,210.0Z"/></svg></template>
   <p class="strap">Get back to the bare bones and make your own!</p>
-  <p class="sub">Design and 3D print your own (open-source) phone at home... it should work!</p>
-  <p class="about" id="aboutText">The Bone Phone is a design and build-it-yourself project using FREE open source technology. Source the parts cheaply from around the web, learn how it all works, draw and upload your own case shape, then download and 3D print the STL at home, put it all together and start calling and texting! The Bone Phone is a concept, designed to teach how a phone works. The listed parts are just a recommendation: new parts may become available, or more experienced makers may prefer other ways to build it. With smartphones becoming increasingly expensive, maybe it&rsquo;s time to build your own, have some fun and get back to the bare bones - a learning project! This idea is free to share, use and give away globally for non-commercial uses. Open source under the MIT licence. This is a learning project, not a certified phone: it cannot be relied on for emergency calls, and selling finished phones or kits needs radio and safety approvals (CE, UKCA, FCC). Brand names belong to their owners and are used only to say which parts fit; this project is not affiliated with or endorsed by them.</p>
+  <p class="sub">With the high cost of smartphones, it&rsquo;s time to get back to the bare bones with a learning project! Bone Phone is a FREE open-source technology. Design your own phone and build-it-yourself. Source cheap parts online, learn how it works, draw and upload your own custom case shape, then download and 3D print the STL at home. Put it all together and start calling and texting!</p>
+  <p class="about" id="aboutText">Bone Phone is free to share, use and give away globally for non-commercial uses. Open source under the MIT licence. Listed parts are just recommendations: new parts may become available, or more experienced makers may find new ways to build.<br><br>This is a learning project, not a certified phone: it cannot be relied on for emergency calls, and selling finished phones or kits needs radio and safety approvals (CE, UKCA, FCC). Brand names belong to their owners and are used only to say which parts fit; this project is not affiliated with, or endorsed by them.</p>
   <button id="aboutMore" class="more" type="button">Read more</button>
 </header>
 <div id="ver"></div>
