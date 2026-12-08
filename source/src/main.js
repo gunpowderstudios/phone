@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.29';
+const VERSION = 'v2.30';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1658,6 +1658,18 @@ Object.keys(DOCS).forEach((id) => {
   const s = SOFT[id]; if (!s) return;
   DOCS[id].push({ h: 'Software' }, { sw: id, n: 'The software: what runs the phone', note: SOFT_INTRO + '\n\n' + s.extra + '\n\nHow to put a program on the phone (' + s.lang + '):\n' + s.steps.map((t, i) => (i + 1) + '. ' + t).join('\n'), l: s.l });
 });
+// ---------- build it in stages (Funny + Foot) ----------
+const STAGES_NOTE = 'Nobody has built this phone yet, so every time below is an estimate. Stop at any stage and you still have something that works, like a treehouse: even with just a floor, you can sit in it.';
+const STAGES_KEYPAD = [
+  ['Stage 1: brain, screen and keys (about 3 to 4 sessions)', 'Goal: press a key and see it on the screen. Runs on USB power, with no battery and no modem, so nothing can get hot. The Pico is the brain, the screen is the face and the keypad is the fingers.\n1. Push the Pico into the back of the screen module.\n2. Solder the 15 switches onto perfboard in 5 rows and 3 columns, with one wire per row and one per column (8 wires). It works like a street map: the Pico checks each street and avenue in turn to find which crossing you pressed.\n3. Connect the 5 row wires to GP16 to GP20 and the 3 column wires to GP21, GP22 and GP26.\n4. Put MicroPython on the Pico and save the starter program as main.py.\n5. Press a key in Thonny and watch its name appear.\nPassed when every key prints its own name and the screen shows your own words.'],
+  ['Stage 2: power and case (about 2 to 3 sessions)', 'Goal: the phone runs on its own battery inside its printed case. A grown-up handles the battery.\n1. Print the case and keycaps from the STL on this site.\n2. Wire the battery to the charger board, with the power switch in the battery wire.\n3. Join the switched power to the Pico VSYS pin through the diode, a one-way door for electricity that stops USB power flowing back into the battery.\n4. Wire the two volume buttons to GP6 and GP7.\n5. Fit the keypad behind the front plate, then plug in USB-C and check the charger light.\nPassed when the phone starts from the battery alone and the keys still work.\nSafety: only charge through the charger board, never touch the battery wires together, and unplug at once if anything gets hot, smells or puffs up.'],
+  ['Stage 3: the modem and the first call (about 3 to 5 sessions)', 'Goal: make a real call. This is the hardest stage, so work in pairs and have a grown-up check each wire before power goes on.\n1. Power the modem with short, thick wires and a big capacitor right beside it. The modem is like a thirsty guest who needs a whole glass of power at once.\n2. Wire the two serial wires through the level shifter, a translator between two friends who speak at different volumes: Pico GP0 to modem RXD, Pico GP1 from modem TXD.\n3. Wire GP4 through a 1 kilohm resistor to the transistor that presses the modem power key.\n4. Fit the SIM and the antenna. Without the antenna the phone cannot hear the network.\n5. Run the starter program: the modem should answer the AT test with OK.\n6. Connect the speaker and microphone, type a grown-up number and press CALL.\nPassed when someone answers and you can hear each other.\nVoice calls over 4G depend on the network. This has not been tested on any phone here yet.'],
+  ['Stage 4: finish and show it off (about 1 to 2 sessions)', 'Tuck the wires in flat like a small suitcase, close the case, pick your colour or draw your own shape in the Workshop, and share a photo with #BonePhone. Then start tinkering: the program is just a list of instructions, so change a word, save, replug the phone and watch it change. Ideas: a menu, a call timer, a ringtone you wrote yourself.'],
+];
+['cheap', 'foot'].forEach((id) => {
+  DOCS[id].push({ h: 'Build it in stages' }, { pl: true, n: 'How the build is split up', note: STAGES_NOTE });
+  STAGES_KEYPAD.forEach(([n, note]) => DOCS[id].push({ pl: true, n, note }));
+});
 function downloadStarter(id) {
   const s = SOFT[id]; if (!s || !s.code) return;
   saveFile(new Blob([s.code], { type: 'text/x-python' }), 'main.py');
@@ -1668,7 +1680,7 @@ function renderDoc() {
   partsBody.textContent = '';
   DOCS[CUR.id].forEach((r) => {
     if (r.h) { const h = document.createElement('h3'); h.textContent = r.h; partsBody.appendChild(h); return; }
-    const row = document.createElement('div'); row.className = 'prow' + (r.sw ? ' sw' : ''); if (r.k) row.dataset.k = r.k;
+    const row = document.createElement('div'); row.className = 'prow' + (r.sw || r.pl ? ' sw' : ''); if (r.k) row.dataset.k = r.k;
     if (r.k && inspectGroups(r.k).some(Boolean)) {
       row.classList.add('clickable');
       row.addEventListener('click', (ev) => { if (ev.target.closest('a')) return; inspectPart(r.k, r.n); });
