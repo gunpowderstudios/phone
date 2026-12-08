@@ -6,11 +6,14 @@ import polygonClipping from 'polygon-clipping';
 import BONEFONT from './bonefont.json';
 import BONELOGO from './bonelogo.json';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import STARTER_PICO_KEYPAD from './starter/pico-keypad.py';
+import STARTER_PICO_TOUCH from './starter/pico-touch.py';
+import STARTER_ESP32 from './starter/esp32.py';
 
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.26';
+const VERSION = 'v2.27';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1635,13 +1638,37 @@ DOCS.glossy = [
   { k: 'display', n: 'Waveshare ESP32-S3-Touch-LCD-4.3: full colour touch screen with ESP32-S3', p: '$32.99', note: '4.3 in IPS colour LCD, 800 x 480, 65K colours, 5-point capacitive touch, ESP32-S3 with Wi-Fi and Bluetooth, USB-C, battery header with charging, CAN, RS485 and I2C connectors. Board 112.4 x 75.1 mm (Waveshare). The model stands it upright and uses about 95 x 54 mm for the visible area (4.3 in at 16:9, my calculation). It is an LCD, not e-paper, so the battery will not last like the paper phones. It replaces both the Pico and the screen module. The pins GP0, GP1, GP4, GP14, GP15 in the wiring view are placeholders: choose free GPIOs from the board pinout, which I have not checked.', l: [['Waveshare', 'https://www.waveshare.com/product/esp32-s3-touch-lcd-4.3.htm?sku=25948'], ['Waveshare docs', 'https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3']] },
   ...SHARED,
 ];
+// ---------- the software: what runs each phone ----------
+const SOFT_INTRO = 'There is no Android and no Linux in this phone. Its brain is a tiny chip that runs one small program, written by you or copied from us. Switch on and the program starts straight away, like a toy robot following a list of instructions. It does the same few jobs again and again: look at the buttons, tell the modem what to do (call, text), and draw on the screen.';
+const PICO_STEPS = ['Install Thonny (thonny.org). It is a free, friendly program for writing Python.',
+  'Hold the BOOTSEL button on the Pico, plug it into your computer with USB, then let go. A drive called RPI-RP2 appears.',
+  'Download MicroPython for the Pico 2 (micropython.org/download/RPI_PICO2) and drag the .uf2 file onto that drive. The Pico restarts by itself.',
+  'In Thonny, click the bottom right corner and choose "MicroPython (Raspberry Pi Pico)".',
+  'Open the starter program in Thonny. Choose File, Save as, Raspberry Pi Pico, and name it main.py.',
+  'Unplug the phone and plug it back in. The program starts by itself!'];
+const SOFT = {
+  cheap: { code: STARTER_PICO_KEYPAD, lang: 'MicroPython', steps: PICO_STEPS, l: [['MicroPython for the Pico 2', 'https://micropython.org/download/RPI_PICO2/'], ['Thonny, the free Python editor', 'https://thonny.org'], ['Waveshare screen examples', 'https://waveshare.com/wiki/Pico-ePaper-2.7']], extra: 'The starter program reads the keypad and the volume buttons, builds up a phone number as you press keys, and tells the modem to dial or hang up. It prints what is happening to the computer. Drawing on the e-paper screen is the next step: add Waveshare\u2019s screen driver (link below) and draw your text in the show() function.' },
+  standard: { code: STARTER_ESP32, lang: 'MicroPython', steps: ['Install Thonny (thonny.org).', 'Download MicroPython for the ESP32-S3 (micropython.org/download/ESP32_GENERIC_S3) and put it on the board. In Thonny: Tools, Options, Interpreter, ESP32-S3, then "Install or update MicroPython". Your board page says how to put it in flashing mode.', 'Open the starter program and fill in the pin numbers at the top from your board\u2019s pin diagram.', 'Save it on the board as main.py. Unplug and plug back in: it starts by itself.'], l: [['MicroPython for the ESP32-S3', 'https://micropython.org/download/ESP32_GENERIC_S3/'], ['Thonny, the free Python editor', 'https://thonny.org']], extra: 'This board is not a Raspberry Pi Pico, so you choose the pins yourself. The starter program has blanks for them at the top.' },
+  touch: { code: STARTER_PICO_TOUCH, lang: 'MicroPython', steps: PICO_STEPS, l: [['MicroPython for the Pico 2', 'https://micropython.org/download/RPI_PICO2/'], ['Thonny, the free Python editor', 'https://thonny.org']], extra: 'The starter program checks the volume buttons and the modem. Drawing on the screen and reading touches comes from Waveshare\u2019s example code for your screen (see the screen part above).' },
+  vellum: { lang: 'Arduino or MicroPython', steps: ['Install the Arduino IDE (arduino.cc) and add the Inkplate board and library, following the Inkplate Get Started page.', 'Open one of the Inkplate examples, press Upload, and the example runs on the screen.', 'Change the example little by little until it shows your own words. MicroPython also works: see the same page.'], l: [['Inkplate Get Started', 'https://inkplate.readthedocs.io/en/stable/get-started.html']], extra: 'The Inkplate has its own free code library that already knows how to draw on the screen and read touches, so there is no separate starter file to download.' },
+  glossy: { lang: 'Arduino', steps: ['Install the Arduino IDE (arduino.cc).', 'Follow Waveshare\u2019s Arduino page for this board to add its libraries.', 'Open one of Waveshare\u2019s examples, press Upload, then change it to say your own words.'], l: [['Waveshare ESP32-S3-Touch-LCD-4.3 guide', 'https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3']], extra: 'Waveshare supports this board with Arduino and ESP-IDF, with ready-made examples for the screen and touch, so there is no separate starter file to download.' },
+};
+SOFT.foot = SOFT.cheap;
+Object.keys(DOCS).forEach((id) => {
+  const s = SOFT[id]; if (!s) return;
+  DOCS[id].push({ h: 'Software' }, { sw: id, n: 'The software: what runs the phone', note: SOFT_INTRO + '\n\n' + s.extra + '\n\nHow to put a program on the phone (' + s.lang + '):\n' + s.steps.map((t, i) => (i + 1) + '. ' + t).join('\n'), l: s.l });
+});
+function downloadStarter(id) {
+  const s = SOFT[id]; if (!s || !s.code) return;
+  saveFile(new Blob([s.code], { type: 'text/x-python' }), 'main.py');
+}
 const partsPanel = document.getElementById('partsPanel');
 const partsBody = document.getElementById('partsBody');
 function renderDoc() {
   partsBody.textContent = '';
   DOCS[CUR.id].forEach((r) => {
     if (r.h) { const h = document.createElement('h3'); h.textContent = r.h; partsBody.appendChild(h); return; }
-    const row = document.createElement('div'); row.className = 'prow'; if (r.k) row.dataset.k = r.k;
+    const row = document.createElement('div'); row.className = 'prow' + (r.sw ? ' sw' : ''); if (r.k) row.dataset.k = r.k;
     if (r.k && inspectGroups(r.k).some(Boolean)) {
       row.classList.add('clickable');
       row.addEventListener('click', (ev) => { if (ev.target.closest('a')) return; inspectPart(r.k, r.n); });
@@ -1653,6 +1680,10 @@ function renderDoc() {
     if (SHOW_COSTS && r.p) { const p = document.createElement('b'); p.textContent = r.p; top.append(p); }
     row.appendChild(top);
     if (r.note) { const t = document.createElement('p'); t.textContent = r.note; row.appendChild(t); }
+    if (r.sw && SOFT[r.sw] && SOFT[r.sw].code) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'swdl'; b.textContent = 'Download the starter program (main.py)';
+      b.addEventListener('click', () => downloadStarter(r.sw)); row.appendChild(b);
+    }
     if (r.l) {
       const ls = document.createElement('div'); ls.className = 'plinks';
       r.l.forEach(([t, u]) => {
@@ -3800,7 +3831,7 @@ async function makeBlueprint() {
   if (nets('input').length) steps.push(['Wire the buttons and keys (' + nets('input').length + ' wires)', CUR.touch ? 'Connect the two volume buttons to the brain.' : 'Connect the keypad\'s 8 wires and the two volume buttons to the brain.', true]);
   steps.push(['Test before you close it', 'Plug in USB-C. Check that: the charger light comes on, the screen wakes up, and the modem answers. It is much easier to fix a wire now than inside a closed case! Use the checklist on the last page.', false]);
   steps.push(['Add the SIM and the antenna', 'Put a nano SIM card in the modem board and screw the antenna on. Without the antenna the phone cannot hear the network.', false]);
-  steps.push(['Write your program', 'Your phone runs your own code, not Android. MicroPython is a friendly place to start. Try making the screen say your name first!', false]);
+  steps.push(['Write your program', 'Your phone runs your own code, not Android or Linux. Load the starter program on the "Put a program on your phone" page and try making the screen say your name first!', false]);
   steps.push(['Close it up', 'Tuck all the wires in so they do not get pinched, put the battery behind the screen, and close the front and back halves of the case.', false]);
   steps.forEach(([t, d, adult], i) => {
     const dl = lines(d, 10, CW - 22), h = 9 + dl.length * 4.9 + (adult ? 8 : 0);
@@ -3842,6 +3873,17 @@ async function makeBlueprint() {
     });
     y += 2;
   });
+
+  // ===== 6b. the program =====
+  if (SOFT[id]) {
+    newPage('Put a program on your phone');
+    P(SOFT_INTRO, { size: 10.5 });
+    P(SOFT[id].extra, { size: 10 });
+    H2('How to put a program on the phone (' + SOFT[id].lang + ')');
+    SOFT[id].steps.forEach((t, i) => { const dl = lines(t, 10, CW - 14), h = 4 + dl.length * 4.8; need(h + 3); card(M, y, CW, h); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); setC(ACC); doc.text(String(i + 1), M + 4, y + 6); doc.setFont('helvetica', 'normal'); doc.setFontSize(10); setC(INK); dl.forEach((ln, j) => doc.text(ln, M + 11, y + 6 + j * 4.8)); y += h + 3; });
+    if (SOFT[id].code) P('The starter program is on the website: open the parts list and press "Download the starter program (main.py)". It is also in the project on GitHub, in the code folder.', { size: 10 });
+    box('A program is just a list of instructions. Change a number or a word, save it, and unplug and replug the phone. That is how every programmer learns!', { title: 'Try it!', size: 10.5 });
+  }
 
   // ===== 7. test + fix =====
   newPage('Test it and fix it');

@@ -9,6 +9,7 @@ const out = await build({
   format: 'iife',
   write: false,
   legalComments: 'none',
+  loader: { '.py': 'text' },
   external: ['html2canvas', 'canvg', 'dompurify'],
 });
 const js = out.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
