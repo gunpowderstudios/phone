@@ -9,3 +9,5 @@ Small MicroPython programs to start from. Save the right one on your phone's boa
 The Back Bone (Inkplate) and the Skull (Waveshare 4.3in) use the makers' own Arduino or MicroPython libraries, so there is no separate starter file.
 
 These are starting points. The keypad and dialling logic was tested on a computer with pretend pins, but not yet on a real phone, so check the pins against the wiring list and tell us what you find.
+
+Licence: MIT (see the LICENSE file in the project). Free to use, change and share.

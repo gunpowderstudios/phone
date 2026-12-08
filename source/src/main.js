@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.27';
+const VERSION = 'v2.28';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -3902,6 +3902,7 @@ async function makeBlueprint() {
   H2('How the side buttons work');
   P('Top, long button: this is the on/off switch. It sits in the battery wire like a drawbridge. Press once and power flows, so the phone starts. Press again and the bridge goes up and everything stops. The charger is wired straight to the battery, so USB charging still works when the phone is off.', { size: 10 });
   P('The two volume buttons: each one joins a brain pin (' + (CUR.touch ? 'GP14 and GP15' : 'GP6 and GP7') + ') to ground when you press it. The brain notices the change and tells the modem to change the volume.', { size: 10 });
+  P('Good to know: The Bone Phone is a learning project, not a certified phone. It cannot be relied on for emergency calls, and the code is free to use under the MIT licence. Brand names belong to their owners and are used only to say which parts fit.', { size: 8.5, color: MUTE });
   box('You made a phone from scratch. Share it with the hashtag #BonePhone, and ask a grown-up to send a photo to Gunpowder Studios!', { title: 'Well done, maker!', size: 10.5 });
 
   // footer

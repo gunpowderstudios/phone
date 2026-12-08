@@ -1,4 +1,5 @@
 # THE BONE PHONE: starter program for the Hip Bone (Raspberry Pi Pico 2 + touch e-paper screen)
+# Free to use and change: MIT licence (see LICENSE in the project).
 # Save this on the Pico as main.py and it starts by itself when the phone is switched on.
 #
 # This starter checks the two volume buttons and the modem. It does not draw on the

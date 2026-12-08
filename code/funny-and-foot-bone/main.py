@@ -1,4 +1,5 @@
 # THE BONE PHONE: starter program for the Funny Bone and the Foot Bone
+# Free to use and change: MIT licence (see LICENSE in the project).
 # For a Raspberry Pi Pico 2 running MicroPython. Save this on the Pico as main.py
 # and it starts by itself every time the phone is switched on.
 #

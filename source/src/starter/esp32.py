@@ -1,4 +1,5 @@
 # THE BONE PHONE: starter program for the Jaw Bone (Waveshare ESP32-S3-Pico + modem)
+# Free to use and change: MIT licence (see LICENSE in the project).
 # MicroPython. Save this on the board as main.py and it starts when the phone is switched on.
 #
 # IMPORTANT: this board is NOT the same as a Raspberry Pi Pico, so the pin numbers on the
