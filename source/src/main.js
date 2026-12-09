@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.40';
+const VERSION = 'v2.41';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
