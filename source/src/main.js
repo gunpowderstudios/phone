@@ -1577,7 +1577,7 @@ const btnParts = document.getElementById('btnParts');
 const swatches = document.getElementById('swatches');
 const tabsEl = document.getElementById('tabs');
 const shapesEl = document.getElementById('shapes');
-const SHAPE_COLOUR = { dog: 'brown', cat: 'black', rocket: 'red', castle: 'graphite' };
+const SHAPE_COLOUR = { dog: 'brown', cat: 'black', rocket: 'red', castle: 'graphite', bone: 'paper' };
 function chooseShape(k) {
   curShape = k;
   controls.maxDistance = 45 * camScale();
