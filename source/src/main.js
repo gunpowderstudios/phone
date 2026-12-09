@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.33';
+const VERSION = 'v2.34';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1770,7 +1770,7 @@ const SALES = {
     ['Keys', '15-key keypad, plus side buttons for power and volume.'],
     ['Brain', 'Pico 2 microcontroller. ' + NO_LINUX + ' No Wi-Fi.'], MODEM_LINE,
     ['Power', '1200 mAh battery, USB-C. About 6 × 13 cm.']] },
-  foot: { name: 'The Foot Bone', tag: 'The squarest bone in your body, as a phone: screen on the left, keypad on the right.', lines: [
+  foot: { name: 'The Foot Bone', tag: 'The squarest bone in your body, as a phone: screen on the left, keypad on the right. A Kubrick 70\'s style Sci-fi block.', lines: [
     ['Screen', '2.7in e-paper. It only uses power when the picture changes.'],
     ['Keys', '15-key keypad on the right, plus side buttons for power and volume.'],
     ['Brain', 'Pico 2 microcontroller. ' + NO_LINUX + ' No Wi-Fi.'], MODEM_LINE,
