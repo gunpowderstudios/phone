@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.41';
+const VERSION = 'v2.42';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1815,6 +1815,18 @@ const SALES = {
     ['Power', '1200 mAh battery, USB-C. An LCD drinks power, so expect shorter battery life. About 8.2 × 16 cm.']] },
 };
 const phoneCard = document.getElementById('phoneCard');
+const strapEl = document.getElementById('strap');
+function placeStrap(){
+  if (!strapEl) return;
+  let b = phoneCard.getBoundingClientRect().bottom;
+  const hc = document.getElementById('helpCard');
+  if (hc && !hc.hidden && getComputedStyle(hc).display !== 'none') b = Math.max(b, hc.getBoundingClientRect().bottom);
+  const top = b + 18;
+  strapEl.style.top = top + 'px';
+  strapEl.style.visibility = (top + strapEl.offsetHeight > innerHeight - 110) ? 'hidden' : 'visible';
+}
+try { new ResizeObserver(placeStrap).observe(phoneCard); } catch(e) {}
+addEventListener('resize', placeStrap);
 const PARTS = {
   cheap: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'Raspberry Pi Pico 2 (the brain)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 6 \u00d7 13 cm'],
   foot: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'Raspberry Pi Pico 2 (the brain)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed square case, about 9.4 \u00d7 9.4 cm'],
@@ -4061,8 +4073,9 @@ requestAnimationFrame(tick);
       const top = (pc && !pc.hidden ? pc.getBoundingClientRect().bottom : 78) + 14;
       hc.style.top = top + 'px'; hc.classList.remove('nofit');
       if (!hc.hidden && top + hc.offsetHeight > window.innerHeight - 110) hc.classList.add('nofit');
+      placeStrap();
     };
-    window.__helpPlace = place; place(); window.addEventListener('resize', place);
+    window.__helpPlace = place; place(); if (window.ResizeObserver) new ResizeObserver(placeStrap).observe(hc); window.addEventListener('resize', place);
     if (window.ResizeObserver) new ResizeObserver(place).observe(document.getElementById('phoneCard'));
     new MutationObserver(place).observe(document.getElementById('phoneCard'), { childList: true, attributes: true });
   }

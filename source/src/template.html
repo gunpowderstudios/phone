@@ -156,9 +156,6 @@
   header p.strap { font-size: 15px; font-weight: 600; font-style: italic; color: var(--ink); margin-top: 2px; }
   #hint { position: fixed; left: 24px; bottom: 14px; font-size: 12px; color: var(--mute); pointer-events: none; }
   footer { position: fixed; right: 24px; bottom: 14px; font-size: 12px; color: var(--mute); }
-  footer { text-align: right; line-height: 1.5; }
-  footer .strap { display: block; font-size: 13px; color: var(--ink); }
-  footer .strap b { font-weight: 800; letter-spacing: .04em; }
   footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
   footer a:hover { border-bottom-color: var(--ink); }
   #ui { position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex;
@@ -210,6 +207,11 @@
     .lab { font-size: 9.5px !important; padding: 2px 6px !important; }
   }
 
+  #strap { position: fixed; right: 24px; top: 400px; width: 248px; z-index: 4; margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; color: var(--ink); pointer-events: none; }
+  #strap b { font-weight: 900; letter-spacing: .02em; }
+  body.working #strap, body.buildmode #strap, #phoneCard[hidden] ~ #strap { display: none; }
+  body:has(#partsPanel:not([hidden])) #strap, body:has(#wirePanel:not([hidden])) #strap { display: none; }
+  @media (max-width: 700px) { #strap { display: none !important; } }
   #phoneCard { position: fixed; right: 24px; top: 78px; width: 248px; max-height: calc(100vh - 230px); overflow: auto; z-index: 4; background: rgba(255,255,255,.72); border: 1px solid var(--line);
     border-radius: 14px; padding: 10px 13px 6px; backdrop-filter: blur(6px); font-size: 12px; line-height: 1.38; color: var(--ink); }
   #phoneCard[hidden] { display: none; }
@@ -414,6 +416,7 @@
 </aside>
 <button id="peekBack" hidden>Back to the workshop</button>
 <aside id="phoneCard" hidden></aside>
+<p id="strap">No big tech.<br>No tracking.<br>No socials.<br>Just <b>MAKE</b> and <b>CHAT</b>.</p>
 <aside id="helpCard" aria-label="Encouragement for first-time builders" hidden>
   <button id="helpClose" type="button" aria-expanded="false" aria-label="Open or close this note" title="Open or close">&#9662;</button>
   <h3 id="helpTitle">I don't know how to build this!</h3>
@@ -444,7 +447,7 @@
   <button id="btnStl">Download STL</button>
   <div id="swatches"></div>
 </nav>
-<footer><span class="strap">No big tech. No tracking. No socials. Just <b>MAKE</b> and <b>CHAT</b>.</span>Bone Phone &copy; <a href="https://www.gunpowderstudios.co.uk/apps/" target="_blank" rel="noopener">Gunpowder Studios</a> 2026 &middot; <a href="https://github.com/gunpowderstudios/phone/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></footer>
+<footer>Bone Phone &copy; <a href="https://www.gunpowderstudios.co.uk/apps/" target="_blank" rel="noopener">Gunpowder Studios</a> 2026 &middot; <a href="https://github.com/gunpowderstudios/phone/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></footer>
 <script>
 /* Startup recovery: if the app fails to start (for example because of a bad saved setting), show a way back in. Only the Build setting is ever reset, and a copy is kept. Saved workshop designs are never touched. */
 (function () {
