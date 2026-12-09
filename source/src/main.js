@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.38';
+const VERSION = 'v2.39';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1789,7 +1789,7 @@ const SALES = {
     ['Screen', '6in touch e-paper (1024 × 758) with a front light.'],
     ['Brain', 'Inkplate 6PLUS: ESP32 with Wi-Fi and Bluetooth, on the screen board. ' + NO_LINUX], MODEM_LINE,
     ['Power', '1200 mAh battery, USB-C. About 11 × 18 cm, more e-reader than pocket phone (board size is an estimate).']] },
-  glossy: { name: 'The Skull', tag: 'Full colour touch screen, the nearest to a smartphone.', lines: [
+  glossy: { name: 'The Skull', tag: 'Full colour touch screen, the nearest to a smartphone. Does the JOBS the others cannot.', lines: [
     ['Screen', '4.3in colour LCD (800 × 480), 5-point touch.'],
     ['Brain', 'Waveshare ESP32-S3 with Wi-Fi and Bluetooth, on the screen board. ' + NO_LINUX], MODEM_LINE,
     ['Power', '1200 mAh battery, USB-C. An LCD drinks power, so expect shorter battery life. About 8.2 × 16 cm.']] },
