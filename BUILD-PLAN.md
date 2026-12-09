@@ -1,6 +1,6 @@
 # Funny Bone: build it in four stages
 
-> Nobody has built this phone yet, so every time below is an estimate. Stop at any stage and you still have something that works, like a treehouse: even with just a floor, you can sit in it.
+> Still being tested: nobody has built this phone yet, so every time below is an estimate. Stop at any stage and you still have something that works, like a treehouse: even with just a floor, you can sit in it.
 > Licence: MIT, see LICENSE. A learning project, not a certified product.
 
 The same stages work for the Foot Bone (same brain, screen and keypad).
@@ -31,7 +31,8 @@ Goal: runs on its own battery inside the printed case. An adult handles the batt
 
 ## Stage 3: the modem and the first call (about 3 to 5 sessions)
 Goal: make a real call. The hardest stage: work in pairs, with an adult checking each wire before power goes on.
-**Parts:** A7682E 4G modem and antenna, level shifter (3.3 V to 1.8 V, a translator between two friends who speak at different volumes), NPN transistor and 1 kilohm resistor, large capacitor, nano SIM, 28 mm speaker, MEMS microphone.
+**Before this stage:** test that your modem and SIM can make a voice call at all (see "Buy in this order" below).
+**Parts:** 4G modem and antenna (the A7682E is a bare chip that needs an adapter board; a ready-made modem board that lists voice or VoLTE support is easier), level shifter (3.3 V to 1.8 V, a translator between two friends who speak at different volumes), NPN transistor and 1 kilohm resistor, large capacitor, nano SIM, 28 mm speaker, MEMS microphone.
 1. Power the modem with short, thick wires and the capacitor right beside it (it is a thirsty guest: it needs a whole glass of power at once).
 2. Serial through the level shifter: Pico GP0 to modem RXD, Pico GP1 from modem TXD.
 3. GP4 through the resistor to the transistor that presses the modem power key.
@@ -41,7 +42,14 @@ Goal: make a real call. The hardest stage: work in pairs, with an adult checking
 
 **Passed when** someone answers and you can hear each other.
 **Watch for:** restarts when dialling (thin or long power wires); modem never answers (swapped serial wires, missing ground); no signal or no voice (check the SIM works in a normal phone and the network supports voice over 4G).
-**Open risk:** voice calls over 4G are untested on any Bone Phone so far.
+**Open risk:** voice calls are untested on any Bone Phone so far. SIMCom's page does not confirm voice for the A7682E, UK 3G is switched off, so calls need 4G Calling (VoLTE) or the old 2G network (switch-off 2029 to 2033).
 
 ## Stage 4: finish and show it off (about 1 to 2 sessions)
 Tuck the wires in flat like a small suitcase, close the case, pick a colour or draw your own shape in the Workshop, share a photo with #BonePhone. Then tinker: change a word in the program, save, replug, watch it change. Ideas: a menu, a call timer, your own ringtone.
+
+## Buy in this order
+1. **Brain, screen and keys (about 30 pounds).** Pico 2, e-paper screen and keypad parts. Safest buys, and a working gadget even if you stop here.
+2. **Test a modem before you buy the rest.** Get a ready-made 4G modem board that lists voice or VoLTE support, put your own SIM in it, and check it can make and receive a voice call on your network.
+3. **Battery, charger, speaker and microphone.** Only once calls work. A grown-up handles the battery.
+
+If you know a better way to make this, tell us: this is early days and we want to learn.

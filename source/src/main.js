@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.39';
+const VERSION = 'v2.40';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1597,7 +1597,7 @@ Object.entries(THEMES).forEach(([key, t], i) => {
 });
 
 // ---------- parts lists with links (UK prices as found, they will change) ----------
-const MODEM = { k: 'modem', n: '4G modem: A7682E (Europe), bare module', p: '$7.89 (~£6)', note: '19.6 x 19.6 x 2.4 mm. Needs your own small adapter board. One listing says the A7682E has no voice, so check the variant before you build.', l: [['LCSC', 'https://www.lcsc.com/product-detail/C5362858.html'], ['SIMCom', 'https://en.simcom.com/product/A7682E.html']] };
+const MODEM = { k: 'modem', n: '4G modem: A7682E (Europe), bare module', p: '$7.89 (~£6)', note: '19.6 x 19.6 x 2.4 mm. A bare chip: it needs your own small adapter board. Texts and data should work. Voice calls are not confirmed: SIMCom\'s page does not say the A7682E does voice, and UK 3G is switched off, so calls need 4G Calling (VoLTE) or the old 2G network, which stays on until 2029 to 2033. Still being tested, so read "Still being tested" at the top of this list before you buy.', l: [['LCSC', 'https://www.lcsc.com/product-detail/C5362858.html'], ['SIMCom', 'https://en.simcom.com/product/A7682E.html']] };
 const SHARED_ALL = [
   { k: 'display', n: '2.7in e-paper module for Pico (264x176)', p: '£18.80', note: 'Board 73.5 x 47.0 mm, visible area 57.29 x 38.19 mm. Has 3 buttons of its own. Female headers: the Pico plugs into the back.', l: [['The Pi Hut', 'https://thepihut.com/products/2-7-e-paper-display-module-for-raspberry-pi-pico-264x176'], ['Waveshare wiki', 'https://waveshare.com/wiki/Pico-ePaper-2.7']] },
   MODEM,
@@ -1665,9 +1665,29 @@ const STAGES_NOTE = 'Nobody has built this phone yet, so every time below is an 
 const STAGES_KEYPAD = [
   ['Stage 1: brain, screen and keys (about 3 to 4 sessions)', 'Goal: press a key and see it on the screen. Runs on USB power, with no battery and no modem, so nothing can get hot. The Pico is the brain, the screen is the face and the keypad is the fingers.\n1. Push the Pico into the back of the screen module.\n2. Solder the 15 switches onto perfboard in 5 rows and 3 columns, with one wire per row and one per column (8 wires). It works like a street map: the Pico checks each street and avenue in turn to find which crossing you pressed.\n3. Connect the 5 row wires to GP16 to GP20 and the 3 column wires to GP21, GP22 and GP26.\n4. Put MicroPython on the Pico and save the starter program as main.py.\n5. Press a key in Thonny and watch its name appear.\nPassed when every key prints its own name and the screen shows your own words.'],
   ['Stage 2: power and case (about 2 to 3 sessions)', 'Goal: the phone runs on its own battery inside its printed case. A grown-up handles the battery.\n1. Print the case and keycaps from the STL on this site.\n2. Wire the battery to the charger board, with the power switch in the battery wire.\n3. Join the switched power to the Pico VSYS pin through the diode, a one-way door for electricity that stops USB power flowing back into the battery.\n4. Wire the two volume buttons to GP6 and GP7.\n5. Fit the keypad behind the front plate, then plug in USB-C and check the charger light.\nPassed when the phone starts from the battery alone and the keys still work.\nSafety: only charge through the charger board, never touch the battery wires together, and unplug at once if anything gets hot, smells or puffs up.'],
-  ['Stage 3: the modem and the first call (about 3 to 5 sessions)', 'Goal: make a real call. This is the hardest stage, so work in pairs and have a grown-up check each wire before power goes on.\n1. Power the modem with short, thick wires and a big capacitor right beside it. The modem is like a thirsty guest who needs a whole glass of power at once.\n2. Wire the two serial wires through the level shifter, a translator between two friends who speak at different volumes: Pico GP0 to modem RXD, Pico GP1 from modem TXD.\n3. Wire GP4 through a 1 kilohm resistor to the transistor that presses the modem power key.\n4. Fit the SIM and the antenna. Without the antenna the phone cannot hear the network.\n5. Run the starter program: the modem should answer the AT test with OK.\n6. Connect the speaker and microphone, type a grown-up number and press CALL.\nPassed when someone answers and you can hear each other.\nVoice calls over 4G depend on the network. This has not been tested on any phone here yet.'],
+  ['Stage 3: the modem and the first call (about 3 to 5 sessions)', 'Goal: make a real call. This is the hardest stage, so work in pairs and have a grown-up check each wire before power goes on. Before this stage, test that your modem and SIM can make a voice call at all (see Buy in this order).\n1. Power the modem with short, thick wires and a big capacitor right beside it. The modem is like a thirsty guest who needs a whole glass of power at once.\n2. Wire the two serial wires through the level shifter, a translator between two friends who speak at different volumes: Pico GP0 to modem RXD, Pico GP1 from modem TXD.\n3. Wire GP4 through a 1 kilohm resistor to the transistor that presses the modem power key.\n4. Fit the SIM and the antenna. Without the antenna the phone cannot hear the network.\n5. Run the starter program: the modem should answer the AT test with OK.\n6. Connect the speaker and microphone, type a grown-up number and press CALL.\nPassed when someone answers and you can hear each other.\nVoice calls depend on your network: the UK has no 3G now, so calls use 4G Calling (VoLTE) or old 2G. This has not been tested on any phone here yet.'],
   ['Stage 4: finish and show it off (about 1 to 2 sessions)', 'Tuck the wires in flat like a small suitcase, close the case, pick your colour or draw your own shape in the Workshop, and share a photo with #BonePhone. Then start tinkering: the program is just a list of instructions, so change a word, save, replug the phone and watch it change. Ideas: a menu, a call timer, a ringtone you wrote yourself.'],
 ];
+const EARLY = 'Still being tested. These are working plans built from datasheets and shop pages, but nobody has finished one yet, so expect to find things we got wrong. You may well know a better way to make this: if you do, tell us on GitHub (github.com/gunpowderstudios/phone) and we will learn from it. Start with the Funny Bone: it is the nearest to a working phone.';
+const EARLY_NOTE = {
+  cheap: 'Funny Bone: the one we are testing first. Keypad, screen and brain are well understood. Calls are the open question (see the modem note).',
+  foot: 'Foot Bone: same brain, screen, keypad and modem as the Funny Bone, so it follows whatever we learn from it. Build the Funny Bone first if you can.',
+  standard: 'Jaw Bone: experimental. It uses a different brain, and its pin numbers are not mapped yet, so the Pico wiring list does not apply. Build the Funny Bone first.',
+  touch: 'Hip Bone: nearer to ready (same Pico brain as the Funny Bone) but the touch screen is untested here. Build the Funny Bone first.',
+  vellum: 'Back Bone: experimental. A big 6in screen board (Inkplate) with its own libraries, no starter program yet. Build the Funny Bone first.',
+  glossy: 'Skull: experimental. A colour touch screen board with its own software, no starter program yet. Build the Funny Bone first.',
+};
+Object.keys(DOCS).forEach((id) => {
+  DOCS[id].unshift({ h: 'Still being tested' }, { pl: true, n: 'Early days', note: EARLY + '\n' + (EARLY_NOTE[id] || '') });
+});
+const BUY_ORDER = [
+  ['1. Brain, screen and keys (about £30)', 'The Pico 2, the e-paper screen and the keypad parts. These are the safest buys and a good test of your soldering. Even if you stop here you have a working gadget.'],
+  ['2. Test a modem before you buy the rest', 'Calls are the biggest unknown. Get a ready-made 4G modem board that lists voice or VoLTE support, put your own SIM in it, and check it can make and receive a voice call on your network before you build around it. If it cannot, you have saved yourself the case, battery and speaker.'],
+  ['3. Battery, charger, speaker and microphone', 'Only once calls work. A grown-up handles the battery.'],
+];
+['cheap', 'foot'].forEach((id) => {
+  DOCS[id].push({ h: 'Buy in this order' }, ...BUY_ORDER.map(([n, note]) => ({ pl: true, n, note })));
+});
 ['cheap', 'foot'].forEach((id) => {
   DOCS[id].push({ h: 'Build it in stages' }, { pl: true, n: 'How the build is split up', note: STAGES_NOTE });
   STAGES_KEYPAD.forEach(([n, note]) => DOCS[id].push({ pl: true, n, note }));
@@ -1762,7 +1782,7 @@ Object.values(PHONES).forEach((c) => {
 });
 
 // ---------- what each phone is, in a few lines (written from the parts in the model) ----------
-const MODEM_LINE = ['Calls', 'A7682E 4G modem for calls, texts and data. Check your variant does voice.'];
+const MODEM_LINE = ['Calls', 'A7682E 4G modem for texts and data. Voice calls are still being tested.'];
 const NO_LINUX = 'Your own programs (MicroPython or C), not Linux.';
 const SALES = {
   cheap: { name: 'The Funny Bone', tag: 'Simple and cheap: a paper-style screen and real buttons. The cheap-as-chips starter!', lines: [
@@ -1796,12 +1816,12 @@ const SALES = {
 };
 const phoneCard = document.getElementById('phoneCard');
 const PARTS = {
-  cheap: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'Raspberry Pi Pico 2 (the brain)', '4G modem for calls and texts', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 6 \u00d7 13 cm'],
-  foot: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'Raspberry Pi Pico 2 (the brain)', '4G modem for calls and texts', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed square case, about 9.4 \u00d7 9.4 cm'],
-  standard: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'ESP32-S3 Pico (the brain, with Wi-Fi and Bluetooth)', '4G modem for calls and texts', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 6 \u00d7 13 cm'],
-  touch: ['2.9in touch paper-style (e-ink) screen', 'Raspberry Pi Pico 2 (the brain)', '4G modem for calls and texts', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 6 \u00d7 14 cm'],
-  vellum: ['6in touch paper-style (e-ink) screen with a front light', 'Inkplate 6PLUS board (screen and brain in one, with Wi-Fi and Bluetooth)', '4G modem for calls and texts', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 11 \u00d7 18 cm'],
-  glossy: ['4.3in colour touch screen', 'Waveshare ESP32-S3 board (screen and brain in one, with Wi-Fi and Bluetooth)', '4G modem for calls and texts', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 8.2 \u00d7 16 cm'],
+  cheap: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'Raspberry Pi Pico 2 (the brain)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 6 \u00d7 13 cm'],
+  foot: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'Raspberry Pi Pico 2 (the brain)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed square case, about 9.4 \u00d7 9.4 cm'],
+  standard: ['2.7in paper-style (e-ink) screen', '15-key keypad', 'ESP32-S3 Pico (the brain, with Wi-Fi and Bluetooth)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 6 \u00d7 13 cm'],
+  touch: ['2.9in touch paper-style (e-ink) screen', 'Raspberry Pi Pico 2 (the brain)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 6 \u00d7 14 cm'],
+  vellum: ['6in touch paper-style (e-ink) screen with a front light', 'Inkplate 6PLUS board (screen and brain in one, with Wi-Fi and Bluetooth)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 11 \u00d7 18 cm'],
+  glossy: ['4.3in colour touch screen', 'Waveshare ESP32-S3 board (screen and brain in one, with Wi-Fi and Bluetooth)', '4G modem for texts and (network permitting) calls', 'Speaker and microphone', '1200 mAh battery with USB-C charging', 'Side buttons for power and volume', '3D printed case, about 8.2 \u00d7 16 cm'],
 };
 function renderPhoneCard(id) {
   document.body.classList.toggle('buildmode', id === 'build');
@@ -3936,7 +3956,7 @@ async function makeBlueprint() {
   H2('How the side buttons work');
   P('Top, long button: this is the on/off switch. It sits in the battery wire like a drawbridge. Press once and power flows, so the phone starts. Press again and the bridge goes up and everything stops. The charger is wired straight to the battery, so USB charging still works when the phone is off.', { size: 10 });
   P('The two volume buttons: each one joins a brain pin (' + (CUR.touch ? 'GP14 and GP15' : 'GP6 and GP7') + ') to ground when you press it. The brain notices the change and tells the modem to change the volume.', { size: 10 });
-  P('Good to know: The Bone Phone is a learning project, not a certified phone. It cannot be relied on for emergency calls, and the code is free to use under the MIT licence. Brand names belong to their owners and are used only to say which parts fit.', { size: 8.5, color: MUTE });
+  P('Good to know: The Bone Phone is a learning project, not a certified phone. It cannot be relied on for emergency calls, and the code is free to use under the MIT licence. Brand names belong to their owners and are used only to say which parts fit. It is still being tested: nobody has finished one of these phones yet, and voice calls depend on your network and modem. If you know a better way to make this, tell us at github.com/gunpowderstudios/phone.', { size: 8.5, color: MUTE });
   box('You made a phone from scratch. Share it with the hashtag #BonePhone, and ask a grown-up to send a photo to Gunpowder Studios!', { title: 'Well done, maker!', size: 10.5 });
 
   // footer
