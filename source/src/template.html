@@ -226,6 +226,9 @@
   #helpClose:hover { color: var(--ink); }
   body:has(#partsPanel:not([hidden])) #helpCard, body:has(#wirePanel:not([hidden])) #helpCard, body:has(#workPanel:not([hidden])) #helpCard, body.buildmode #helpCard { display: none; }
   @media (max-width: 1100px) { #helpCard { display: none !important; } }
+  #phoneCard .cardbp { display: block; width: 100%; margin: 10px 0 0; padding: 10px 14px; border: 0; border-radius: 999px; background: #232321; color: #efece2; font: inherit; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+  #phoneCard .cardbp:hover { background: #3a3a37; }
+  #phoneCard .cardbp:disabled { opacity: .7; cursor: default; }
   #phoneCard h3 { margin: 0; font-size: 14.5px; font-weight: 650; }
   #phoneCard .ptag { margin: 1px 0 6px; font-style: italic; color: var(--mute); }
   #phoneCard p { margin: 0 0 4px; }

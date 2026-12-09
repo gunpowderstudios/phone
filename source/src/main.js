@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.32';
+const VERSION = 'v2.33';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1811,6 +1811,9 @@ function renderPhoneCard(id) {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   phoneCard.innerHTML = `<h3>${esc(d.name)}</h3><p class="ptag">${esc(d.tag)}</p><h4>What's inside</h4><ul>` +
     (PARTS[id] || []).map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'cardbp'; cb.textContent = 'Download the blueprint (PDF)';
+  cb.addEventListener('click', () => runBlueprint(cb));
+  phoneCard.appendChild(cb);
   phoneCard.hidden = false;
 }
 
@@ -3946,14 +3949,13 @@ async function makeBlueprint() {
   const slug = (SEO[id] && SEO[id][0]) || id;
   saveFile(doc.output('blob'), 'bone-phone-' + slug + '-blueprint.pdf');
 }
-document.querySelectorAll('#btnBlueprint, #btnBlueprint2').forEach((bp) => {
-  bp.addEventListener('click', async () => {
-    const old = bp.textContent; bp.disabled = true; bp.textContent = 'Making your PDF...';
-    try { await makeBlueprint(); bp.textContent = 'Done! Download again'; }
-    catch (err) { console.error(err); bp.textContent = 'Sorry, that did not work'; }
-    bp.disabled = false; setTimeout(() => { bp.textContent = old; }, 3500);
-  });
-});
+async function runBlueprint(bp) {
+  const old = bp.textContent; bp.disabled = true; bp.textContent = 'Making your PDF...';
+  try { await makeBlueprint(); bp.textContent = 'Done! Download again'; }
+  catch (err) { console.error(err); bp.textContent = 'Sorry, that did not work'; }
+  bp.disabled = false; setTimeout(() => { bp.textContent = old; }, 3500);
+}
+document.querySelectorAll('#btnBlueprint, #btnBlueprint2').forEach((bp) => bp.addEventListener('click', () => runBlueprint(bp)));
 
 function tick(now) {
   requestAnimationFrame(tick);
