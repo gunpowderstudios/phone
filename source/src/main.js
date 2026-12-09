@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.47';
+const VERSION = 'v2.48';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -2677,7 +2677,7 @@ function wExtent() {
   });
   SHAPE_EXTRA.custom = Math.max(0, Math.max(my * 2, mx * 2 * 1.7) - H);   // wide shapes need the camera to pull back too
 }
-if (custom.pieces.length) { customBtn.style.display = ''; wExtent(); }
+if (custom.pieces.length) wExtent();   // no Custom button: "Design your own" opens your shape
 function wQueue() { if (wQueued) return; wQueued = true; requestAnimationFrame(() => { wQueued = false; if (curShape === 'custom') applyShape(); }); }
 // every change is also saved in this browser, so a refresh does not lose the design
 function wSaveLocal() {
@@ -2691,7 +2691,6 @@ function customChanged() {
   wSaveLocal();
   refreshOpenings(); if (typeof wOpenSync === 'function') wOpenSync();
   const has = custom.pieces.length > 0;
-  customBtn.style.display = has ? '' : 'none';
   wExtent();
   if (wOpen && has && curShape !== 'custom') chooseShape('custom');
   else if (!has && curShape === 'custom') chooseShape('classic');
