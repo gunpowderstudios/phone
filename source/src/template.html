@@ -65,6 +65,7 @@
   #wOpen .wopts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin: 2px 0 8px; }
   #wOpen input[type=number] { width: 64px; font: inherit; padding: 3px 5px; border: 1px solid var(--line); border-radius: 6px; }
   #wOpen select { font: inherit; font-size: 12px; max-width: 190px; }
+  #wOpen input#wBackMsg { font: inherit; font-size: 12px; width: 100%; max-width: 190px; box-sizing: border-box; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   .prow.sw p { white-space: pre-line; }
   .prow .swdl { margin: 6px 0 2px; padding: 8px 14px; border: 0; border-radius: 999px; background: #1f1f1d; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
   .prow .nick { font-style: normal; font-weight: 600; color: #c46a12; }
@@ -398,7 +399,9 @@
         <p class="wnote">Make the holes in the front of the Funny phone fit the screen or keypad you want to buy. Sizes are in millimetres. The grey squares in the picture are the holes.</p>
         <div id="wOpen"></div>
         <h3>Back of the case</h3>
-        <select id="wBack" aria-label="Name on the back of the case"><option value="engrave">BONE PHONE engraved (prints best)</option><option value="raise">BONE PHONE raised (needs support)</option><option value="off">No name on the back</option></select>
+        <select id="wBack" aria-label="Logo on the back of the case"><option value="engrave">BONE PHONE logo engraved (prints best)</option><option value="raise">BONE PHONE logo raised (needs support)</option></select>
+        <input id="wBackMsg" type="text" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Your own message on the back (one line)" placeholder="Your message, e.g. Love from Dave">
+        <p class="wnote">The logo is always on the back. Add your own name or message under it: one line, up to 16 characters.</p>
         <h3 hidden>Start from</h3>
         <select id="wTemplate" hidden aria-label="Start from a template"><option value="">Add a template...</option><option value="cat">Cat (ears and tail)</option><option value="dog">Dog (ears and tongue)</option><option value="castle">Castle</option><option value="rocket">Rocket</option><option value="bunny">Bunny ears</option><option value="crown">Crown</option></select>
         <h3>Save and print</h3>

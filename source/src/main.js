@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.42';
+const VERSION = 'v2.43';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -393,13 +393,18 @@ const dotMat = new THREE.MeshBasicMaterial({ color: '#2b2b2b', toneMapped: false
 
 // ---------- the name on the back of the case: BONE / PHONE, engraved or raised ----------
 const EMB = 0.08;   // how deep or how tall the lettering is, in cm (0.8 mm)
-let backText = 'engrave';
-try { const v = localStorage.getItem('bonephone.backtext'); if (v === 'engrave' || v === 'raise' || v === 'off') backText = v; } catch (e) { /* storage may be unavailable */ }
+let backText = 'engrave';   // the logo is always on the back: engraved or raised. (An older saved 'off' now means engraved.)
+try { const v = localStorage.getItem('bonephone.backtext'); if (v === 'engrave' || v === 'raise') backText = v; } catch (e) { /* storage may be unavailable */ }
+const BACK_MSG_MAX = 16;
+const cleanMsg = (s) => [...String(s || '').replace(/\s+/g, ' ').trim()].filter((c) => BONEFONT[c]).join('').slice(0, BACK_MSG_MAX).trim();
+let backMsg = '';
+try { backMsg = cleanMsg(localStorage.getItem('bonephone.backmsg')); } catch (e) { /* ignore */ }
+const LOGO_SCALE = 0.7;   // the whole logo is 30% smaller than before
 function backLetters() {   // outlines in cm, centred on the middle of the lettering, not yet mirrored
   const em = BONEFONT._.em, u = 1000 / em, gap = 40, capH = BONEFONT._.cap * u, step = capH + 260;
   const lines = ['BONE', 'PHONE'];
   const widthOf = (s) => [...s].reduce((a, c) => a + BONEFONT[c].adv * u, 0) + gap * (s.length - 1);
-  const k = Math.min(W - 1.8, 4.8) / widthOf('PHONE');
+  const k = LOGO_SCALE * Math.min(W - 1.8, 4.8) / widthOf('PHONE');
   const boneW = widthOf('PHONE') * 0.62, bs = boneW / BONELOGO.w, boneH = BONELOGO.h * bs, boneGap = 330;
   const blockTop = step / 2 + capH / 2, blockBot = -step / 2 - capH / 2 - boneGap - boneH;
   const shiftY = -(blockTop + blockBot) / 2;   // centre text and bone together
@@ -415,6 +420,22 @@ function backLetters() {   // outlines in cm, centred on the middle of the lette
       ox += g.adv * u + gap;
     });
   });
+  if (backMsg) {   // one line of the person's own words under the logo, as big as fits (but never bigger than a modest size)
+    const mw = widthOf(backMsg), km = Math.min(Math.min(W - 1.6, 4.8) / mw, 0.62 / capH);
+    const gapCm = 0.5, capCm = capH * km, logoBot = by * k - 0 /* bone bottom, cm */;
+    const my = logoBot - gapCm - capCm;   // baseline of the message
+    let ox = -mw / 2;
+    const msg = [];
+    [...backMsg].forEach((c) => {
+      const g = BONEFONT[c];
+      const rings = g.rings.map((r) => ({ hole: !!r.h, pts: r.p.reduce((a, v, i) => { if (i % 2 === 0) a.push([(ox + v) * km, my + r.p[i + 1] * km]); return a; }, []) }));
+      if (rings.length) msg.push({ outer: rings.filter((r) => !r.hole).map((r) => r.pts), counters: rings.filter((r) => r.hole).map((r) => r.pts) });
+      ox += g.adv * u + gap;
+    });
+    const lift = (gapCm + capCm) / 2;   // keep the logo and message together, centred
+    out.forEach((l) => { l.outer = l.outer.map((o) => o.map(([x, y]) => [x, y + lift])); l.counters = l.counters.map((o) => o.map(([x, y]) => [x, y + lift])); });
+    msg.forEach((l) => { l.outer = l.outer.map((o) => o.map(([x, y]) => [x, y + lift])); l.counters = l.counters.map((o) => o.map(([x, y]) => [x, y + lift])); out.push(l); });
+  }
   return out;
 }
 function buildBackFace() {
@@ -426,7 +447,6 @@ function buildBackFace() {
     (holes || []).forEach((h) => s.holes.push(new THREE.Path(h)));
     const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 32 }); g.translate(0, 0, -d / 2); return g;
   };
-  if (backText === 'off') { add(shellGeometry(0.15), -0.325); return; }
   const y0 = -H * 0.22;
   // viewed from behind the case, so mirror left-to-right; read the same way up
   const mir = (pts) => pts.map(([x, y]) => new THREE.Vector2(-x, y + y0));
@@ -447,6 +467,11 @@ function buildBackFace() {
       add(g, -0.4 + EMB / 2);
     }));
   }
+}
+function setBackMsg(v) {
+  backMsg = cleanMsg(v);
+  try { localStorage.setItem('bonephone.backmsg', backMsg); } catch (e) { /* ignore */ }
+  buildBackFace();
 }
 function setBackText(v) {
   backText = v;
@@ -4047,6 +4072,12 @@ requestAnimationFrame(tick);
 {
   const sel = document.getElementById('wBack');
   if (sel) { sel.value = backText; sel.addEventListener('change', () => setBackText(sel.value)); }
+  const msg = document.getElementById('wBackMsg');
+  if (msg) {
+    msg.value = backMsg; let tm = 0;
+    msg.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => setBackMsg(msg.value), 250); });
+    msg.addEventListener('change', () => { msg.value = cleanMsg(msg.value); setBackMsg(msg.value); });
+  }
 }
 
 // a friendly note for first-time builders (can be closed; remembered in this browser)
