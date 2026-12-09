@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.34';
+const VERSION = 'v2.35';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1765,7 +1765,7 @@ Object.values(PHONES).forEach((c) => {
 const MODEM_LINE = ['Calls', 'A7682E 4G modem for calls, texts and data. Check your variant does voice.'];
 const NO_LINUX = 'Your own programs (MicroPython or C), not Linux.';
 const SALES = {
-  cheap: { name: 'The Funny Bone', tag: 'Simple and cheap: a paper-style screen and real buttons.', lines: [
+  cheap: { name: 'The Funny Bone', tag: 'Simple and cheap: a paper-style screen and real buttons. The cheap-as-chips starter!', lines: [
     ['Screen', '2.7in e-paper. It only uses power when the picture changes.'],
     ['Keys', '15-key keypad, plus side buttons for power and volume.'],
     ['Brain', 'Pico 2 microcontroller. ' + NO_LINUX + ' No Wi-Fi.'], MODEM_LINE,
