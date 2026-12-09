@@ -3609,7 +3609,9 @@ wTemplate.addEventListener('change', () => {
   }[k];
   if (!T) return;
   wSnap(); T.forEach((p) => custom.pieces.push(p)); wSel = custom.pieces.length - 1; wVert = -1; wVerts = new Set();
+  if (k === 'bone' && (!wNameEl.value || wNameEl.value === 'My shape')) wNameEl.value = 'Bone';   // the Bone template is cream and called Bone, like the Bone button
   wUpdateProps(); customChanged();
+  if (k === 'bone') swatches.children[Object.keys(THEMES).indexOf('paper')].click();
 });
 
 // ---- Openings: resize or remove the screen window and the keypad holes ----
