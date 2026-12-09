@@ -64,6 +64,9 @@
   #wOpen .wopt { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; margin: 4px 0; }
   #wOpen .wopts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin: 2px 0 8px; }
   #wOpen input[type=number] { width: 64px; font: inherit; padding: 3px 5px; border: 1px solid var(--line); border-radius: 6px; }
+  #wSwatches { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; }
+  #wSwatches .sw { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); cursor: pointer; }
+  #wSwatches .sw.on { outline: 2px solid var(--ink); outline-offset: 2px; background-clip: padding-box; }
   #wOpen select { font: inherit; font-size: 12px; max-width: 190px; }
   #wOpen input#wBackMsg { font: inherit; font-size: 12px; width: 100%; max-width: 190px; box-sizing: border-box; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   .prow.sw p { white-space: pre-line; }
@@ -395,6 +398,8 @@
         <div id="wProps"></div>
         <h3>Upload a sketch</h3>
         <p class="wnote">Draw a bold shape with a thick dark pen on plain white paper. A closed outline or a filled-in shape both work. Take a photo in good light, or scan it, then press <b>Upload a sketch</b>. The editor traces round the edge, turns it to run along the phone, centres it, and sizes it so the whole phone fits inside. One shape per picture. A black shape on a see-through PNG works too.</p>
+        <h3>Colour</h3>
+        <div id="wSwatches"></div>
         <h3>Openings</h3>
         <p class="wnote">Make the holes in the front of the Funny phone fit the screen or keypad you want to buy. Sizes are in millimetres. The grey squares in the picture are the holes.</p>
         <div id="wOpen"></div>

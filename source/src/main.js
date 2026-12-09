@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.43';
+const VERSION = 'v2.44';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -1607,6 +1607,7 @@ btnSound.addEventListener('click', () => {
   if (soundOn) sndClick();
 });
 controls.addEventListener('start', () => { camGoal = null; tgtGoal = null; setSpin(false); });
+const wSw = document.getElementById('wSwatches');
 Object.entries(THEMES).forEach(([key, t], i) => {
   const b = document.createElement('button');
   b.className = 'sw' + (i === 0 ? ' on' : '');
@@ -1617,8 +1618,12 @@ Object.entries(THEMES).forEach(([key, t], i) => {
     applyTheme(t);
     swatches.querySelectorAll('.sw').forEach((x) => x.classList.remove('on'));
     b.classList.add('on');
+    wSw.querySelectorAll('.sw').forEach((x, j) => x.classList.toggle('on', j === i));
   });
   swatches.appendChild(b);
+  const b2 = b.cloneNode(false); b2.className = 'sw' + (i === 0 ? ' on' : '');
+  b2.addEventListener('click', () => b.click());
+  wSw.appendChild(b2);
 });
 
 // ---------- parts lists with links (UK prices as found, they will change) ----------
@@ -2551,7 +2556,7 @@ const HELP = {
   box: 'Drag from one corner to the opposite corner.',
   pen: 'Click to put down a corner. Click and drag to pull out a curve. Click the first dot to close the shape.',
 };
-let wOpen = false, wTool = 'move', wSel = -1, wVert = -1, wDraft = null, wPen = null, wDrag = null, wCur = null, wHist = [], wQueued = false;
+let wOpen = false, wTool = 'move', wSel = -1, wVert = -1, wVerts = new Set(), wDraft = null, wPen = null, wDrag = null, wCur = null, wHist = [], wQueued = false;
 let wS = 20, wOx = 0, wOy = 0, wCw = 0, wCh = 0, wDpr = 1;
 const snap = (v) => Math.round(v * 10) / 10;
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -2839,11 +2844,11 @@ function wDraw() {
           wg.beginPath(); wg.arc(toX(a[kx]), toY(a[ky]), 5.5, 0, Math.PI * 2); wg.fillStyle = '#1d4fa3'; wg.fill(); wg.strokeStyle = '#fff'; wg.lineWidth = 1.5; wg.stroke();
         });
       });
-      p.bez.forEach((a, i) => dot(a.x, a.y, i === wVert, false));
+      p.bez.forEach((a, i) => dot(a.x, a.y, i === wVert || wVerts.has(i), false));
     }
     else if (p.pts.length <= MAXH) {
       p.pts.forEach((q, i) => { const n = p.pts[(i + 1) % p.pts.length]; dot((q[0] + n[0]) / 2, (q[1] + n[1]) / 2, false, true); });
-      p.pts.forEach((q, i) => dot(q[0], q[1], i === wVert, false));
+      p.pts.forEach((q, i) => dot(q[0], q[1], i === wVert || wVerts.has(i), false));
     }
   }
   if (p && wTool === 'move') {
@@ -2855,6 +2860,11 @@ function wDraw() {
       wg.beginPath(); wg.rect(toX(bx) - 7, toY(by) - 7, 14, 14);
       wg.fillStyle = '#1d4fa3'; wg.fill(); wg.strokeStyle = '#fff'; wg.lineWidth = 2; wg.stroke();
     });
+  }
+  if (wDrag && wDrag.k === 'marq') {
+    const x0 = Math.min(wDrag.px0, wDrag.px1), y0 = Math.min(wDrag.py0, wDrag.py1);
+    wg.beginPath(); wg.rect(x0, y0, Math.abs(wDrag.px1 - wDrag.px0), Math.abs(wDrag.py1 - wDrag.py0));
+    wg.fillStyle = 'rgba(214,51,43,.10)'; wg.fill(); wg.setLineDash([4, 3]); wg.strokeStyle = '#d6332b'; wg.lineWidth = 1.5; wg.stroke(); wg.setLineDash([]);
   }
   if (wDraft && wDraft.length) {
     wg.beginPath(); wDraft.forEach((q, i) => (i ? wg.lineTo(toX(q[0]), toY(q[1])) : wg.moveTo(toX(q[0]), toY(q[1]))));
@@ -3177,7 +3187,7 @@ function wUpdateProps() {
   custom.pieces.forEach((q, i) => {
     const b = document.createElement('button');
     b.className = 'wb' + (i === wSel ? ' on' : ''); b.textContent = (q.t === 'circle' ? 'Circle ' : 'Shape ') + (i + 1);
-    b.addEventListener('click', () => { wSel = i; wVert = -1; wSetTool('move', true); });
+    b.addEventListener('click', () => { wSel = i; wVert = -1; wVerts = new Set(); wSetTool('move', true); });
     wChips.appendChild(b);
   });
   wProps.innerHTML = '';
@@ -3202,7 +3212,9 @@ function wUpdateProps() {
     <label>Place on <select id="wOn"><option value="both">Both halves</option><option value="front">Front half</option><option value="back">Back half</option></select></label>
     <label>Thickness <input type="range" id="wDepth" min="0.3" max="1.6" step="0.1"><span id="wDepthV"></span></label>
     <label><input type="checkbox" id="wMirror"> Same on the other side</label>
-    <div class="wrow"><button class="wb" id="wPtKind">Curved point</button><button class="wb" id="wDelCorner">Remove corner</button><button class="wb" id="wDelPiece">Delete shape</button></div>`);
+    <div class="wrow"><button class="wb" id="wPtKind">Curved point</button><button class="wb" id="wDelCorner">Remove corner</button><button class="wb" id="wDelPiece">Delete shape</button></div>
+    <div class="wrow"><button class="wb" id="wAllPts">Select all points</button></div>
+    <p class="wnote" id="wGrpNote"></p>`);
   const on = document.getElementById('wOn'), dp = document.getElementById('wDepth'), mi = document.getElementById('wMirror');
   on.value = p.on; dp.value = p.depth; mi.checked = p.mirror;
   document.getElementById('wDepthV').textContent = p.depth.toFixed(1) + ' cm';
@@ -3222,6 +3234,9 @@ function wUpdateProps() {
     pk.onclick = () => { wSnap(); bzToggle(p, wVert); wUpdateProps(); customChanged(); };
   }
   document.getElementById('wDelPiece').onclick = wDeletePiece;
+  { const ap = document.getElementById('wAllPts'), gn = document.getElementById('wGrpNote');
+    ap.style.display = p.t === 'poly' ? '' : 'none'; ap.onclick = wSelectAllPoints;
+    gn.textContent = p.t !== 'poly' ? '' : (wVerts.size > 1 ? wVerts.size + ' points picked: drag any one and they all move together. Shift-click a point to add or remove it.' : 'Tip: hold Shift and click several points, or Shift-drag a box round them, then drag them together.'); }
   document.getElementById('wBig').onclick = () => wXform((x, y, cx, cy) => [cx + (x - cx) * 1.15, cy + (y - cy) * 1.15], 1.15);
   document.getElementById('wSmall').onclick = () => wXform((x, y, cx, cy) => [cx + (x - cx) / 1.15, cy + (y - cy) / 1.15], 1 / 1.15);
   const turn = (a) => () => wXform((x, y, cx, cy) => { const dx = x - cx, dy = y - cy, c = Math.cos(a), s = Math.sin(a); return [cx + dx * c - dy * s, cy + dx * s + dy * c]; }, 1);
@@ -3244,7 +3259,7 @@ function wUpdateProps() {
       wSnap(); q.bez.forEach((a, i) => { if (!a.s) bzToggle(q, i); }); wUpdateProps(); customChanged(); wMsgSet('Every point is now curved. Double-click a point to make it sharp again.'); return;
     }
     if (q.pts.length > 150) { wMsgSet('That shape is already very smooth.'); return; }
-    wSnap(); q.pts = chaikin(q.pts, 1).map((v) => v.map(r2)); delete q.bez; wVert = -1; wUpdateProps(); customChanged();
+    wSnap(); q.pts = chaikin(q.pts, 1).map((v) => v.map(r2)); delete q.bez; wVert = -1; wVerts = new Set(); wUpdateProps(); customChanged();
   };
   document.getElementById('wCopy').onclick = () => {
     const q = custom.pieces[wSel]; if (!q) return; wSnap();
@@ -3252,7 +3267,7 @@ function wUpdateProps() {
     if (c.t === 'circle') c.c = [c.c[0] + 0.6, c.c[1] - 0.6];
     else if (c.bez) { bzMap(c, (x, y) => [x + 0.6, y - 0.6]); c.pts = bzFlatten(c.bez); }
     else c.pts = c.pts.map((v) => [v[0] + 0.6, v[1] - 0.6]);
-    custom.pieces.push(c); wSel = custom.pieces.length - 1; wVert = -1; wUpdateProps(); customChanged();
+    custom.pieces.push(c); wSel = custom.pieces.length - 1; wVert = -1; wVerts = new Set(); wUpdateProps(); customChanged();
   };
 }
 function wXform(fn, rscale) {
@@ -3284,7 +3299,7 @@ function wPastePieces(pieces) {
   if (!pieces || !pieces.length) { wMsgSet('There is nothing to paste yet. Copy or cut a shape first.'); return; }
   wSnap(); wPasteN++;
   pieces.forEach((q) => { const c = JSON.parse(JSON.stringify(q)); wShiftPiece(c, 0.6 * wPasteN, -0.6 * wPasteN); custom.pieces.push(c); });
-  wSel = custom.pieces.length - 1; wVert = -1;
+  wSel = custom.pieces.length - 1; wVert = -1; wVerts = new Set();
   if (wTool !== 'move') wSetTool('move', true);
   wUpdateProps(); customChanged();
 }
@@ -3304,11 +3319,11 @@ document.addEventListener('paste', (e) => {
   try { const t = e.clipboardData.getData('text/plain'); if (t && t.indexOf('bone-phone-shape') >= 0) pieces = wSanitise(JSON.parse(t)).pieces; } catch (err) { pieces = null; }
   wPastePieces(pieces && pieces.length ? pieces : (wClip ? [wClip] : null));
 });
-function wDeletePiece() { if (wSel < 0) return; wSnap(); custom.pieces.splice(wSel, 1); wSel = -1; wVert = -1; wUpdateProps(); customChanged(); }
+function wDeletePiece() { if (wSel < 0) return; wSnap(); custom.pieces.splice(wSel, 1); wSel = -1; wVert = -1; wVerts = new Set(); wUpdateProps(); customChanged(); }
 function wDeleteCorner() {
   const p = custom.pieces[wSel]; if (!p || p.t !== 'poly' || wVert < 0) return;
-  if (p.bez) { if (p.bez.length <= 3) return; wSnap(); p.bez.splice(wVert, 1); p.pts = bzFlatten(p.bez); wVert = -1; wUpdateProps(); customChanged(); return; }
-  if (p.pts.length <= 3) return; wSnap(); p.pts.splice(wVert, 1); wVert = -1; wUpdateProps(); customChanged(); }
+  if (p.bez) { if (p.bez.length <= 3) return; wSnap(); p.bez.splice(wVert, 1); p.pts = bzFlatten(p.bez); wVert = -1; wVerts = new Set(); wUpdateProps(); customChanged(); return; }
+  if (p.pts.length <= 3) return; wSnap(); p.pts.splice(wVert, 1); wVert = -1; wVerts = new Set(); wUpdateProps(); customChanged(); }
 function wFinishPoly() {
   if (!wDraft || wDraft.length < 3) { wMsgSet('A shape needs at least 3 corners.'); return; }
   const pts = wDraft; wDraft = null; wAdd({ t: 'poly', pts });
@@ -3321,12 +3336,12 @@ function wAdd(p) {
   wSnap();
   const cx = p.t === 'circle' ? p.c[0] : p.pts.reduce((a, q) => a + q[0], 0) / p.pts.length;
   Object.assign(p, { depth: 0.8, on: 'both', mirror: cx > 0.3 });
-  custom.pieces.push(p); wSel = custom.pieces.length - 1; wVert = -1;
+  custom.pieces.push(p); wSel = custom.pieces.length - 1; wVert = -1; wVerts = new Set();
   wSetTool('move', true); customChanged();
 }
 function wSetTool(t, keepSel) {
   wTool = t; wDraft = null; wPen = null; wDrag = null;
-  if (!keepSel && t !== 'move') { wSel = -1; wVert = -1; }
+  if (!keepSel && t !== 'move') { wSel = -1; wVert = -1; wVerts = new Set(); }
   document.querySelectorAll('#wTools [data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   wCanvas.style.cursor = t === 'move' ? 'default' : 'crosshair';
   wUpdateProps(); wDraw();
@@ -3372,16 +3387,28 @@ wCanvas.addEventListener('pointerdown', (e) => {
   const [px, py] = wPx(e); const [x, y] = fromPx(px, py); const [sx, sy] = clampPt(snap(x), snap(y));
   if (wTool === 'move') {
     const h = wHit(px, py);
-    if (h) {
+    const sp = custom.pieces[wSel];
+    if (h && (h.k === 'v' || h.k === 'ba') && e.shiftKey) {   // shift-click adds or removes a point from the group
+      if (wVert >= 0) wVerts.add(wVert);
+      if (wVerts.has(h.i)) { wVerts.delete(h.i); if (wVert === h.i) wVert = wVerts.size ? [...wVerts][wVerts.size - 1] : -1; }
+      else { wVerts.add(h.i); wVert = h.i; }
+      wUpdateProps(); wDraw(); return;
+    }
+    if (h && (h.k === 'v' || h.k === 'ba') && wVerts.size > 1 && wVerts.has(h.i)) {   // drag the whole group together
+      wSnap(); wVert = h.i;
+      wDrag = { k: 'grp', x0: x, y0: y, orig: JSON.parse(JSON.stringify(sp)), moved: false };
+    } else if (h) {
       wSnap(); wDrag = { k: h.k, i: h.i, w: h.w, moved: false };
-      if (h.k === 'ba' || h.k === 'bh') { wVert = h.i; wUpdateProps(); }
+      if (h.k === 'ba' || h.k === 'bh' || h.k === 'v') { wVert = h.i; wVerts = new Set([h.i]); wUpdateProps(); }
       if (h.k === 'ba') wDrag = { k: 'ba', i: h.i, x0: x, y0: y, orig: JSON.parse(JSON.stringify(custom.pieces[wSel])), moved: false };
       if (h.k === 'box') wDrag = { k: 'stretch', h: h.h, orig: JSON.parse(JSON.stringify(custom.pieces[wSel])), moved: false };
-      if (h.k === 'v') { wVert = h.i; wUpdateProps(); }
+    } else if (e.shiftKey && sp && sp.t === 'poly') {   // shift-drag on empty space draws a box that picks up the points inside it
+      wDrag = { k: 'marq', px0: px, py0: py, px1: px, py1: py, moved: false };
     } else {
       const hit = wPieceAt(x, y);
       const i = hit ? hit.i : -1;
-      if (i !== wSel) { wSel = i; wVert = -1; wUpdateProps(); }
+      if (i !== wSel) { wSel = i; wVert = -1; wVerts = new Set(); wVerts = new Set(); wUpdateProps(); }
+      else if (!hit) { wVerts = new Set(); wVert = -1; wVerts = new Set(); wUpdateProps(); }
       if (hit) { wSnap(); wDrag = { k: 'move', x0: x, y0: y, sgn: hit.sgn, orig: JSON.parse(JSON.stringify(custom.pieces[i])), moved: false }; }
     }
   } else if (wTool === 'pen') {
@@ -3404,6 +3431,15 @@ wCanvas.addEventListener('pointermove', (e) => {
   if (wDrag) {
     wDrag.moved = true;
     if (wDrag.k === 'circle' || wDrag.k === 'box') { wDrag.x1 = sx; wDrag.y1 = sy; }
+    else if (wDrag.k === 'marq') { wDrag.px1 = px; wDrag.py1 = py; }
+    else if (wDrag.k === 'grp' && p) {
+      const dx = snap(x - wDrag.x0), dy = snap(y - wDrag.y0), o = wDrag.orig;
+      if (p.bez) {
+        wVerts.forEach((i) => { const a = p.bez[i], b = o.bez[i]; if (!a || !b) return; a.x = b.x + dx; a.y = b.y + dy; a.ix = b.ix + dx; a.iy = b.iy + dy; a.ox = b.ox + dx; a.oy = b.oy + dy; });
+        p.pts = bzFlatten(p.bez);
+      } else wVerts.forEach((i) => { if (o.pts[i]) p.pts[i] = clampPt(o.pts[i][0] + dx, o.pts[i][1] + dy); });
+      wQueue();
+    }
     else if (wDrag.k === 'draw') {
       const last = wDrag.pts[wDrag.pts.length - 1];
       if (Math.hypot(toX(last[0]) - px, toY(last[1]) - py) > 3) wDrag.pts.push(clampPt(x, y));
@@ -3451,6 +3487,11 @@ wCanvas.addEventListener('pointermove', (e) => {
   }
   if (wDrag || wDraft || wPen) wDraw();
 });
+function wSelectAllPoints() {
+  const p = custom.pieces[wSel]; if (!p || p.t !== 'poly') return;
+  const n = p.bez ? p.bez.length : p.pts.length;
+  wVerts = new Set(Array.from({ length: n }, (_, i) => i)); wVert = n - 1; wUpdateProps(); wDraw();
+}
 function wPointerEnd() {
   if (!wDrag) return;
   const d = wDrag; wDrag = null;
@@ -3461,6 +3502,17 @@ function wPointerEnd() {
     if (simp.length >= 3) { const sm = chaikin(simp, 2).map((v) => v.map(r2)); wAdd({ t: 'poly', pts: sm }); }
     else wMsgSet('Draw a bigger loop and let go to make a shape.');
   } else if (d.k === 'penh') { wUpdateProps(); }
+  else if (d.k === 'marq') {
+    const p = custom.pieces[wSel];
+    if (p && d.moved) {
+      const x0 = Math.min(d.px0, d.px1), x1 = Math.max(d.px0, d.px1), y0 = Math.min(d.py0, d.py1), y1 = Math.max(d.py0, d.py1);
+      const src = p.bez ? p.bez.map((a) => [a.x, a.y]) : p.pts;
+      if (wVert >= 0) wVerts.add(wVert);
+      src.forEach((q, i) => { const X = toX(q[0]), Y = toY(q[1]); if (X >= x0 && X <= x1 && Y >= y0 && Y <= y1) wVerts.add(i); });
+      wVert = wVerts.size ? [...wVerts][wVerts.size - 1] : -1;
+    }
+    wUpdateProps();
+  }
   else { if (d.moved || d.k === 'v' || d.k === 'stretch') customChanged(); wUpdateProps(); }
   wDraw();
 }
@@ -3475,7 +3527,7 @@ wCanvas.addEventListener('pointercancel', wPointerEnd);
 function wUndo() {
   const prev = wHist.pop();
   if (!prev) { wMsgSet('Nothing to undo.'); return; }
-  custom = JSON.parse(prev); wSel = -1; wVert = -1; wDraft = null; wPen = null; wNameEl.value = custom.name;
+  custom = JSON.parse(prev); wSel = -1; wVert = -1; wVerts = new Set(); wDraft = null; wPen = null; wNameEl.value = custom.name;
   wUpdateProps(); customChanged();
 }
 document.getElementById('wUndo').addEventListener('click', wUndo);
@@ -3485,7 +3537,7 @@ function wClearUI(ask) {
   if (ask) {
     wClearBox.innerHTML = `<div class="wwarn"><b>Start again?</b> This will delete ${n === 1 ? 'your shape' : 'all ' + n + ' of your shapes'}. You can press Undo straight afterwards to get ${n === 1 ? 'it' : 'them'} back.</div>
       <div class="wrow"><button class="wb danger" id="wClearYes">Yes, start again</button><button class="wb" id="wClearNo">No, keep my shapes</button></div>`;
-    document.getElementById('wClearYes').onclick = () => { wSnap(); custom.pieces = []; wSel = -1; wVert = -1; wClearUI(false); wUpdateProps(); customChanged(); wMsgSet('All clear. Press Undo if you change your mind.'); };
+    document.getElementById('wClearYes').onclick = () => { wSnap(); custom.pieces = []; wSel = -1; wVert = -1; wVerts = new Set(); wClearUI(false); wUpdateProps(); customChanged(); wMsgSet('All clear. Press Undo if you change your mind.'); };
     document.getElementById('wClearNo').onclick = () => wClearUI(false);
     wClearBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   } else {
@@ -3507,7 +3559,7 @@ wFile.addEventListener('change', async () => {
   if (!f) return;
   try {
     const loaded = wSanitise(JSON.parse(await f.text()));
-    wSnap(); custom = loaded; wSel = -1; wVert = -1; wNameEl.value = custom.name;
+    wSnap(); custom = loaded; wSel = -1; wVert = -1; wVerts = new Set(); wNameEl.value = custom.name;
     wUpdateProps(); customChanged();
     wMsgSet(`Loaded ${custom.pieces.length} shape${custom.pieces.length === 1 ? '' : 's'}.`);
   } catch (err) { wMsgSet(err && err.message ? err.message : 'Could not read that file.'); }
@@ -3547,7 +3599,7 @@ wTemplate.addEventListener('change', () => {
     crown: [{ t: 'poly', pts: [[-hw + 0.3, hh - 0.4], [-hw + 0.3, hh + 1.4], [-hw / 2, hh + 0.5], [0, hh + 1.6], [hw / 2, hh + 0.5], [hw - 0.3, hh + 1.4], [hw - 0.3, hh - 0.4]].map((q) => [snap(q[0]), snap(q[1])]), depth: 0.8, on: 'both', mirror: false }],
   }[k];
   if (!T) return;
-  wSnap(); T.forEach((p) => custom.pieces.push(p)); wSel = custom.pieces.length - 1; wVert = -1;
+  wSnap(); T.forEach((p) => custom.pieces.push(p)); wSel = custom.pieces.length - 1; wVert = -1; wVerts = new Set();
   wUpdateProps(); customChanged();
 });
 
@@ -3637,6 +3689,7 @@ workPanel.addEventListener('keydown', (e) => {
   else if ((e.key === 'Delete' || e.key === 'Backspace') && wPen) { e.preventDefault(); wPen.pop(); if (!wPen.length) wPen = null; wUpdateProps(); wDraw(); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && !wDraft) { e.preventDefault(); if (wVert >= 0) wDeleteCorner(); else wDeletePiece(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); wUndo(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); wSelectAllPoints(); }
 });
 
 // ---------- resize + loop ----------
