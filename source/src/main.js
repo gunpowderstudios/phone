@@ -13,7 +13,7 @@ import STARTER_ESP32 from './starter/esp32.py';
 // ---------------------------------------------------------------
 // Change the name here and it updates everywhere (page, screen, back of phone)
 const PROJECT_NAME = 'The Bone Phone';
-const VERSION = 'v2.44';
+const VERSION = 'v2.45';
 // ---------------------------------------------------------------
 
 document.title = PROJECT_NAME + ' \u00a9 - Design and build your own phone and print it at home';
@@ -392,14 +392,15 @@ const dotMat = new THREE.MeshBasicMaterial({ color: '#2b2b2b', toneMapped: false
 
 
 // ---------- the name on the back of the case: BONE / PHONE, engraved or raised ----------
-const EMB = 0.08;   // how deep or how tall the lettering is, in cm (0.8 mm)
+const EMB = 0.1;   // how deep the engraving is, in cm (1.0 mm)
+const RAISE = 0.11;   // how tall raised lettering stands, in cm (1.1 mm)
 let backText = 'engrave';   // the logo is always on the back: engraved or raised. (An older saved 'off' now means engraved.)
 try { const v = localStorage.getItem('bonephone.backtext'); if (v === 'engrave' || v === 'raise') backText = v; } catch (e) { /* storage may be unavailable */ }
 const BACK_MSG_MAX = 16;
 const cleanMsg = (s) => [...String(s || '').replace(/\s+/g, ' ').trim()].filter((c) => BONEFONT[c]).join('').slice(0, BACK_MSG_MAX).trim();
 let backMsg = '';
 try { backMsg = cleanMsg(localStorage.getItem('bonephone.backmsg')); } catch (e) { /* ignore */ }
-const LOGO_SCALE = 0.7;   // the whole logo is 30% smaller than before
+const LOGO_SCALE = 0.84;   // the whole logo (30% smaller, then 20% bigger again)
 function backLetters() {   // outlines in cm, centred on the middle of the lettering, not yet mirrored
   const em = BONEFONT._.em, u = 1000 / em, gap = 40, capH = BONEFONT._.cap * u, step = capH + 260;
   const lines = ['BONE', 'PHONE'];
@@ -421,7 +422,7 @@ function backLetters() {   // outlines in cm, centred on the middle of the lette
     });
   });
   if (backMsg) {   // one line of the person's own words under the logo, as big as fits (but never bigger than a modest size)
-    const mw = widthOf(backMsg), km = Math.min(Math.min(W - 1.6, 4.8) / mw, 0.62 / capH);
+    const mw = widthOf(backMsg), km = Math.min(Math.min(W - 1.2, 5.76) / mw, 0.744 / capH);
     const gapCm = 0.5, capCm = capH * km, logoBot = by * k - 0 /* bone bottom, cm */;
     const my = logoBot - gapCm - capCm;   // baseline of the message
     let ox = -mw / 2;
@@ -455,7 +456,7 @@ function buildBackFace() {
     add(shellGeometry(0.15), -0.325);
     letters.forEach((l) => l.outer.forEach((o) => {
       const sh = new THREE.Shape(mir(o)); l.counters.forEach((c) => sh.holes.push(new THREE.Path(mir(c))));
-      const d = EMB + 0.03, g = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 8 }); g.translate(0, 0, -d);
+      const d = RAISE + 0.03, g = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 8 }); g.translate(0, 0, -d);
       add(g, -0.4 + 0.03);
     }));
   } else {
