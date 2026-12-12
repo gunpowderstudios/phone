@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.89";
+    LR = "v2.90";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -70491,7 +70491,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       Lr.updateMatrixWorld(!0);
       let items = parts.map((p, i) => { let b = new Sr().setFromObject(p.group), s = new Se(); b.getSize(s); let c = new Se(); b.getCenter(c); return { p, i, w: s.x, h: s.y, c }; });
       items = items.filter((x) => isFinite(x.w) && isFinite(x.h) && x.w > 0.05 && x.h > 0.05);
-      let gap = 1.8, lab = 4.2, minW = 6.6;
+      let gap = 1.8, lab = 5.8, minW = 7.4;
       let shells = items.filter((x) => /shell/i.test(x.p.label)).sort((a, b) => (/front/i.test(a.p.label) ? -1 : 1) - (/front/i.test(b.p.label) ? -1 : 1));
       let rest = items.filter((x) => !shells.includes(x)).sort((a, b) => b.h * b.w - a.h * a.w);
       let LW = shells.length ? Math.max(...shells.map((x) => Math.max(x.w, minW))) + gap : 0, LH = shells.reduce((s, x) => s + x.h + gap + lab, 0);
@@ -70524,17 +70524,17 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       items.forEach((x, k) => {
         let v = new Se(x.cx, x.cy - x.h / 2 - 0.35, 0).project(yn);
         let sx = (v.x * 0.5 + 0.5) * W, sy = (-v.y * 0.5 + 0.5) * Hh;
-        let r = 20;
+        let r = 25;
         g.fillStyle = "#e08a2e"; g.beginPath(); g.arc(sx - 0, sy + r + 4, r, 0, 7); g.fill();
-        g.fillStyle = "#fff"; g.font = "700 24px Helvetica, Arial, sans-serif"; g.textBaseline = "middle"; g.fillText(String(k + 1), sx, sy + r + 5);
-        g.fillStyle = "#2a2a2a"; g.font = "600 25px Helvetica, Arial, sans-serif"; g.textBaseline = "top";
+        g.fillStyle = "#fff"; g.font = "700 30px Helvetica, Arial, sans-serif"; g.textBaseline = "middle"; g.fillText(String(k + 1), sx, sy + r + 5);
+        g.fillStyle = "#2a2a2a"; g.font = "600 34px Helvetica, Arial, sans-serif"; g.textBaseline = "top";
         let name = String(x.p.label).replace(/ - .*/, ""), sub = (String(x.p.label).split(" - ")[1] || "");
         let maxPx = (x.cellW || 8.4) * pxu - 14, lines = [], cur2 = "";
         name.split(" ").forEach((wd) => { let tst = cur2 ? cur2 + " " + wd : wd; if (g.measureText(tst).width > maxPx && cur2) { lines.push(cur2); cur2 = wd; } else cur2 = tst; });
         cur2 && lines.push(cur2);
-        let yy = sy + 2 * r + 12;
-        lines.forEach((ln) => { g.fillText(ln, sx, yy); yy += 30; });
-        sub && ((g.fillStyle = "#7a7468"), (g.font = "400 22px Helvetica, Arial, sans-serif"), g.fillText(sub, sx, yy + 2));
+        let yy = sy + 2 * r + 14;
+        lines.forEach((ln) => { g.fillText(ln, sx, yy); yy += 40; });
+        sub && ((g.fillStyle = "#7a7468"), (g.font = "400 28px Helvetica, Arial, sans-serif"), g.fillText(sub, sx, yy + 3));
       });
       let o2 = {}; out = { url: scottyCrop(cv, "f", o2), ar: o2.fAr || W / Hh };
     } finally {
