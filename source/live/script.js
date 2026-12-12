@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.85";
+    LR = "v2.86";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -67939,7 +67939,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     }
     ideasBox.hidden = !1;
   }
-  var ideaSub = { classic: "The plain starter", cat: "Ears and whiskers", dog: "Floppy ears", castle: "Towers and battlements", bone: "Fits the name", flip: "Flip lid, a nod to Star Trek" };
+  var ideaSub = { classic: "Anyone for starters?", cat: "Purrfect for beginners!", dog: "Give the dog a bone!", castle: "A rock-solid case.", bone: "Woof!", flip: "Not a five-year mission!" };
   document.getElementById("ideasClose").addEventListener("click", () => { ideasBox.hidden = !0; });
   ideasBox.addEventListener("click", (ev) => { ev.target === ideasBox && (ideasBox.hidden = !0); });
   Object.values(mr).forEach((n) => {
