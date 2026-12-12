@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.83";
+    LR = "v2.84";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -67860,6 +67860,24 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
   });
   du.appendChild(z2);
   { let nl = document.createElement("div"); nl.id = "ideaNow"; du.insertBefore(nl, z2); }
+  function goHome() {
+    for (let id of ["ideasClose", "partsClose", "wireClose", "workClose"]) {
+      let b = document.getElementById(id);
+      b && b.offsetParent !== null && b.click();
+    }
+    Ts === 1 && wu(!1);
+    ui.autoRotate && O4(!1);
+    F2("cheap"); pu("classic");
+    try { history.replaceState(null, "", location.pathname); } catch {}
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("btnHome").addEventListener("click", goHome);
+  document.getElementById("title").addEventListener("click", goHome);
+  document.getElementById("btnIntro").addEventListener("click", (ev) => {
+    let hd = document.querySelector("body > header"), o = hd.classList.toggle("introopen");
+    ev.currentTarget.setAttribute("aria-expanded", o);
+    ev.currentTarget.innerHTML = o ? "Hide &#9652;" : "About this project &#9662;";
+  });
   var ideasCache = null, ideasBox = document.getElementById("ideas");
   function ideaThumbs() {
     if (ideasCache) return ideasCache;

@@ -381,6 +381,17 @@
   #ideasGrid .idea.mine { border-style: dashed; }
   #ideasGrid .idea b { font-weight: 600; font-size: 14px; margin-top: 6px; }
   #ideasGrid .idea span { font-size: 12px; color: var(--mute); }
+  #btnHome { position: fixed; right: 124px; top: 15px; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.7); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 6; }
+  #btnHome:hover { color: #fff; background: var(--ink); border-color: var(--ink); }
+  body.working #btnHome { display: none; }
+  #btnIntro { display: none; pointer-events: auto; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 4px 0 0; cursor: pointer; text-decoration: underline; }
+  #title { cursor: pointer; }
+  @media (max-width: 700px) {
+    #btnHome { right: 100px; top: 62px; width: 28px; height: 28px; }
+    #btnIntro { display: block; }
+    header p.intro-short { display: none; }
+    header.introopen p.intro-short { display: block; max-width: 280px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -390,11 +401,13 @@
 <header>
   <h1 id="title">The Bone Phone</h1>
   <p class="strap">No tracking. &nbsp;No socials. DUMB by design</p>
+  <button id="btnIntro" aria-expanded="false">About this project &#9662;</button>
   <p class="intro-short">A free, open-source learning project. Choose your phone’s features, source the parts, design and 3D print your own case, and learn how it all works. An experimental DIY phone concept.</p>
 <template id="boneSvg"><svg class="titlebone" viewBox="0 0 880.0 408.4" aria-hidden="true"><path fill="#000" d="M21.5,210.0 L23.2,205.3 L22.8,201.3 L15.0,187.8 L7.4,170.7 L2.4,152.5 L0.3,137.0 L0.3,118.4 L2.4,102.9 L6.4,87.7 L10.9,76.0 L18.1,62.1 L28.9,46.8 L39.7,35.2 L51.7,25.1 L67.4,15.1 L78.9,9.7 L96.6,3.9 L112.0,1.0 L121.3,0.2 L134.0,0.2 L146.5,1.4 L155.6,3.1 L164.7,5.5 L176.5,9.7 L193.3,18.2 L208.6,29.0 L222.3,42.0 L230.2,51.6 L237.2,62.1 L241.7,70.3 L246.9,81.8 L250.4,85.4 L255.7,86.9 L626.3,86.7 L629.6,85.4 L633.1,81.8 L638.3,70.3 L642.8,62.1 L649.8,51.6 L657.7,42.0 L671.4,29.0 L686.7,18.2 L695.0,13.6 L706.3,8.6 L715.3,5.5 L727.4,2.5 L736.7,1.0 L752.3,0.0 L771.1,1.4 L780.3,3.1 L792.4,6.5 L801.1,9.7 L812.6,15.1 L823.2,21.5 L830.8,27.0 L844.8,39.6 L851.1,46.8 L858.5,56.7 L865.0,67.6 L869.1,76.0 L873.6,87.7 L876.2,96.6 L879.4,115.1 L880.0,124.5 L879.7,137.0 L878.6,146.5 L876.2,158.8 L872.6,170.7 L869.1,179.4 L863.4,190.7 L857.7,199.9 L856.8,203.3 L857.7,208.7 L865.0,220.8 L872.6,237.9 L876.9,252.9 L879.4,268.3 L880.0,284.1 L878.6,299.7 L876.2,312.0 L871.5,326.8 L865.0,341.0 L856.7,354.5 L844.8,369.0 L830.8,381.6 L818.0,390.4 L801.1,398.9 L783.4,404.7 L768.0,407.6 L758.7,408.4 L746.0,408.4 L733.5,407.2 L724.4,405.5 L715.3,403.1 L703.5,398.9 L686.7,390.4 L671.4,379.6 L657.7,366.6 L649.8,357.0 L642.8,346.5 L638.3,338.3 L633.1,326.8 L629.6,323.2 L624.3,321.7 L253.7,321.9 L250.4,323.2 L246.9,326.8 L240.3,341.0 L233.8,351.9 L228.3,359.5 L220.2,368.9 L211.0,377.6 L203.7,383.5 L187.9,393.5 L176.5,398.9 L164.7,403.1 L155.6,405.5 L143.3,407.6 L134.0,408.4 L121.3,408.4 L108.9,407.2 L96.6,404.7 L81.7,400.0 L67.4,393.5 L56.8,387.1 L44.3,377.6 L33.0,366.6 L23.3,354.5 L15.0,341.0 L8.5,326.8 L3.8,312.0 L1.4,299.7 L0.0,284.1 L0.6,268.3 L3.1,252.9 L7.4,237.9 L15.0,220.8 L21.5,210.0Z"/></svg></template>
 
 </header>
 <div id="ver"></div>
+<button id="btnHome" aria-label="Home" title="Back to the start"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></button>
 <button id="btnCog" aria-label="Workshop" title="Workshop: design your own case shape"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <div id="total"><div class="amt" id="totalAmt"></div><p>Approx. parts cost<br>Rough UK prices, they will change</p></div>
 <aside id="partsPanel" hidden>
