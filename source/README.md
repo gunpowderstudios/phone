@@ -1,3 +1,5 @@
+> **STALE (v2.48). The current editable source is in `source/live/` (see its README). Do not build the live site from `src/`.**
+
 # The Bone Phone: project brief (paste into Project instructions, or upload as knowledge)
 
 ## What it is

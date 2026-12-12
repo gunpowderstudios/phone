@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bone Phone - Build Your Own Open-Source 3D Printed Phone</title>
+<meta name="description" content="Build your own open-source 3D printed phone. Free plans, a parts list and a case designer, so kids and grown-ups can learn to solder, print and make it their own.">
+<link rel="canonical" href="https://thebonephone.co.uk/">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ebe8df">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Bone Phone">
+<meta property="og:title" content="The Bone Phone - Build Your Own Open-Source 3D Printed Phone">
+<meta property="og:description" content="Build your own open-source 3D printed phone. Free plans, a parts list and a case designer, so kids and grown-ups can learn to solder, print and make it their own.">
+<meta property="og:url" content="https://thebonephone.co.uk/">
+<meta property="og:image" content="https://thebonephone.co.uk/og.png">
+<meta property="og:image:alt" content="The Bone Phone: a yellow 3D printed e-ink phone with a 2.7 inch screen and a 15 key keypad">
+<link rel="image_src" href="https://thebonephone.co.uk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Bone Phone - Build Your Own Open-Source 3D Printed Phone">
+<meta name="twitter:description" content="Build your own open-source 3D printed phone. Free plans, a parts list and a case designer, so kids and grown-ups can learn to solder, print and make it their own.">
+<meta name="twitter:image" content="https://thebonephone.co.uk/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"The Bone Phone","url":"https://thebonephone.co.uk/","description":"Build your own open-source 3D printed phone. Free plans, a parts list and a case designer, so kids and grown-ups can learn to solder, print and make it their own.","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Gunpowder Studios","url":"https://www.gunpowderstudios.co.uk"},"image":["https://thebonephone.co.uk/bone-phone.png","https://thebonephone.co.uk/og.png"],"screenshot":"https://thebonephone.co.uk/og.png"}</script>
+<style>
+  :root { --bg: #ebe8df; --ink: #232321; --mute: #7a786f; --line: #c9c5b8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .lab { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; letter-spacing: .02em;
+    padding: 4px 9px 4px 14px; background: rgba(255,255,255,.72); border: 1px solid var(--line);
+    border-radius: 999px; color: var(--ink); opacity: 0; will-change: transform; }
+  .lab::before { content: ""; position: absolute; left: 5px; top: 50%; width: 5px; height: 5px;
+    margin-top: -2.5px; border-radius: 50%; background: var(--ink); }
+  .lab .cost { margin-left: 8px; font-weight: 600; }
+  #total { position: fixed; right: 24px; bottom: 44px; text-align: right; opacity: 0; pointer-events: none; }
+  #total .amt { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+  #total p { margin: 2px 0 0; font-size: 12px; color: var(--mute); }
+  #opts { position: fixed; left: 24px; top: 50%; transform: translateY(-50%); display: flex;
+    flex-direction: column; align-items: flex-start; gap: 8px; }
+  #opts::before { content: "Optional upgrades"; font-size: 12px; color: var(--mute); padding-left: 4px; }
+  #opts .opt { font: inherit; font-size: 13px; background: rgba(255,255,255,.7); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+  #opts .opt:hover { border-color: var(--ink); }
+  #opts .opt b { margin-left: 8px; font-weight: 600; }
+  #opts .opt.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #partsPanel { position: fixed; right: 24px; top: 108px; width: 360px; max-height: calc(100vh - 230px);
+    overflow-y: auto; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 16px 16px; backdrop-filter: blur(6px); }
+  #partsPanel[hidden] { display: none; }
+  #partsPanel header { position: static; display: flex; justify-content: space-between; align-items: center; pointer-events: auto; }
+  #partsPanel h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  #partsClose { font: inherit; font-size: 18px; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--mute); }
+  #partsPanel h3 { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .bone-parts-group { --part-accent: #77766e; --part-tint: #eeece6; --part-text: #46453f; margin: 7px 0; border: 1px solid var(--line); border-radius: 7px; padding: 0; }
+  .bone-parts-group[data-part-group="brain"] { --part-accent: #bd911d; --part-tint: #fbefc8; --part-text: #684b08; }
+  .bone-parts-group[data-part-group="controls"] { --part-accent: #a56c35; --part-tint: #f4e7d5; --part-text: #75451f; }
+  .bone-parts-group[data-part-group="power"] { --part-accent: #4579ad; --part-tint: #e5edf8; --part-text: #28537d; }
+  .bone-parts-group[data-part-group="calls"] { --part-accent: #c47745; --part-tint: #fbe6d8; --part-text: #84401f; }
+  .bone-parts-group[data-part-group="electronics"] { --part-accent: #8d68ae; --part-tint: #eee6f6; --part-text: #644582; }
+  .bone-parts-group[data-part-group="print"] { --part-accent: #398b87; --part-tint: #dff0ed; --part-text: #275e5b; }
+  .bone-parts-group[data-part-group="software"] { --part-accent: #57886b; --part-tint: #e4efe6; --part-text: #365d44; }
+  .bone-parts-group > summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 10px 9px; background: var(--part-tint); color: var(--part-text); border-left: 4px solid var(--part-accent); border-radius: 6px; }
+  .bone-parts-group[open] > summary { border-radius: 6px 6px 0 0; }
+  .bone-parts-group > .prow { margin: 6px 9px; padding: 8px 7px; border: 0; border-left: 3px solid var(--part-accent); }
+  .bone-parts-group > .prow .ptop { color: var(--part-text); font-weight: 600; }
+  .bone-parts-group > .bone-parts-intro { margin: 9px 10px; }
+  .bone-parts-group > summary:focus-visible, .bone-part-detail > summary:focus-visible { outline: 2px solid var(--part-accent); outline-offset: 2px; }
+  .bone-part-detail { margin-top: 7px; font-size: 12px; }
+  .bone-part-detail > summary { cursor: pointer; color: var(--mute); }
+  .bone-parts-intro { font-size: 12px; line-height: 1.45; color: var(--mute); margin: 5px 0 10px; }
+  .prow { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .ptop { display: flex; justify-content: space-between; gap: 12px; }
+  .ptop b { white-space: nowrap; font-weight: 600; }
+  #wOpen .wopt { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; margin: 4px 0; }
+  #wOpen .wopts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin: 2px 0 8px; }
+  #wOpen input[type=number] { width: 64px; font: inherit; padding: 3px 5px; border: 1px solid var(--line); border-radius: 6px; }
+  #wSwatches { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; }
+  #wSwatches .sw { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); cursor: pointer; }
+  #wSwatches .sw.on { outline: 2px solid var(--ink); outline-offset: 2px; background-clip: padding-box; }
+  #wOpen select { font: inherit; font-size: 12px; max-width: 190px; }
+  #wOpen input#wBackMsg { font: inherit; font-size: 12px; width: 100%; max-width: 190px; box-sizing: border-box; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .prow.sw p { white-space: pre-line; }
+  .prow .swdl { margin: 6px 0 2px; padding: 8px 14px; border: 0; border-radius: 999px; background: #1f1f1d; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  .prow .nick { font-style: normal; font-weight: 600; color: #c46a12; }
+  .prow p { margin: 3px 0 0; font-size: 12px; color: var(--mute); line-height: 1.4; }
+  .plinks { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .plinks a { font-size: 12px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .plinks a:hover { border-bottom-color: var(--ink); }
+  .prow.clickable { cursor: pointer; }
+  .prow.clickable:hover { background: #f4f1e6; }
+  .prow.insp { background: #e4efe7; box-shadow: -8px 0 0 #e4efe7, 8px 0 0 #e4efe7; border-radius: 4px; }
+  #inspectBack { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 12; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #222; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  body.inspecting header p.about { display: none; }
+  #inspectBack[hidden] { display: none; }
+  .prow.hl { background: #fff3c4; box-shadow: -8px 0 0 #fff3c4, 8px 0 0 #fff3c4; border-radius: 4px; }
+  .pnote { margin: 12px 0 0; font-size: 11px; color: var(--mute); line-height: 1.4; }
+  #pintags { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
+  .pintag { position: absolute; left: 0; top: 0; font-size: 11px; font-weight: 600; padding: 2px 7px; background: var(--ink);
+    color: #fff; border-radius: 999px; opacity: 0; white-space: nowrap; }
+  #labels.wiring .cost { display: none; }
+  #wirePanel { position: fixed; right: 24px; top: 108px; width: 420px; max-height: calc(100vh - 230px);
+    overflow-y: auto; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 16px 16px; backdrop-filter: blur(6px); z-index: 6; }
+  #wirePanel[hidden] { display: none; }
+  #wirePanel header { position: static; display: flex; justify-content: space-between; align-items: center; pointer-events: auto; }
+  #wirePanel h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  #wireClose { font: inherit; font-size: 18px; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--mute); }
+  #wirePanel h3 { margin: 16px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  #wirePanel .prow b { font-weight: 600; }
+  #wirePanel .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  #wirePanel .chip { font: inherit; font-size: 12px; color: var(--mute); background: transparent; border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  #wirePanel .chip.on { color: #fff; background: var(--ink); border-color: var(--ink); }
+  .dwrap { margin: 8px 0 0; border: 1px solid var(--line); border-radius: 10px; background: #faf9f4; padding: 6px; }
+  .wdiag { display: block; width: 100%; height: auto; }
+  .dline { transition: opacity .15s; }
+  .dline.hot { stroke-width: 4; }
+  .dline.dim { opacity: .15; }
+  .wrow { display: flex; gap: 10px; cursor: pointer; }
+  .wrow > div { min-width: 0; }
+  .wrow.act { background: rgba(0,0,0,.05); }
+  .wsw { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; border: 1px solid rgba(0,0,0,.25); }
+  #gate { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+  #gate form { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; text-align: center; }
+  #gate h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  #gate p { margin: 0; font-size: 13px; color: var(--mute); }
+  #gate input { font: inherit; font-size: 16px; width: 240px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.8); color: var(--ink); text-align: center; outline: none; }
+  #gate input:focus { border-color: var(--ink); }
+  #gate button { font: inherit; font-size: 14px; padding: 9px 26px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; cursor: pointer; }
+  #gate #gateErr { min-height: 16px; color: #b3402a; }
+  #shapes { position: fixed; left: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 5; }
+  #shapes::before { content: "Case shape"; font-size: 12px; color: var(--mute); padding-left: 4px; margin-bottom: 2px; }
+  #shapes button { font: inherit; font-size: 13px; color: var(--ink); background: rgba(255,255,255,.7); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 16px; cursor: pointer; text-align: left; }
+  #shapes.solo::before { content: "Make it yours"; }
+  #shapes.solo button[data-shape] { display: none !important; }
+  #shapes button:hover { border-color: var(--ink); }
+  #shapes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  @media (max-width: 700px) { #shapes { left: 8px; right: 8px; top: auto; bottom: 92px; transform: none; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    #shapes::before { display: none; } #shapes button { padding: 5px 11px; font-size: 12px; } }
+  #ver { position: fixed; right: 24px; top: 20px; font-size: 13px; font-weight: 600; color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  #tabs { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px;
+    background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(6px); z-index: 5; }
+  #tabs .tab { font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 0; border-radius: 999px;
+    padding: 8px 18px; cursor: pointer; white-space: nowrap; }
+  #tabs .tab:hover { background: rgba(0,0,0,.05); }
+  #tabs .tab.on { background: var(--ink); color: #fff; }
+  #tabs .tab[data-id="build"] { margin-left: 10px; font-weight: 600; border: 1.5px solid var(--ink); position: relative; }
+  #tabs .tab[data-id="build"]::before { content: ""; position: absolute; left: -9px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+  #tabs .tab[data-id="build"].on { background: var(--ink); color: #fff; }
+  body.aboutopen #shapes { opacity: 0; pointer-events: none; }
+  header p.sub { max-width: 340px; font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+  #shapes button.lnk.big { display: block; width: 100%; margin-top: 8px; padding: 14px 18px; font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; background: #e8553d; border: 0; border-radius: 14px; box-shadow: 0 4px 0 #b53c28, 0 8px 18px rgba(232,85,61,.35); cursor: pointer; }
+  #shapes button.lnk.big:hover { background: #f0624a; color: #fff; transform: translateY(-1px); }
+  #blurb { display: none !important; position: fixed; left: 50%; top: 86px; transform: translateX(-50%); font-size: 14px; color: var(--mute); pointer-events: none; white-space: normal; text-align: center; width: 340px; line-height: 1.3; }
+  header { position: fixed; left: 24px; top: 20px; pointer-events: none; }
+  .titlebone { height: .7em; width: auto; vertical-align: baseline; margin: 0 .05em 0 .3em; position: relative; top: .02em; }
+  header h1, header p { pointer-events: auto; user-select: text; -webkit-user-select: text; cursor: text; width: fit-content; }
+  #partsPanel header h1, #partsPanel header p, #wirePanel header h1, #wirePanel header p { width: auto; cursor: auto; }
+  h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  header p { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
+  header p.about { max-width: 330px; margin-top: 10px; font-size: 12.5px; line-height: 1.45; display: none; }
+  header.open p.about { display: block; -webkit-line-clamp: unset; overflow: visible; background: rgba(235,232,223,.94); padding: 10px 12px; margin-left: -12px; border-radius: 12px; }
+  header .more { pointer-events: auto; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 4px 0 0; cursor: pointer; text-decoration: underline; }
+  body:has(#partsPanel:not([hidden])) #phoneCard, body:has(#wirePanel:not([hidden])) #phoneCard { display: none; }
+  #phoneCard ul { margin: 0 0 6px; padding: 0; list-style: none; }
+  #phoneCard li { position: relative; padding-left: 14px; margin: 0 0 3px; }
+  #phoneCard li::before { content: ''; position: absolute; left: 3px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: .55; }
+  #phoneCard h4 { margin: 0 0 4px; font-size: 10.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  header p.strap { margin-top: 4px; white-space: nowrap; font-size: clamp(10px, 2.7vw, 13px); }
+  header p.intro-short { max-width: 295px; margin-top: 9px; font-size: 12px; line-height: 1.45; color: var(--mute); }
+  @media (max-width: 640px) { header p.intro-short { max-width: 240px; font-size: 10.5px; line-height: 1.35; margin-top: 5px; } }
+  body.inspecting header p.intro-short { display: none; }
+  #hint { position: fixed; left: 24px; bottom: 14px; font-size: 12px; color: var(--mute); pointer-events: none; }
+  footer { position: fixed; right: 24px; bottom: 14px; font-size: 12px; color: var(--mute); }
+  footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer a:hover { border-bottom-color: var(--ink); }
+  #ui { position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex;
+    align-items: center; gap: 10px; padding: 8px 12px; background: rgba(255,255,255,.7);
+    border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(6px); }
+  #ui button { font: inherit; font-size: 13px; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+  #ui button:hover { border-color: var(--ink); }
+  #ui button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #swatches { display: flex; gap: 8px; padding-left: 6px; border-left: 1px solid var(--line); }
+  #ui .sw { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); }
+  #ui .sw.on { outline: 2px solid var(--ink); outline-offset: 2px; background-clip: padding-box; }
+  @media (max-width: 640px) { #hint { display: none; } header { left: 16px; top: 62px; } #tabs { top: 10px; } #tabs .tab { padding: 7px 14px; font-size: 13px; } #blurb { display: none; } #ver { top: 70px; right: 16px; }
+    footer { right: 0; left: 0; text-align: center; }
+    #total { bottom: auto; top: 100px; right: 16px; } #total .amt { font-size: 22px; }
+    #opts { left: 0; right: 0; top: auto; bottom: 100px; transform: none; flex-direction: row;
+      flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 10px; }
+    #opts::before { display: none; } #opts .opt { font-size: 12px; padding: 5px 10px; }
+    #ui { gap: 6px; padding: 6px 8px; } #ui button { padding: 6px 9px; font-size: 12px; }
+    #ui .sw { width: 20px; height: 20px; } #swatches { gap: 6px; }
+    #partsPanel, #wirePanel { left: 10px; right: 10px; top: auto; bottom: 150px; width: auto; max-height: 45vh; } }
+
+  /* ---- friendly mobile layout: rows slide sideways, bigger tap targets, panels become bottom sheets ---- */
+  @media (max-width: 640px) {
+    #tabs, #ui, #shapes { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x; }
+    #tabs::-webkit-scrollbar, #ui::-webkit-scrollbar, #shapes::-webkit-scrollbar { display: none; }
+    #tabs { left: 8px; right: 8px; top: 8px; transform: none; justify-content: flex-start; scroll-snap-type: x proximity; }
+    #tabs .tab { flex: 0 0 auto; padding: 10px 16px; font-size: 14px; scroll-snap-align: center; }
+    header { top: 62px; left: 14px; right: 80px; }
+    h1 { font-size: 19px; } header p { font-size: 11.5px; }
+    header p.sub { display: none; }
+    header.open p.sub { display: block; font-size: 11.5px; background: rgba(235,232,223,.94); padding: 10px 12px 0; margin-left: -12px; border-radius: 12px 12px 0 0; }
+    header.open p.about { border-radius: 0 0 12px 12px; margin-top: 0; }
+    #shapes button.lnk.big { order: -1; width: auto; flex: 0 0 auto; margin-top: 0; padding: 9px 16px; font-size: 13px; box-shadow: 0 3px 0 #b53c28; }
+    header p.about { font-size: 10px; line-height: 1.3; max-width: none; margin-top: 6px; display: none; }
+    header.open p.about { display: block; }
+    #ver { top: 66px; right: 14px; font-size: 11px; padding: 2px 8px; }
+    #shapes { left: 8px; right: 8px; bottom: 100px; top: auto; transform: none; flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding: 2px 2px; }
+    #shapes button { flex: 0 0 auto; padding: 8px 14px; font-size: 13px; min-height: 36px; }
+    #ui { left: 8px; right: 8px; bottom: 44px; transform: none; border-radius: 999px; gap: 8px; padding: 7px 10px; justify-content: flex-start; }
+    #ui button { flex: 0 0 auto; padding: 9px 14px; font-size: 13px; min-height: 38px; }
+    #swatches { flex: 0 0 auto; }
+    #ui .sw { width: 28px; height: 28px; min-height: 0; padding: 0; }
+    footer { left: 0; right: 0; bottom: 12px; text-align: center; }
+    #partsPanel, #wirePanel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 46vh; border-radius: 18px 18px 0 0; z-index: 20; padding-bottom: 24px; }
+    #partsPanel header button, #wirePanel header button { min-width: 40px; min-height: 40px; font-size: 22px; }
+    #inspectBack { bottom: 156px; }
+    #wirePanel .chip { padding: 8px 12px; font-size: 13px; }
+    .lab { font-size: 9.5px !important; padding: 2px 6px !important; }
+  }
+
+  #phoneCard { position: fixed; right: 24px; top: 78px; width: 248px; max-height: calc(100vh - 230px); overflow: auto; z-index: 4; background: rgba(255,255,255,.72); border: 1px solid var(--line);
+    border-radius: 14px; padding: 10px 13px 6px; backdrop-filter: blur(6px); font-size: 12px; line-height: 1.38; color: var(--ink); }
+  #phoneCard[hidden] { display: none; }
+  #helpCard { position: fixed; right: 24px; top: 380px; width: 248px; z-index: 4; background: #fff8d9; border: 1px solid #ecd68a; border-radius: 14px; padding: 12px 14px 12px; font-size: 12.5px; line-height: 1.4; color: var(--ink); box-shadow: 0 6px 22px rgba(60,50,10,.08); }
+  #helpCard[hidden], #helpCard.nofit { display: none; }
+  #helpCard h3 { margin: 0 18px 2px 0; font-size: 14.5px; font-weight: 650; }
+  #helpCard .yes { margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+  #helpCard p { margin: 0 0 8px; }
+  #helpCard .hlinks { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 9px; }
+  #helpCard .hlinks a, #helpCard .hlinks button { font: inherit; font-size: 11.5px; line-height: 1.2; padding: 4px 10px; border-radius: 999px; border: 1px solid #dcc66f; background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; }
+  #helpCard .hlinks a:hover, #helpCard .hlinks button:hover { background: #ffefaa; }
+  #helpClose { position: absolute; top: 8px; right: 8px; border: 0; background: none; font-size: 15px; line-height: 1; color: var(--mute); cursor: pointer; padding: 2px 6px; transition: transform .15s; }
+  #helpTitle { cursor: pointer; }
+  #helpCard.shut #helpBody { display: none; }
+  #helpCard.shut #helpClose { transform: rotate(-90deg); }
+  #helpCard.shut h3 { margin-bottom: 0; }
+  #helpClose:hover { color: var(--ink); }
+  body:has(#partsPanel:not([hidden])) #helpCard, body:has(#wirePanel:not([hidden])) #helpCard, body:has(#workPanel:not([hidden])) #helpCard, body.buildmode #helpCard { display: none; }
+  @media (max-width: 1100px) { #helpCard { display: none !important; } }
+  #phoneCard .cardbp { display: block; width: 100%; margin: 10px 0 0; padding: 10px 14px; border: 0; border-radius: 999px; background: #232321; color: #efece2; font: inherit; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+  #phoneCard .cardbp:hover { background: #3a3a37; }
+  #phoneCard .cardbp:disabled { opacity: .7; cursor: default; }
+  #phoneCard h3 { margin: 0; font-size: 14.5px; font-weight: 650; }
+  #phoneCard .model-about { margin: 4px 0 8px; color: var(--mute); font-size: 12px; }
+  #phoneCard .model-about summary { cursor: pointer; width: fit-content; }
+  #phoneCard .model-subtitle { font-size: 12px; line-height: 1.35; color: var(--mute); margin: 4px 0 8px; }
+  #phoneCard .ptag { margin: 1px 0 6px; font-style: italic; color: var(--mute); }
+  #phoneCard p { margin: 0 0 4px; }
+  #phoneCard p b { font-weight: 600; margin-right: 4px; }
+  #phoneCard .pfoot { margin-top: 8px; font-size: 11px; color: var(--mute); }
+  #phoneCard.build { width: 300px; max-height: calc(100vh - 150px); }
+  #phoneCard .bgroup { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 9px; }
+  #phoneCard .bchip { font: inherit; font-size: 11.5px; line-height: 1.2; text-align: left; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: grab; }
+  #phoneCard .bchip .bs { font-size: 10px; color: var(--mute); }
+  #phoneCard .bchip:hover { border-color: #aaa; }
+  #phoneCard .bchip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #phoneCard .bchip.on .bs { color: rgba(255,255,255,.7); }
+  #phoneCard .bchip.dis { opacity: .45; cursor: not-allowed; }
+  #phoneCard .bnote { color: #9a5a00; font-size: 11.5px; }
+  #phoneCard .bhint { font-size: 11.5px; color: var(--mute); margin: 0 0 6px; }
+  #phoneCard .bwants { display: grid; gap: 4px; margin: 0 0 10px; }
+  #phoneCard .bwant { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; font-size: 12.5px; line-height: 1.25; }
+  #phoneCard .bwant:hover { border-color: #aaa; }
+  #phoneCard .bwant.on { border-color: #2f9e5e; background: #f1f9f4; }
+  #phoneCard .bwant input { margin: 2px 0 0; accent-color: #2f9e5e; width: 15px; height: 15px; flex: none; }
+  #phoneCard .bwt small { display: block; font-size: 10.5px; color: #a09d94; }
+  #phoneCard .bwant.on .bwt small { color: #2f7d4f; }
+  #phoneCard .bwt small.miss { color: #b8641a; }
+  #phoneCard .bh { margin-top: 10px; }
+  #phoneCard ul.bfn li { padding-left: 22px; margin-bottom: 5px; }
+  #phoneCard ul.bfn li::before { display: none; }
+  #phoneCard ul.bfn .tick { position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #bbb; font-size: 11px; line-height: 12px; text-align: center; color: #fff; }
+  #phoneCard ul.bfn li.ok .tick { background: #2f9e5e; border-color: #2f9e5e; }
+  #phoneCard ul.bfn li:not(.ok) { color: var(--mute); }
+  #phoneCard ul.bfn small { display: block; font-size: 10.5px; color: #a09d94; }
+  #phoneCard .bpresets { display: flex; flex-wrap: wrap; gap: 5px; }
+  #phoneCard .bpre { font: inherit; font-size: 11.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+  body.bdrag #stage { outline: 2px dashed #2f9e5e; outline-offset: -8px; }
+  @media (max-width: 700px) { body.buildmode #phoneCard { display: block !important; left: 8px; right: 8px; top: auto; bottom: 156px; width: auto; max-height: 34vh; } }
+  body.working #phoneCard { display: none !important; }
+  @media (min-width: 701px) { #shapes { top: auto; bottom: 110px; transform: none; } }
+  @media (max-width: 700px) { body:not(.buildmode) #phoneCard { display: none !important; } body.buildmode #phoneCard[hidden], body.working #phoneCard, body:has(#partsPanel:not([hidden])) #phoneCard, body:has(#wirePanel:not([hidden])) #phoneCard { display: none !important; } }
+  h1 .copy, #gate h2 .copy { font-size: .48em; font-weight: 500; vertical-align: super; margin-left: 3px; color: var(--mute); }
+  #btnCog { position: fixed; right: 84px; top: 15px; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(255,255,255,.75); color: var(--mute); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 6; }
+  #btnCog:hover, #btnCog.on { color: #fff; background: var(--ink); border-color: var(--ink); }
+  #shapes button.lnk { background: transparent; border: 0; padding: 4px 4px 4px 6px; font-size: 12.5px; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; }
+  #shapes button.lnk:hover { color: var(--ink); }
+  body.working #ui, body.working #shapes, body.working #tabs, body.working #total, body.working header, body.working #blurb, body.working #hint,
+  body.working footer, body.working #inspectBack, body.working #ver { display: none !important; }
+  #workPanel { position: fixed; inset: 0; z-index: 30; pointer-events: none; display: flex; }
+  #workPanel[hidden] { display: none; }
+  #workMain { pointer-events: auto; width: min(72vw, 1040px); height: 100%; min-height: 0; background: #f4f2ea; border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; box-shadow: 4px 0 24px rgba(0,0,0,.08); }
+  body.peek #workMain { display: none; }
+  body.wide #workMain { width: 100%; border-right: 0; box-shadow: none; }
+  #wWide { display: inline-block; }
+  .wbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .wbar h2 { margin: 0 4px 0 0; font-size: 19px; font-weight: 650; }
+  .wsaved { margin-left: auto; font-size: 12.5px; color: #3a7d4f; }
+  .wsaved.bad { color: #b3402a; }
+  #workPanel .wb, #workPanel select, #workPanel input[type=text] { font: inherit; font-size: 13.5px; color: var(--ink); background: #fff;
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  #workPanel input[type=text] { cursor: text; width: 150px; }
+  #workPanel .wb:hover, #workPanel select:hover { border-color: var(--ink); }
+  #workPanel .wb.on, #workPanel .wb.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #workPanel .wb.danger { background: #b3402a; color: #fff; border-color: #b3402a; }
+  #wPeek { display: none; }
+  .whelp { margin: 0; padding: 9px 16px; font-size: 14.5px; color: var(--ink); background: #fff7d6; border-bottom: 1px solid var(--line); min-height: 20px; }
+  .wbody { flex: 1; min-height: 0; display: flex; }
+  .wtools { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-right: 1px solid var(--line); overflow-y: auto; }
+  .wtool { width: 78px; padding: 9px 4px; font: inherit; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink); }
+  .wtool i { font-style: normal; font-size: 26px; line-height: 1.15; }
+  .wtool span { font-size: 12.5px; }
+  .wnote { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--mute); }
+  .wtool:hover { border-color: var(--ink); }
+  .wtool.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .wcentre { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px; }
+  #wCanvas { display: block; background: #fbfaf5; border: 1px solid var(--line); border-radius: 12px; touch-action: none; outline: none; }
+  .wright { width: 260px; flex: none; overflow-y: auto; padding: 4px 14px 18px; border-left: 1px solid var(--line); background: rgba(255,255,255,.55); }
+  .wright h3 { margin: 16px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .work-about { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 12px; }
+  .work-about summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+  .wright .wnote { font-size: 12.5px; color: var(--mute); margin: 6px 0; line-height: 1.4; }
+  .wchips, .wrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; align-items: center; }
+  .wright label { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; flex-wrap: wrap; }
+  .wright input[type=range] { flex: 1; min-width: 80px; }
+  .wwarn { background: #fdeceb; border: 1px solid #e8b4ae; color: #7a2a20; border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.4; margin: 6px 0; }
+  #peekBack { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 31; padding: 12px 20px; border-radius: 999px; border: 0; background: #222; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+  #peekBack[hidden] { display: none; }
+  #btnCog { position: fixed; right: 84px; top: 15px; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(255,255,255,.75); color: var(--mute); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 6; }
+  #btnCog:hover, #btnCog.on { color: #fff; background: var(--ink); border-color: var(--ink); }
+  #shapes button.lnk { background: transparent; border: 0; padding: 4px 4px 4px 6px; font-size: 12.5px; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; }
+  #shapes button.lnk:hover { color: var(--ink); }
+  @media (max-width: 640px) {
+    #btnCog { right: 66px; top: 62px; width: 28px; height: 28px; }
+    #workMain { width: 100%; box-shadow: none; border-right: 0; }
+    #wPeek { display: inline-block; }
+    #wWide { display: none; }
+    .wsaved { margin-left: 0; width: 100%; order: 9; }
+    .wbar { padding: 8px 12px; gap: 8px; }
+    .wbody { flex-direction: column; overflow-y: auto; }
+    .wcentre { order: 1; flex: none; height: 44vh; }
+    .wtools { order: 2; flex-direction: row; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 10px; flex: none; }
+    .wtool { flex: 0 0 auto; width: 66px; }
+    .wright { order: 3; width: auto; border-left: 0; overflow: visible; flex: none; }
+    #workPanel input[type=text] { width: 120px; }
+  }
+.bpbtn{display:block;position:sticky;bottom:4px;z-index:2;width:100%;margin:10px 0 4px;box-shadow:0 6px 16px rgba(0,0,0,.22);padding:12px 16px;border:0;border-radius:999px;background:#232321;color:#efece2;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.bpbtn:hover{background:#3a3a37}.bpbtn:disabled{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="pintags"></div>
+<header>
+  <h1 id="title">The Bone Phone</h1>
+  <p class="strap">No tracking. &nbsp;No socials. DUMB by design</p>
+  <p class="intro-short">A free, open-source learning project. Choose your phone’s features, source the parts, design and 3D print your own case, and learn how it all works. An experimental DIY phone concept.</p>
+<template id="boneSvg"><svg class="titlebone" viewBox="0 0 880.0 408.4" aria-hidden="true"><path fill="#000" d="M21.5,210.0 L23.2,205.3 L22.8,201.3 L15.0,187.8 L7.4,170.7 L2.4,152.5 L0.3,137.0 L0.3,118.4 L2.4,102.9 L6.4,87.7 L10.9,76.0 L18.1,62.1 L28.9,46.8 L39.7,35.2 L51.7,25.1 L67.4,15.1 L78.9,9.7 L96.6,3.9 L112.0,1.0 L121.3,0.2 L134.0,0.2 L146.5,1.4 L155.6,3.1 L164.7,5.5 L176.5,9.7 L193.3,18.2 L208.6,29.0 L222.3,42.0 L230.2,51.6 L237.2,62.1 L241.7,70.3 L246.9,81.8 L250.4,85.4 L255.7,86.9 L626.3,86.7 L629.6,85.4 L633.1,81.8 L638.3,70.3 L642.8,62.1 L649.8,51.6 L657.7,42.0 L671.4,29.0 L686.7,18.2 L695.0,13.6 L706.3,8.6 L715.3,5.5 L727.4,2.5 L736.7,1.0 L752.3,0.0 L771.1,1.4 L780.3,3.1 L792.4,6.5 L801.1,9.7 L812.6,15.1 L823.2,21.5 L830.8,27.0 L844.8,39.6 L851.1,46.8 L858.5,56.7 L865.0,67.6 L869.1,76.0 L873.6,87.7 L876.2,96.6 L879.4,115.1 L880.0,124.5 L879.7,137.0 L878.6,146.5 L876.2,158.8 L872.6,170.7 L869.1,179.4 L863.4,190.7 L857.7,199.9 L856.8,203.3 L857.7,208.7 L865.0,220.8 L872.6,237.9 L876.9,252.9 L879.4,268.3 L880.0,284.1 L878.6,299.7 L876.2,312.0 L871.5,326.8 L865.0,341.0 L856.7,354.5 L844.8,369.0 L830.8,381.6 L818.0,390.4 L801.1,398.9 L783.4,404.7 L768.0,407.6 L758.7,408.4 L746.0,408.4 L733.5,407.2 L724.4,405.5 L715.3,403.1 L703.5,398.9 L686.7,390.4 L671.4,379.6 L657.7,366.6 L649.8,357.0 L642.8,346.5 L638.3,338.3 L633.1,326.8 L629.6,323.2 L624.3,321.7 L253.7,321.9 L250.4,323.2 L246.9,326.8 L240.3,341.0 L233.8,351.9 L228.3,359.5 L220.2,368.9 L211.0,377.6 L203.7,383.5 L187.9,393.5 L176.5,398.9 L164.7,403.1 L155.6,405.5 L143.3,407.6 L134.0,408.4 L121.3,408.4 L108.9,407.2 L96.6,404.7 L81.7,400.0 L67.4,393.5 L56.8,387.1 L44.3,377.6 L33.0,366.6 L23.3,354.5 L15.0,341.0 L8.5,326.8 L3.8,312.0 L1.4,299.7 L0.0,284.1 L0.6,268.3 L3.1,252.9 L7.4,237.9 L15.0,220.8 L21.5,210.0Z"/></svg></template>
+
+</header>
+<div id="ver"></div>
+<button id="btnCog" aria-label="Workshop" title="Workshop: design your own case shape"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<div id="total"><div class="amt" id="totalAmt"></div><p>Approx. parts cost<br>Rough UK prices, they will change</p></div>
+<aside id="partsPanel" hidden>
+  <header><h2>Parts and links</h2><button id="partsClose" aria-label="Close parts list">&times;</button></header>
+  <div id="partsBody"></div>
+  <button id="btnBlueprint" class="bpbtn" type="button">Download the blueprint (PDF)</button>
+  <p class="pnote">Tap a part to see it on its own. Links go to the shops where I found each part. Sizes come from their product pages.</p>
+</aside>
+<aside id="wirePanel" hidden>
+  <header><h2>Wiring</h2><button id="wireClose" aria-label="Close wiring">&times;</button></header>
+  <div id="wireBody"></div>
+</aside>
+<aside id="workPanel" hidden>
+  <div id="workMain">
+    <div class="wbar">
+      <h2>Workshop</h2>
+      <input type="text" id="wName" maxlength="40" value="My shape" aria-label="Name of your shape">
+      <select id="wPhone" aria-label="Which phone to design for"></select>
+      <span id="wSaved" class="wsaved"></span>
+      <button class="wb" id="wWide" title="Hide the 3D phone to get more room to draw">Hide 3D phone</button>
+      <button class="wb" id="wPeek">See it in 3D</button>
+      <button class="wb primary" id="workClose">Done</button>
+    </div>
+    <p id="wHelp" class="whelp"></p>
+    <div class="wbody">
+      <div class="wtools" id="wTools">
+        <button class="wtool on" data-tool="move"><i>&#9757;&#65039;</i><span>Move</span></button>
+        <button class="wtool" data-tool="draw"><i>&#9999;&#65039;</i><span>Draw</span></button>
+        <button class="wtool" data-tool="pen"><i>&#10002;&#65039;</i><span>Pen</span></button>
+        <button class="wtool" data-tool="circle"><i>&#9898;</i><span>Circle</span></button>
+        <button class="wtool" data-tool="box"><i>&#11036;</i><span>Box</span></button>
+        <button class="wtool" id="wPic" title="Upload a photo or scan of your drawing and it becomes a shape"><i>&#128444;&#65039;</i><span>Upload a sketch</span></button>
+        <button class="wtool" id="wUndo"><i>&#8617;&#65039;</i><span>Undo</span></button>
+      </div>
+      <div class="wcentre" id="wWrap"><canvas id="wCanvas" tabindex="0"></canvas></div>
+      <div class="wright">
+        <h3>Your shapes</h3>
+        <div id="wChips" class="wchips"></div>
+        <div id="wProps"></div>
+        <h3>Upload a sketch</h3>
+        <p class="wnote">Draw a bold shape with a thick dark pen on plain white paper. A closed outline or a filled-in shape both work. Take a photo in good light, or scan it, then press <b>Upload a sketch</b>. The editor traces round the edge, turns it to run along the phone, centres it, and sizes it so the whole phone fits inside. One shape per picture. A black shape on a see-through PNG works too.</p>
+        <h3>Colour</h3>
+        <div id="wSwatches"></div>
+        <h3>Openings</h3>
+        <p class="wnote">Make the holes in the front of the Funny phone fit the screen or keypad you want to buy. Sizes are in millimetres. The grey squares in the picture are the holes.</p>
+        <div id="wOpen"></div>
+        <h3>Back of the case</h3>
+        <select id="wBack" aria-label="Logo on the back of the case"><option value="engrave">BONE PHONE logo engraved (prints best)</option><option value="raise">BONE PHONE logo raised (needs support)</option></select>
+        <input id="wBackMsg" type="text" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Your own message on the back (one line)" placeholder="Your message, e.g. Love from Dave">
+        <p class="wnote">The logo is always on the back. Add your own name or message under it: one line, up to 16 characters.</p>
+        <h3 hidden>Start from</h3>
+        <select id="wTemplate" hidden aria-label="Start from a template"><option value="">Add a template...</option><option value="cat">Cat (ears and tail)</option><option value="dog">Dog (ears and tongue)</option><option value="castle">Castle</option><option value="rocket">Rocket</option><option value="bone">Bone</option><option value="bunny">Bunny ears</option><option value="crown">Crown</option></select>
+        <h3>Save and print</h3>
+        <p class="wnote">Your design is also saved in this browser as you go.</p>
+        <div class="wrow"><button class="wb" id="wSave">Save file</button><button class="wb" id="wLoad">Load file</button></div>
+        <div class="wrow"><button class="wb primary" id="wStl">Download STL</button></div>
+        <h3>Start again</h3>
+        <div id="wClearBox"></div>
+        <p id="wMsg" class="wnote"></p>
+        <details class="work-about"><summary>About the Bone Phone</summary><p class="wnote"><strong>Free project guides:</strong> <a href="/3d-printed-phone/">3D printing a phone case</a> · <a href="/diy-dumbphone/">Build a DIY dumbphone</a> · <a href="/raspberry-pi-phone/">Raspberry Pi phone project</a></p><p class="wnote">A free, open-source learning project. Choose your phone’s features, source the parts, design and 3D print your own case, and learn how it all works. An experimental DIY phone concept.</p><p class="wnote" id="aboutText">Bone Phone is free to share, use and give away globally for non-commercial uses. Open source under the MIT licence. Listed parts are just recommendations: new parts may become available, or more experienced makers may find new ways to build.<br><br>This is a learning project, not a certified phone: it cannot be relied on for emergency calls, and selling finished phones or kits needs radio and safety approvals (CE, UKCA, FCC). Brand names belong to their owners and are used only to say which parts fit; this project is not affiliated with, or endorsed by them.</p></details>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="wFile" accept=".json,application/json" hidden>
+  <input type="file" id="wPicFile" accept="image/*,.svg" hidden>
+</aside>
+<button id="peekBack" hidden>Back to the workshop</button>
+<aside id="phoneCard" hidden></aside>
+
+<aside id="helpCard" aria-label="Encouragement for first-time builders" hidden>
+  <button id="helpClose" type="button" aria-expanded="false" aria-label="Open or close this note" title="Open or close">&#9662;</button>
+  <h3 id="helpTitle">I don't know how to build this!</h3>
+  <div id="helpBody">
+  <p class="yes">Oh yes you do!</p>
+  <p>All the parts are easily searchable. Look up videos on how to solder, how to 3D print at home, and even how to buy a 3D printer.</p>
+  <div class="hlinks">
+    <a href="https://www.youtube.com/results?search_query=how+to+solder+for+beginners" target="_blank" rel="noopener">How to solder</a>
+    <a href="https://www.youtube.com/results?search_query=how+to+3d+print+at+home+for+beginners" target="_blank" rel="noopener">3D print at home</a>
+    <a href="https://www.youtube.com/results?search_query=how+to+buy+a+3d+printer+for+beginners" target="_blank" rel="noopener">Buy a 3D printer</a>
+    <button id="helpParts" type="button">See the parts list</button>
+  </div>
+  <p>And whatever you do, make mistakes! That's how we learn. Okay, maybe don't try and use a blow torch to connect the Kibbly Zonk to the Dazz-Wongle (not real things), but look it up, learn, and most of all, have fun&hellip;</p>
+  </div>
+</aside>
+<nav id="shapes" aria-label="Case shape"></nav>
+<nav id="tabs"></nav>
+<div id="blurb"></div>
+<button id="inspectBack" hidden>&larr; Back to the whole phone</button>
+<div id="hint">Drag to rotate &middot; scroll to zoom &middot; right-drag or two fingers to move &middot; press the keys (or type on your keyboard)</div>
+<nav id="ui">
+  <button id="btnExplode">Explode view</button>
+  <button id="btnFlip" style="display:none">Open / close lid</button>
+  <button id="btnBlueprint2" class="on" hidden>Download the blueprint (PDF)</button>
+  <button id="btnSpin">Turntable</button>
+  <button id="btnSound" class="on">Sound on</button>
+  <button id="btnWire">Wiring</button>
+  <button id="btnShare">Share link</button>
+  <button id="btnParts">Parts list</button>
+  <button id="btnStl">Download STL</button>
+  <div id="swatches"></div>
+</nav>
+<footer><a href="/diy-dumbphone/">Project guides</a> &middot; Bone Phone &copy; <a href="https://www.gunpowderstudios.co.uk/apps/" target="_blank" rel="noopener">Gunpowder Studios</a> 2026 &middot; <a href="https://github.com/gunpowderstudios/phone/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></footer>
+<script>
+/* Startup recovery: if the app fails to start (for example because of a bad saved setting), show a way back in. Only the Build setting is ever reset, and a copy is kept. Saved workshop designs are never touched. */
+(function () {
+  var shown = false;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function show() {
+    if (shown || window.__bpReady) return;
+    shown = true;
+    var d = document.createElement('div');
+    d.id = 'bpRecover';
+    d.setAttribute('style', 'position:fixed;z-index:99999;left:50%;top:16px;transform:translateX(-50%);max-width:520px;width:calc(100% - 32px);background:#fff;color:#222;border:2px solid #d63a32;border-radius:14px;padding:16px 18px;font:15px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)');
+    d.innerHTML = '<b>The Bone Phone could not start.</b><br>The app hit a startup error. This can be caused by code, browser graphics or saved settings. You can download your saved data before trying a reset.<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"></div>';
+    var row = d.lastChild;
+    function btn(t, f, primary) { var b = document.createElement('button'); b.textContent = t; b.setAttribute('style', 'font:inherit;padding:8px 14px;border-radius:999px;cursor:pointer;border:1px solid #222;' + (primary ? 'background:#222;color:#fff' : 'background:#fff;color:#222')); b.onclick = f; row.appendChild(b); }
+    btn('Reset my Build choices and reload', function () {
+      try { var v = lsGet('bonephone.build.v1'); if (v != null && lsGet('bonephone.build.v1.backup') == null) localStorage.setItem('bonephone.build.v1.backup', v); localStorage.removeItem('bonephone.build.v1'); } catch (e) {}
+      location.reload();
+    }, true);
+    btn('Download my saved data', function () {
+      var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('bonephone.') === 0) o[k] = localStorage.getItem(k); } } catch (e) {}
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' })); a.download = 'bone-phone-saved-data.json'; a.click();
+    });
+    btn('Reload', function () { location.reload(); });
+    (document.body || document.documentElement).appendChild(d);
+  }
+  window.addEventListener('error', function () { setTimeout(show, 0); });
+  window.addEventListener('unhandledrejection', function () { setTimeout(show, 0); });
+  setTimeout(show, 10000);
+})();
+</script>
+<script>@@JS@@</script>
+</body>
+</html>
