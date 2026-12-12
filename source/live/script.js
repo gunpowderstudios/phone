@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.88";
+    LR = "v2.89";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -70491,26 +70491,25 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       Lr.updateMatrixWorld(!0);
       let items = parts.map((p, i) => { let b = new Sr().setFromObject(p.group), s = new Se(); b.getSize(s); let c = new Se(); b.getCenter(c); return { p, i, w: s.x, h: s.y, c }; });
       items = items.filter((x) => isFinite(x.w) && isFinite(x.h) && x.w > 0.05 && x.h > 0.05);
-      items.sort((a, b) => b.h - a.h);
-      let gap = 1.8, lab = 4.2, area = items.reduce((s, x) => s + (x.w + gap) * (x.h + gap + lab), 0), maxRow = Math.sqrt(area * 1.75);
-      let rowsL = [], cur = null;
-      items.forEach((x) => {
-        let cw = Math.max(x.w, 6.6) + gap;
-        if (!cur || cur.w + cw > maxRow) { cur = { items: [], w: 0, h: 0 }; rowsL.push(cur); }
-        cur.items.push(x); cur.w += cw; cur.h = Math.max(cur.h, x.h + gap + lab);
+      let gap = 1.8, lab = 4.2, minW = 6.6;
+      let shells = items.filter((x) => /shell/i.test(x.p.label)).sort((a, b) => (/front/i.test(a.p.label) ? -1 : 1) - (/front/i.test(b.p.label) ? -1 : 1));
+      let rest = items.filter((x) => !shells.includes(x)).sort((a, b) => b.h * b.w - a.h * a.w);
+      let LW = shells.length ? Math.max(...shells.map((x) => Math.max(x.w, minW))) + gap : 0, LH = shells.reduce((s, x) => s + x.h + gap + lab, 0);
+      let rc = rest.length > 6 ? 3 : 2, cols = Array.from({ length: rc }, () => ({ h: 0, w: 0, items: [] }));
+      rest.forEach((x) => { let c = cols.reduce((m, q) => (q.h < m.h ? q : m)); c.items.push(x); c.h += x.h + gap + lab; c.w = Math.max(c.w, Math.max(x.w, minW) + gap); });
+      let sep = shells.length ? 3 : 0, tw = LW + sep + cols.reduce((s, c) => s + c.w, 0), th = Math.max(LH, ...cols.map((c) => c.h));
+      let x0 = -tw / 2;
+      if (shells.length) {
+        let y0 = th / 2 - (th - LH) / 2;
+        shells.forEach((x) => { x.cx = x0 + LW / 2; x.cy = y0 - gap / 2 - x.h / 2; x.cellW = LW; y0 -= x.h + gap + lab; x.p.group.position.set(x.cx - x.c.x, x.cy - x.c.y, 0); });
+        x0 += LW + sep;
+      }
+      cols.forEach((c) => {
+        let y0 = th / 2 - (th - c.h) / 2;
+        c.items.forEach((x) => { x.cx = x0 + c.w / 2; x.cy = y0 - gap / 2 - x.h / 2; x.cellW = c.w; y0 -= x.h + gap + lab; x.p.group.position.set(x.cx - x.c.x, x.cy - x.c.y, 0); });
+        x0 += c.w;
       });
-      let tw = Math.max(...rowsL.map((r) => r.w)), th = rowsL.reduce((s, r) => s + r.h, 0), y0 = th / 2, k = 0;
-      rowsL.forEach((r) => {
-        let x0 = -r.w / 2;
-        r.items.forEach((x) => {
-          let cwid = Math.max(x.w, 6.6) + gap;
-          x.cx = x0 + cwid / 2; x.cy = y0 - (x.h + gap) / 2 - 0; x.row = r;
-          x.cy = y0 - gap / 2 - x.h / 2;
-          x0 += cwid;
-          x.p.group.position.set(x.cx - x.c.x, x.cy - x.c.y, 0);
-        });
-        y0 -= r.h;
-      });
+      items = shells.concat(rest.length ? cols.flatMap((c) => c.items) : []);
       bo.children.forEach((o) => { if (o !== Lr && (o.isMesh || o.isSprite || o.isGroup) && o.visible) { o.visible = !1; hid.push(o); } });
       ui.maxDistance = 1e4;
       Lr.updateMatrixWorld(!0);
@@ -70530,7 +70529,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         g.fillStyle = "#fff"; g.font = "700 24px Helvetica, Arial, sans-serif"; g.textBaseline = "middle"; g.fillText(String(k + 1), sx, sy + r + 5);
         g.fillStyle = "#2a2a2a"; g.font = "600 25px Helvetica, Arial, sans-serif"; g.textBaseline = "top";
         let name = String(x.p.label).replace(/ - .*/, ""), sub = (String(x.p.label).split(" - ")[1] || "");
-        let maxPx = (Math.max(x.w, 6.6) + gap) * pxu - 14, lines = [], cur2 = "";
+        let maxPx = (x.cellW || 8.4) * pxu - 14, lines = [], cur2 = "";
         name.split(" ").forEach((wd) => { let tst = cur2 ? cur2 + " " + wd : wd; if (g.measureText(tst).width > maxPx && cur2) { lines.push(cur2); cur2 = wd; } else cur2 = tst; });
         cur2 && lines.push(cur2);
         let yy = sy + 2 * r + 12;
@@ -70965,7 +70964,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       s.text(Hi(i), l, v + 9),
       (v += 16),
       t.tag && C(t.tag, { size: 13, color: d, gap: 4 }));
-    let te = r.flat ? Math.min(c * 0.72, (c - 6) / r.flatAr + 8) : c * 0.72;
+    let te = r.flat ? Math.min(c * 0.78, (c - 6) / r.flatAr + 8) : c * 0.72;
     (T([235, 232, 223]),
       s.roundedRect(l, v, c, te, 4, 4, "F"),
       (() => {
