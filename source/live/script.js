@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.86";
+    LR = "v2.87";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -63094,7 +63094,7 @@ while True:
             let l = new On();
             return (
               (l.userData.decor = !0),
-              l.add(e(new hr(o.map(([c, h]) => new ct(c, h))), 0.8)),
+              l.add(e(new hr(o.map(([c, h]) => new ct(c, Math.max(h, -s)))), 0.8)),
               l
             );
           }),
