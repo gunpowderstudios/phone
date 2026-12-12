@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.81";
+    LR = "v2.82";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -66263,7 +66263,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       t &&
         (t.textContent =
           n === "cheap"
-            ? "Design your own \u2192"
+            ? "Case ideas \u2192"
             : "Design your own shape \u2192");
     }
     (L_(),
@@ -67852,9 +67852,60 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
   du.appendChild($d);
   var z2 = document.createElement("button");
   z2.className = "lnk big";
-  z2.textContent = "Design your own \u2192";
-  z2.addEventListener("click", () => l8());
+  z2.textContent = "Case ideas \u2192";
+  z2.addEventListener("click", () => {
+    let cur = v4.querySelector(".tab.on");
+    cur && cur.dataset.id !== "cheap" ? l8() : openIdeas();
+  });
   du.appendChild(z2);
+  var ideasCache = null, ideasBox = document.getElementById("ideas");
+  function ideaThumbs() {
+    if (ideasCache) return ideasCache;
+    let out = {}, keep = Vo, swIdx = [...Xd.children].findIndex((s) => s.classList.contains("on")), wasEx = Ts;
+    let sv = { ex: Wr, cp: yn.position.clone(), ct: ui.target.clone(), w: sr, size: Kn.getSize(new ct()), pr: Kn.getPixelRatio(), asp: yn.aspect };
+    try {
+      Kn.setPixelRatio(1); Kn.setSize(600, 800, !1); yn.aspect = 0.75;
+      yn.clearViewOffset && yn.clearViewOffset(); yn.updateProjectionMatrix();
+      let cv = document.createElement("canvas"); cv.width = 600; cv.height = 800;
+      let cx = cv.getContext("2d");
+      for (let k of Object.keys(jR)) {
+        if (k === "rocket") continue;
+        pu(k); Wr = 0;
+        ns.forEach((h) => { h.group.position.z = h.asm; });
+        yn.position.copy(bu).multiplyScalar(Al() * 1.25); ui.target.set(0, 0, 0.3); ui.update();
+        sr = !1; Lr.updateMatrixWorld(!0); U_(0); Kn.render(bo, yn);
+        cx.fillStyle = "#ebe8df"; cx.fillRect(0, 0, 600, 800); cx.drawImage(Kn.domElement, 0, 0);
+        let tmp = {}; out[k] = scottyCrop(cv, "t", tmp);
+      }
+    } finally {
+      Wr = sv.ex; sr = sv.w; yn.position.copy(sv.cp); ui.target.copy(sv.ct);
+      Kn.setPixelRatio(sv.pr); Kn.setSize(sv.size.x, sv.size.y, !1); yn.aspect = sv.asp; yn.updateProjectionMatrix(); t1();
+      pu(keep); swIdx >= 0 && Xd.children[swIdx] && Xd.children[swIdx].click(); wu(wasEx === 1);
+    }
+    return (ideasCache = out);
+  }
+  function openIdeas() {
+    let th = ideaThumbs(), grid = document.getElementById("ideasGrid");
+    grid.textContent = "";
+    let mk = (label, sub, img, fn, cls) => {
+      let b = document.createElement("button");
+      b.className = "idea " + (cls || "");
+      if (img) { let i = document.createElement("img"); i.src = img; i.alt = ""; b.appendChild(i); }
+      else { let i = document.createElement("div"); i.className = "plus"; i.textContent = "+"; b.appendChild(i); }
+      let n = document.createElement("b"); n.textContent = label; b.appendChild(n);
+      let s = document.createElement("span"); s.textContent = sub; b.appendChild(s);
+      b.addEventListener("click", fn); grid.appendChild(b);
+    };
+    mk("Draw your own", "Open the Workshop", null, () => { ideasBox.hidden = !0; l8(); }, "mine");
+    for (let k of Object.keys(jR)) {
+      if (k === "rocket" || !th[k]) continue;
+      mk(jR[k], ideaSub[k] || "Case idea", th[k], () => { ideasBox.hidden = !0; pu(k); });
+    }
+    ideasBox.hidden = !1;
+  }
+  var ideaSub = { classic: "The plain starter", cat: "Ears and whiskers", dog: "Floppy ears", castle: "Towers and battlements", bone: "Fits the name", flip: "Flip lid, a nod to Star Trek" };
+  document.getElementById("ideasClose").addEventListener("click", () => { ideasBox.hidden = !0; });
+  ideasBox.addEventListener("click", (ev) => { ev.target === ideasBox && (ideasBox.hidden = !0); });
   Object.values(mr).forEach((n) => {
     let e = document.createElement("option");
     ((e.value = n.id), (e.textContent = n.tab + " phone"), vu.appendChild(e));

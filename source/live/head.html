@@ -362,6 +362,23 @@
     #workPanel input[type=text] { width: 120px; }
   }
 .bpbtn{display:block;position:sticky;bottom:4px;z-index:2;width:100%;margin:10px 0 4px;box-shadow:0 6px 16px rgba(0,0,0,.22);padding:12px 16px;border:0;border-radius:999px;background:#232321;color:#efece2;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.bpbtn:hover{background:#3a3a37}.bpbtn:disabled{opacity:.6;cursor:wait}
+  #ideas { position: fixed; inset: 0; z-index: 60; background: rgba(30,28,24,.45); display: flex; align-items: flex-end; justify-content: center; }
+  #ideas[hidden] { display: none; }
+  #ideas .sheet { background: var(--bg, #f6f3ea); width: min(760px, 100%); max-height: 88vh; overflow: auto; border-radius: 18px 18px 0 0; padding: 18px 18px 28px; }
+  @media (min-width: 701px) { #ideas { align-items: center; } #ideas .sheet { border-radius: 18px; } }
+  #ideas .ihead { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  #ideas h2 { margin: 0; font-size: 20px; }
+  #ideas .sub { margin: 0 0 14px; color: var(--mute); font-size: 13px; }
+  #ideas .ihead button { font: inherit; font-size: 22px; background: none; border: 0; cursor: pointer; color: var(--ink); }
+  #ideasGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  @media (max-width: 700px) { #ideasGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } #ideasGrid .idea b { font-size: 13px; } #ideasGrid .idea span { display: none; } }
+  #ideasGrid .idea { font: inherit; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+  #ideasGrid .idea:hover { border-color: var(--ink); }
+  #ideasGrid .idea img, #ideasGrid .idea .plus { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; background: #ebe8df; display: block; }
+  #ideasGrid .idea .plus { display: flex; align-items: center; justify-content: center; font-size: 44px; color: #e8553d; }
+  #ideasGrid .idea.mine { border-style: dashed; }
+  #ideasGrid .idea b { font-weight: 600; font-size: 14px; margin-top: 6px; }
+  #ideasGrid .idea span { font-size: 12px; color: var(--mute); }
 </style>
 </head>
 <body>
@@ -460,6 +477,13 @@
   <p>And whatever you do, make mistakes! That's how we learn. Okay, maybe don't try and use a blow torch to connect the Kibbly Zonk to the Dazz-Wongle (not real things), but look it up, learn, and most of all, have fun&hellip;</p>
   </div>
 </aside>
+<div id="ideas" hidden>
+  <div class="sheet" role="dialog" aria-label="Case ideas">
+    <div class="ihead"><h2>Case ideas</h2><button id="ideasClose" aria-label="Close">&times;</button></div>
+    <p class="sub">Pick one to see it on your phone, or draw your own.</p>
+    <div id="ideasGrid"></div>
+  </div>
+</div>
 <nav id="shapes" aria-label="Case shape"></nav>
 <nav id="tabs"></nav>
 <div id="blurb"></div>
