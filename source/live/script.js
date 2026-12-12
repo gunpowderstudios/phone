@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.82";
+    LR = "v2.83";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -65018,6 +65018,7 @@ while True:
       castle: "graphite",
     };
   function pu(n) {
+    { let nl = document.getElementById("ideaNow"); nl && (nl.textContent = n === "classic" || n === "custom" || !jR[n] ? "" : "Case idea: " + jR[n]); }
     try { let u = new URL(location.href); n === "classic" ? u.searchParams.delete("case") : u.searchParams.set("case", n); u.searchParams.delete("design"); history.replaceState(null, "", u); } catch {}
     ((Vo = n),
       (ui.maxDistance = 45 * Al()),
@@ -67858,6 +67859,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     cur && cur.dataset.id !== "cheap" ? l8() : openIdeas();
   });
   du.appendChild(z2);
+  { let nl = document.createElement("div"); nl.id = "ideaNow"; du.insertBefore(nl, z2); }
   var ideasCache = null, ideasBox = document.getElementById("ideas");
   function ideaThumbs() {
     if (ideasCache) return ideasCache;
