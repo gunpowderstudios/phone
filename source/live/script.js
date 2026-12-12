@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.87";
+    LR = "v2.88";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -70478,6 +70478,75 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     out[key + "Ar"] = c2.width / c2.height;
     return c2.toDataURL("image/jpeg", 0.92);
   }
+  function scottyFlat() {
+    let parts = ns.filter((p) => p.on && p.group.visible !== !1);
+    let W = 2400, Hh = 1560;
+    let sv = { ex: Wr, cp: yn.position.clone(), ct: ui.target.clone(), w: sr, size: Kn.getSize(new ct()), pr: Kn.getPixelRatio(), asp: yn.aspect, pos: parts.map((p) => p.group.position.clone()), rot: parts.map((p) => p.group.rotation.y) };
+    let out = null, hid = [], keepMax = ui.maxDistance;
+    try {
+      Kn.setPixelRatio(1); Kn.setSize(W, Hh, !1); yn.aspect = W / Hh;
+      yn.clearViewOffset && yn.clearViewOffset(); yn.updateProjectionMatrix();
+      Wr = 0; sr = !1;
+      parts.forEach((p) => { p.group.position.set(0, 0, p.asm); p.group.rotation.y = 0; });
+      Lr.updateMatrixWorld(!0);
+      let items = parts.map((p, i) => { let b = new Sr().setFromObject(p.group), s = new Se(); b.getSize(s); let c = new Se(); b.getCenter(c); return { p, i, w: s.x, h: s.y, c }; });
+      items = items.filter((x) => isFinite(x.w) && isFinite(x.h) && x.w > 0.05 && x.h > 0.05);
+      items.sort((a, b) => b.h - a.h);
+      let gap = 1.8, lab = 4.2, area = items.reduce((s, x) => s + (x.w + gap) * (x.h + gap + lab), 0), maxRow = Math.sqrt(area * 1.75);
+      let rowsL = [], cur = null;
+      items.forEach((x) => {
+        let cw = Math.max(x.w, 6.6) + gap;
+        if (!cur || cur.w + cw > maxRow) { cur = { items: [], w: 0, h: 0 }; rowsL.push(cur); }
+        cur.items.push(x); cur.w += cw; cur.h = Math.max(cur.h, x.h + gap + lab);
+      });
+      let tw = Math.max(...rowsL.map((r) => r.w)), th = rowsL.reduce((s, r) => s + r.h, 0), y0 = th / 2, k = 0;
+      rowsL.forEach((r) => {
+        let x0 = -r.w / 2;
+        r.items.forEach((x) => {
+          let cwid = Math.max(x.w, 6.6) + gap;
+          x.cx = x0 + cwid / 2; x.cy = y0 - (x.h + gap) / 2 - 0; x.row = r;
+          x.cy = y0 - gap / 2 - x.h / 2;
+          x0 += cwid;
+          x.p.group.position.set(x.cx - x.c.x, x.cy - x.c.y, 0);
+        });
+        y0 -= r.h;
+      });
+      bo.children.forEach((o) => { if (o !== Lr && (o.isMesh || o.isSprite || o.isGroup) && o.visible) { o.visible = !1; hid.push(o); } });
+      ui.maxDistance = 1e4;
+      Lr.updateMatrixWorld(!0);
+      let tanH = Math.tan((yn.fov * Math.PI) / 360), D = Math.max((th * 1.06) / 2 / tanH, (tw * 1.06) / 2 / (tanH * yn.aspect)) + 1;
+      yn.position.set(0, 0, D); ui.target.set(0, 0, 0); ui.update(); yn.updateMatrixWorld(!0);
+      U_(0); Kn.render(bo, yn);
+      let cv = document.createElement("canvas"); cv.width = W; cv.height = Hh;
+      let g = cv.getContext("2d");
+      g.fillStyle = "#ebe8df"; g.fillRect(0, 0, W, Hh); g.drawImage(Kn.domElement, 0, 0);
+      let pxu = Hh / (2 * (D - 0) * tanH);
+      g.textAlign = "center"; g.textBaseline = "top";
+      items.forEach((x, k) => {
+        let v = new Se(x.cx, x.cy - x.h / 2 - 0.35, 0).project(yn);
+        let sx = (v.x * 0.5 + 0.5) * W, sy = (-v.y * 0.5 + 0.5) * Hh;
+        let r = 20;
+        g.fillStyle = "#e08a2e"; g.beginPath(); g.arc(sx - 0, sy + r + 4, r, 0, 7); g.fill();
+        g.fillStyle = "#fff"; g.font = "700 24px Helvetica, Arial, sans-serif"; g.textBaseline = "middle"; g.fillText(String(k + 1), sx, sy + r + 5);
+        g.fillStyle = "#2a2a2a"; g.font = "600 25px Helvetica, Arial, sans-serif"; g.textBaseline = "top";
+        let name = String(x.p.label).replace(/ - .*/, ""), sub = (String(x.p.label).split(" - ")[1] || "");
+        let maxPx = (Math.max(x.w, 6.6) + gap) * pxu - 14, lines = [], cur2 = "";
+        name.split(" ").forEach((wd) => { let tst = cur2 ? cur2 + " " + wd : wd; if (g.measureText(tst).width > maxPx && cur2) { lines.push(cur2); cur2 = wd; } else cur2 = tst; });
+        cur2 && lines.push(cur2);
+        let yy = sy + 2 * r + 12;
+        lines.forEach((ln) => { g.fillText(ln, sx, yy); yy += 30; });
+        sub && ((g.fillStyle = "#7a7468"), (g.font = "400 22px Helvetica, Arial, sans-serif"), g.fillText(sub, sx, yy + 2));
+      });
+      let o2 = {}; out = { url: scottyCrop(cv, "f", o2), ar: o2.fAr || W / Hh };
+    } finally {
+      hid.forEach((o) => (o.visible = !0));
+      ui.maxDistance = keepMax;
+      parts.forEach((p, i) => { p.group.position.copy(sv.pos[i]); p.group.rotation.y = sv.rot[i]; });
+      Wr = sv.ex; sr = sv.w; yn.position.copy(sv.cp); ui.target.copy(sv.ct);
+      Kn.setPixelRatio(sv.pr); Kn.setSize(sv.size.x, sv.size.y, !1); yn.aspect = sv.asp; yn.updateProjectionMatrix(); t1();
+    }
+    return out;
+  }
   function SI() {
     let scottyShape = Vo;
     Vo !== "classic" && pu("classic");
@@ -70520,6 +70589,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       };
     try {
       (r(0, bu, !1, "front"), r(1, b2, !1, "exploded"), r(1, b2, !0, "wiring"));
+      try { let ff = scottyFlat(); ff && ((n.flat = ff.url), (n.flatAr = ff.ar)); } catch {}
     } finally {
       ((Wr = e.ex),
         (Ts = e.exTarget),
@@ -70895,17 +70965,21 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       s.text(Hi(i), l, v + 9),
       (v += 16),
       t.tag && C(t.tag, { size: 13, color: d, gap: 4 }));
-    let te = c * 0.72;
+    let te = r.flat ? Math.min(c * 0.72, (c - 6) / r.flatAr + 8) : c * 0.72;
     (T([235, 232, 223]),
       s.roundedRect(l, v, c, te, 4, 4, "F"),
       (() => {
-        let ar = r.explodedAr || 1.5, ph = te - 6, pw = ph * ar;
+        let ar = r.flat ? r.flatAr : r.explodedAr || 1.5, ph = te - 6, pw = ph * ar;
         pw > c - 6 && ((pw = c - 6), (ph = pw / ar));
-        s.addImage(r.exploded, "JPEG", l + (c - pw) / 2, v + (te - ph) / 2, pw, ph);
+        s.addImage(r.flat || r.exploded, "JPEG", l + (c - pw) / 2, v + (te - ph) / 2, pw, ph);
       })(),
       (v += te + 5));
     let pe = (c - 6) / 2;
-    (D(l, v, pe, 50, [255, 255, 255]),
+    let makeLines = 0;
+    s.setFont("helvetica", "normal");
+    (D_[e] || []).slice(0, 8).forEach((K) => { makeLines += M("- " + K, 10, pe - 10).length; });
+    let cardH = Math.max(50, 14 + makeLines * 4.8 + 5);
+    (D(l, v, pe, cardH, [255, 255, 255]),
       s.setFont("helvetica", "bold"),
       s.setFontSize(12),
       g(h),
@@ -70918,7 +70992,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         (s.text(ae, l + 5, he), (he += 4.8));
       });
     }),
-      D(l + pe + 6, v, pe, 50, [255, 240, 214]),
+      D(l + pe + 6, v, pe, cardH, [255, 240, 214]),
       s.setFont("helvetica", "bold"),
       s.setFontSize(12),
       g(h),
@@ -70935,7 +71009,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
           s.setFont("helvetica", "normal"),
           s.text(Hi(ae), l + pe + 30, v + 16 + me * 8));
       }),
-      (v += 56),
+      (v += cardH + 6),
       C(
         "Free and open source. This is a just-for-fun learning project. It is a starting point built from datasheets and shop pages, not a tested circuit, so check each part against its own datasheet before you switch anything on.",
         { size: 8.8, color: d },
