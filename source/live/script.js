@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.80";
+    LR = "v2.81";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -65028,7 +65028,7 @@ while True:
     let e = gL[n];
     (e && Xd.children[Object.keys(L2).indexOf(e)].click(), wu(Ts === 1));
   }
-  Object.entries(jR).filter(([k]) => k !== "rocket").forEach(([n, e]) => {
+  Object.entries(jR).filter(([k]) => false).forEach(([n, e]) => {
     let t = document.createElement("button");
     ((t.textContent = e),
       (t.dataset.shape = n),
@@ -70371,7 +70371,29 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
           : yn.setViewOffset(n, e, bl, xl, n, e)));
   }
   var o_ = performance.now();
+  function scottyCrop(cv, key, out) {
+    let w = cv.width, h = cv.height, d = cv.getContext("2d").getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
+      let p = (y * w + x) * 4;
+      if (Math.abs(d[p] - 235) + Math.abs(d[p + 1] - 232) + Math.abs(d[p + 2] - 223) > 30) {
+        x < x0 && (x0 = x); x > x1 && (x1 = x); y < y0 && (y0 = y); y > y1 && (y1 = y);
+      }
+    }
+    if (x1 <= x0 || y1 <= y0) return cv.toDataURL("image/jpeg", 0.92);
+    let pad = 36;
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w, x1 + pad); y1 = Math.min(h, y1 + pad);
+    let c2 = document.createElement("canvas");
+    c2.width = x1 - x0; c2.height = y1 - y0;
+    let g2 = c2.getContext("2d");
+    g2.fillStyle = "#ebe8df"; g2.fillRect(0, 0, c2.width, c2.height);
+    g2.drawImage(cv, x0, y0, c2.width, c2.height, 0, 0, c2.width, c2.height);
+    out[key + "Ar"] = c2.width / c2.height;
+    return c2.toDataURL("image/jpeg", 0.92);
+  }
   function SI() {
+    let scottyShape = Vo;
+    Vo !== "classic" && pu("classic");
     let n = {},
       e = {
         ex: Wr,
@@ -70407,7 +70429,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
           (i.fillStyle = "#ebe8df"),
           i.fillRect(0, 0, 1500, 1e3),
           i.drawImage(Kn.domElement, 0, 0),
-          (n[l] = t.toDataURL("image/jpeg", 0.92)));
+          (n[l] = l === "front" ? t.toDataURL("image/jpeg", 0.92) : scottyCrop(t, l, n)));
       };
     try {
       (r(0, bu, !1, "front"), r(1, b2, !1, "exploded"), r(1, b2, !0, "wiring"));
@@ -70421,7 +70443,8 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         Kn.setSize(e.size.x, e.size.y, !1),
         (yn.aspect = e.asp),
         yn.updateProjectionMatrix(),
-        t1());
+        t1(),
+        scottyShape !== "classic" && pu(scottyShape));
     }
     return n;
   }
@@ -70785,10 +70808,14 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       s.text(Hi(i), l, v + 9),
       (v += 16),
       t.tag && C(t.tag, { size: 13, color: d, gap: 4 }));
-    let te = (c / 1.5) * 0.88;
+    let te = c * 0.72;
     (T([235, 232, 223]),
       s.roundedRect(l, v, c, te, 4, 4, "F"),
-      s.addImage(r.exploded, "JPEG", l + c * 0.06, v, c * 0.88, te),
+      (() => {
+        let ar = r.explodedAr || 1.5, ph = te - 6, pw = ph * ar;
+        pw > c - 6 && ((pw = c - 6), (ph = pw / ar));
+        s.addImage(r.exploded, "JPEG", l + (c - pw) / 2, v + (te - ph) / 2, pw, ph);
+      })(),
       (v += te + 5));
     let pe = (c - 6) / 2;
     (D(l, v, pe, 50, [255, 255, 255]),
@@ -70918,25 +70945,25 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
           be = M(
             K.n + (me ? " (" + me + ")" : "") + (R2 && K.p ? "  " + K.p : ""),
             11,
-            c - 14,
+            c - 26,
           ),
-          Ne = ae ? M(ae[1], 10, c - 14) : [],
+          Ne = ae ? M(ae[1], 10, c - 22) : [],
           plSz = K.pl || K.sw ? 9.4 : 8.6,
           plSt = K.pl || K.sw ? 4.6 : 4,
           plGap = new Set(),
           Ie = K.note
             ? K.pl || K.sw
               ? K.note.split("\n").flatMap((src) => {
-                  const ws = src.trim() ? M(src, plSz, c - 16) : [];
+                  const ws = src.trim() ? M(src, plSz, c - 22) : [];
                   ws.length && plGap.add(-1 - ws.length);
                   return ws.map((w, wi) => ({ w, end: wi === ws.length - 1 }));
                 })
-              : M(K.note, plSz, c - 16)
+              : M(K.note, plSz, c - 22)
             : [],
           supplierRows = [];
         (s.setFont("helvetica", "normal"), s.setFontSize(9.5));
         for (const [label, url] of K.l || []) {
-          for (const line of M(label, 9.5, c - 18))
+          for (const line of M(label, 9.5, c - 22))
             supplierRows.push([line, url]);
         }
         let Ge =
@@ -71240,8 +71267,14 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
           (v += Ie + 3));
       }),
       O("Wiring, wire by wire"));
-    let F = (c / 1.5) * 0.78;
-    (s.addImage(r.wiring, "JPEG", l + c * 0.11, v, c * 0.78, F),
+    let F = c * 0.7;
+    (T([235, 232, 223]),
+      s.roundedRect(l, v, c, F, 4, 4, "F"),
+      (() => {
+        let ar = r.wiringAr || 1.5, ph = F - 6, pw = ph * ar;
+        pw > c - 6 && ((pw = c - 6), (ph = pw / ar));
+        s.addImage(r.wiring, "JPEG", l + (c - pw) / 2, v + (F - ph) / 2, pw, ph);
+      })(),
       (v += F + 3),
       C(
         "Every wire in the picture has the same colour in the list below. Do one wire at a time and tick it off. Use the website's Wiring view to click a wire and see exactly where it goes.",
