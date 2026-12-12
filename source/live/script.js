@@ -60270,7 +60270,7 @@ void main() {
   function kh(n) {
     return new Cf({ color: 0, emissive: 16777215, emissiveIntensity: n });
   }
-  var Vy = `# THE BONE PHONE: starter program for the Funny Bone and the Foot Bone
+  var Vy = `# THE BONE PHONE: starter program for the Funny Bone and the Hip Bone
 # Free to use and change: MIT licence (see LICENSE in the project).
 # For a Raspberry Pi Pico 2 running MicroPython. Save this on the Pico as main.py
 # and it starts by itself every time the phone is switched on.
@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.93";
+    LR = "v2.94";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -62335,7 +62335,7 @@ while True:
   var kR = (() => {
       let n = Tl({
         id: "foot",
-        tab: "Foot",
+        tab: "Hip",
         theme: "burnt",
         sq: !0,
         W: 9.4,
@@ -65385,7 +65385,7 @@ while True:
     },
     rs = {
       cheap: [{ h: "Funny: Pico 2" }, f2, h2, ...iu, u2],
-      foot: [{ h: "Foot: Pico 2" }, f2, h2, ...iu, u2],
+      foot: [{ h: "Hip: Pico 2" }, f2, h2, ...iu, u2],
       standard: [
         { h: "Jaw: ESP32-S3" },
         {
@@ -65653,7 +65653,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     _L = {
       cheap:
         "Funny Bone: the one we are testing first. Keypad, screen and brain are well understood. Calls are the open question (see the modem note).",
-      foot: "Foot Bone: same brain, screen, keypad and modem as the Funny Bone, so it follows whatever we learn from it. Build the Funny Bone first if you can.",
+      foot: "Hip Bone: same brain, screen, keypad and modem as the Funny Bone, so it follows whatever we learn from it. Build the Funny Bone first if you can.",
       standard:
         "Jaw Bone: experimental. It uses a different brain, and its pin numbers are not mapped yet, so the Pico wiring list does not apply. Build the Funny Bone first.",
       touch:
@@ -65947,7 +65947,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
               cheap: "The Funny Bone",
               standard: "The Jaw Bone",
               touch: "The Hip Bone",
-              foot: "The Foot Bone",
+              foot: "The Hip Bone",
               vellum: "The Back Bone",
               glossy: "The Back Bone",
             }[n.id] || n.tab),
@@ -65976,8 +65976,8 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         ],
       },
       foot: {
-        name: "The Foot Bone",
-        tag: "The squarest bone in your body, as a phone: screen on the left, keypad on the right. A Kubrick 70's style Sci-fi block.",
+        name: "The Hip Bone",
+        tag: "The coolest bone in your body, as a phone: screen on the left, keypad on the right. A Kubrick 70's style Sci-fi block.",
         lines: [
           [
             "Screen",
@@ -66164,9 +66164,9 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         "The Funny Bone is the cheapest Bone Phone: a Raspberry Pi Pico 2, a 2.7in paper-style e-ink screen, a 15-key keypad and a 4G modem in a 3D printed case you build at home.",
       ],
       foot: [
-        "foot",
-        "The Foot Bone: a square 3D printed e-ink phone with a keypad",
-        "The Foot Bone is a square open-source DIY phone with a 2.7in e-ink screen, a keypad on the right, a Raspberry Pi Pico 2 brain and a 4G modem, in a 70s-style 3D printed case you build at home.",
+        "hip-bone",
+        "The Hip Bone: a square 3D printed e-ink phone with a keypad",
+        "The Hip Bone is a square open-source DIY phone with a 2.7in e-ink screen, a keypad on the right, a Raspberry Pi Pico 2 brain and a 4G modem, in a 70s-style 3D printed case you build at home.",
       ],
       standard: [
         "jaw-bone",
