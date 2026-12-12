@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.90";
+    LR = "v2.91";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -65094,7 +65094,7 @@ while True:
       k: "modem",
       n: "4G modem: A7682E (Europe), bare module",
       p: "$7.89 (~\xA36)",
-      note: `19.6 x 19.6 x 2.4 mm. A bare chip: it needs your own small adapter board. Texts and data should work. Voice calls are not confirmed: SIMCom's page does not say the A7682E does voice, and UK 3G is switched off, so calls need 4G Calling (VoLTE) or the old 2G network, which stays on until 2029 to 2033. Still being tested, so read "Still being tested" at the top of this list before you buy.`,
+      note: `19.6 x 19.6 x 2.4 mm. A bare chip: it needs your own small adapter board. Texts and data should work. Voice calls are not confirmed: SIMCom's page does not say the A7682E does voice, and UK 3G is switched off, so calls need 4G Calling (VoLTE) or the old 2G network, which stays on until 2029 to 2033. This is a learning project, so check it works before you buy the rest.`,
       l: [
         ["LCSC", "https://www.lcsc.com/product-detail/C5362858.html"],
         ["SIMCom", "https://en.simcom.com/product/A7682E.html"],
@@ -71099,7 +71099,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         { size: 10.5, color: d, gap: 3 },
       ),
       (rs[e] || []).forEach((K) => {
-        if (K.h) return;
+        if (K.h || K.n === "Early days") return;
         let ae = u8(K.n),
           me = ae ? f8(K.n) : "",
           be = M(
