@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.91";
+    LR = "v2.92";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -65679,7 +65679,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
   });
   var wL = [
     [
-      "1. Brain, screen and keys (about \xA330)",
+      "1. Brain, screen and keys",
       "The Pico 2, the e-paper screen and the keypad parts. These are the safest buys and a good test of your soldering. Even if you stop here you have a working gadget.",
     ],
     [
@@ -71000,7 +71000,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         ["Time", "A few weekends"],
         ["Skill", "Soldering + patience"],
         ["Helper", "Ask a grown-up"],
-        ["Cost", "Cheap parts, see next pages"],
+        ["Parts", "Source what you can"],
       ].forEach(([K, ae], me) => {
         (s.setFont("helvetica", "bold"),
           s.setFontSize(10),
