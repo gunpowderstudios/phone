@@ -1,4 +1,4 @@
-# Current source of the live site (v2.92)
+# Current source of the live site (v2.93)
 
 **`../../index.html` is the live site. This folder is the readable, editable version of it.**
 The older `../src/` folder is STALE (v2.48). Do not build from it: it is missing the Scotty case, sharing, the lid chirp, the blueprint fixes and later edits.

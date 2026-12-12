@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.92";
+    LR = "v2.93";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -62431,7 +62431,7 @@ while True:
   });
   mr.glossy = Tl({
     id: "glossy",
-    tab: "Skull",
+    tab: "Back",
     theme: "blue",
     touch: !0,
     integrated: !0,
@@ -65465,7 +65465,7 @@ while True:
     ...iu,
   ];
   rs.glossy = [
-    { h: "Skull: Waveshare ESP32-S3 4.3in touch LCD" },
+    { h: "Back Bone: Waveshare ESP32-S3 4.3in touch LCD" },
     {
       k: "display",
       n: "Waveshare ESP32-S3-Touch-LCD-4.3: full colour touch screen with ESP32-S3",
@@ -65661,7 +65661,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       vellum:
         "Back Bone: experimental. A big 6in screen board (Inkplate) with its own libraries, no starter program yet. Build the Funny Bone first.",
       glossy:
-        "Skull: experimental. A colour touch screen board with its own software, no starter program yet. Build the Funny Bone first.",
+        "Back Bone: experimental. A colour touch screen board with its own software, no starter program yet. Build the Funny Bone first.",
     };
   Object.keys(rs).forEach((n) => {
     rs[n].unshift(
@@ -65934,6 +65934,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       }));
   }
   Object.values(mr).forEach((n) => {
+    if (n.id === "touch" || n.id === "vellum") return;
     let e = document.createElement("button");
     ((e.className = "tab"),
       (e.dataset.id = n.id),
@@ -65948,7 +65949,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
               touch: "The Hip Bone",
               foot: "The Foot Bone",
               vellum: "The Back Bone",
-              glossy: "The Skull",
+              glossy: "The Back Bone",
             }[n.id] || n.tab),
       e.setAttribute("aria-label", e.title),
       e.addEventListener("click", () => F2(n.id)),
@@ -66040,7 +66041,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         ],
       },
       glossy: {
-        name: "The Skull",
+        name: "The Back Bone",
         tag: "Full colour touch screen, the nearest to a smartphone. Does the JOBS the others cannot.",
         lines: [
           ["Screen", "4.3in colour LCD (800 \xD7 480), 5-point touch."],
@@ -66172,20 +66173,10 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         "The Jaw Bone: 3D printed e-ink phone with Wi-Fi and Bluetooth",
         "The Jaw Bone is an open-source DIY phone with an ESP32-S3 brain (Wi-Fi, Bluetooth, more memory), a 2.7in e-ink screen, a keypad and a 4G modem, in a 3D printed case.",
       ],
-      touch: [
-        "hip-bone",
-        "The Hip Bone: 3D printed e-ink touch screen phone",
-        "The Hip Bone is a build-it-yourself phone with a 2.9in touch e-ink screen and an on-screen keyboard, a Raspberry Pi Pico 2 brain and a 4G modem, in a 3D printed case.",
-      ],
-      vellum: [
-        "back-bone",
-        "The Back Bone: DIY phone with a 6 inch e-ink touch screen",
-        "The Back Bone is an open-source e-reader-sized phone: a 6in touch e-paper Inkplate 6PLUS with ESP32, 4G modem and a 3D printed case you print at home.",
-      ],
       glossy: [
-        "skull",
-        "The Skull: DIY 3D printed colour touch screen phone",
-        "The Skull is a build-it-yourself smartphone-style phone: a 4.3in full colour touch screen on an ESP32-S3 board with a 4G modem, in a thin 3D printed case.",
+        "back-bone",
+        "The Back Bone: DIY 3D printed colour touch screen phone",
+        "The Back Bone is a build-it-yourself smartphone-style phone: a 4.3in full colour touch screen on an ESP32-S3 board with a 4G modem, in a thin 3D printed case.",
       ],
       build: [
         "build-your-own",
@@ -66502,32 +66493,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       },
     ],
     [
-      "Hip",
-      {
-        screen: "e29",
-        brain: "pico",
-        modem: !0,
-        glue: !0,
-        audio: !0,
-        battery: !0,
-        buttons: !0,
-        caseW: 6,
-      },
-    ],
-    [
       "Back",
-      {
-        screen: "e6",
-        modem: !0,
-        glue: !0,
-        audio: !0,
-        battery: !0,
-        buttons: !0,
-        caseW: 11.2,
-      },
-    ],
-    [
-      "Skull",
       {
         screen: "lcd",
         modem: !0,
