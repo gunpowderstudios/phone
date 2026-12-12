@@ -392,6 +392,9 @@
     header p.intro-short { display: none; }
     header.introopen p.intro-short { display: block; max-width: 280px; font-size: 12px; }
   }
+  #buildThis { position: fixed; right: 24px; top: 560px; width: 248px; z-index: 4; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: #e8553d; border: 0; border-radius: 999px; padding: 13px 18px; cursor: pointer; box-shadow: 0 3px 0 #b53c28; }
+  #buildThis:hover { background: #f0624a; transform: translateY(-1px); }
+  #buildThis[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -477,6 +480,7 @@
 <button id="peekBack" hidden>Back to the workshop</button>
 <aside id="phoneCard" hidden></aside>
 
+<button id="buildThis" type="button" hidden>Let's build this?</button>
 <aside id="helpCard" aria-label="Encouragement for first-time builders" hidden>
   <button id="helpClose" type="button" aria-expanded="false" aria-label="Open or close this note" title="Open or close">&#9662;</button>
   <h3 id="helpTitle">I don't know how to build this!</h3>

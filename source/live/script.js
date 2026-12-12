@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.84";
+    LR = "v2.85";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -67860,6 +67860,22 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
   });
   du.appendChild(z2);
   { let nl = document.createElement("div"); nl.id = "ideaNow"; du.insertBefore(nl, z2); }
+  {
+    let bt = document.getElementById("buildThis"), pc = document.getElementById("phoneCard"), hc = document.getElementById("helpCard");
+    let shown = (el) => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== "none";
+    let place = () => {
+      let ok = shown(pc) && !document.body.classList.contains("working") && !document.body.classList.contains("peek") && innerWidth > 700 && (document.getElementById("partsPanel").hidden) && (document.getElementById("wirePanel").hidden);
+      bt.hidden = !ok;
+      if (!ok) return;
+      let r = (shown(hc) ? hc : pc).getBoundingClientRect();
+      if (r.bottom + 12 > innerHeight - 130) { bt.hidden = !0; return; }
+      bt.style.top = Math.round(r.bottom + 12) + "px";
+      bt.style.width = Math.round(pc.getBoundingClientRect().width) + "px";
+    };
+    setInterval(place, 300);
+    window.addEventListener("resize", place);
+    bt.addEventListener("click", () => { fu.click(); });
+  }
   function goHome() {
     for (let id of ["ideasClose", "partsClose", "wireClose", "workClose"]) {
       let b = document.getElementById(id);
