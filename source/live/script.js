@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.96";
+    LR = "v2.97";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -63686,7 +63686,17 @@ while True:
           cb.add(Di(0.25, 5.1, 0.25, "#1b1b1d", hx, n.modBottom + 2.55, 0.16)),
         );
       cb.add(Di(1.6, 0.3, 0.14, "#2a2a2c", 0, n.modCy - n.modH / 2 + 0.3, 0.1));
-      cb.add(Di(0.9, 0.5, 0.3, "#f0efe8", -1.9, n.lowC - 2.2, 0.14));
+      cb.add(
+        Di(
+          0.9,
+          0.5,
+          0.3,
+          "#f0efe8",
+          Math.max(-cw / 2 + 0.6, Math.min(cw / 2 - 0.6, -1.9)),
+          Math.max(-ch / 2 + 0.6, Math.min(ch / 2 - 0.6, n.lowC - 2.2)),
+          0.14,
+        ),
+      );
       [
         [-1, -1],
         [1, -1],
