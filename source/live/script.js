@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.98";
+    LR = "v2.99";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -67903,12 +67903,15 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     let shown = (el) => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== "none";
     let place = () => {
       let ok = shown(pc) && !document.body.classList.contains("working") && !document.body.classList.contains("peek") && innerWidth > 700 && (document.getElementById("partsPanel").hidden) && (document.getElementById("wirePanel").hidden);
-      bt.hidden = !ok;
+      let bk = document.getElementById("buyKit");
+      bt.hidden = !ok; bk.hidden = !ok;
       if (!ok) return;
       let r = (shown(hc) ? hc : pc).getBoundingClientRect();
-      if (r.bottom + 12 > innerHeight - 130) { bt.hidden = !0; return; }
+      if (r.bottom + 12 + 72 > innerHeight - 130) { bt.hidden = !0; bk.hidden = !0; return; }
       bt.style.top = Math.round(r.bottom + 12) + "px";
       bt.style.width = Math.round(pc.getBoundingClientRect().width) + "px";
+      bk.style.top = Math.round(r.bottom + 12 + bt.offsetHeight + 12) + "px";
+      bk.style.width = bt.style.width;
     };
     setInterval(place, 300);
     window.addEventListener("resize", place);
