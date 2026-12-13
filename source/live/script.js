@@ -66029,7 +66029,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
   });
   var Jh = [
       "Calls",
-      "A7682E 4G modem for texts and data. Voice calls are still being tested.",
+      "A7682E 4G modem for texts and data. Voice calls are experimental.",
     ],
     Qh = "Your own programs (MicroPython or C), not Linux.",
     k_ = {
