@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.101";
+    LR = "v2.102";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -66326,9 +66326,9 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       let t = du.querySelector(".lnk");
       t &&
         (t.textContent =
-          n === "cheap"
+          n === "cheap" && innerWidth <= 700
             ? "Case ideas \u2192"
-            : "Design your own shape \u2192");
+            : "Design your own \u2192");
     }
     (L_(),
       (document.getElementById("blurb").textContent = e.blurb),
@@ -67891,10 +67891,10 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
   du.appendChild($d);
   var z2 = document.createElement("button");
   z2.className = "lnk big";
-  z2.textContent = "Case ideas \u2192";
+  z2.textContent = innerWidth <= 700 ? "Case ideas \u2192" : "Design your own \u2192";
   z2.addEventListener("click", () => {
     let cur = v4.querySelector(".tab.on");
-    cur && cur.dataset.id !== "cheap" ? l8() : openIdeas();
+    cur && cur.dataset.id !== "cheap" || innerWidth > 700 ? l8() : openIdeas();
   });
   du.appendChild(z2);
   { let nl = document.createElement("div"); nl.id = "ideaNow"; du.insertBefore(nl, z2); }
@@ -67981,6 +67981,38 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     ideasBox.hidden = !1;
   }
   var ideaSub = { classic: "Anyone for starters?", cat: "Purrfect for beginners!", dog: "Give the dog a bone!", castle: "A rock-solid case.", bone: "Woof!", flip: "Not a five-year mission!" };
+
+  // Left-hand strip of case designs (desktop). Click one to try it on the phone.
+  {
+    let strip = document.createElement("nav");
+    strip.id = "caseStrip";
+    strip.setAttribute("aria-label", "Case designs");
+    document.body.appendChild(strip);
+    let btns = {};
+    let build = () => {
+      let th = ideaThumbs();
+      for (let k of Object.keys(jR)) {
+        if (k === "rocket" || !th[k] || btns[k]) continue;
+        let b = document.createElement("button");
+        b.type = "button"; b.title = jR[k] + ": " + (ideaSub[k] || ""); b.setAttribute("aria-label", jR[k] + " case");
+        let i = document.createElement("img"); i.src = th[k]; i.alt = ""; b.appendChild(i);
+        let s = document.createElement("span"); s.textContent = jR[k]; b.appendChild(s);
+        b.addEventListener("click", () => pu(k));
+        strip.appendChild(b); btns[k] = b;
+      }
+    };
+    let place = () => {
+      let on = innerWidth > 700 && !du.classList.contains("solo") && !document.body.classList.contains("buildmode");
+      strip.hidden = !on || !Object.keys(btns).length;
+      if (strip.hidden) return;
+      Object.keys(btns).forEach((k) => btns[k].classList.toggle("on", k === Vo));
+      let lim = du.getBoundingClientRect().top - 28;
+      strip.style.maxHeight = Math.max(90, lim - 170) + "px";
+    };
+    setTimeout(() => { try { build(); place(); } catch (e) {} }, 900);
+    setInterval(place, 400);
+    window.addEventListener("resize", place);
+  }
   document.getElementById("ideasClose").addEventListener("click", () => { ideasBox.hidden = !0; });
   ideasBox.addEventListener("click", (ev) => { ev.target === ideasBox && (ideasBox.hidden = !0); });
   Object.values(mr).forEach((n) => {
