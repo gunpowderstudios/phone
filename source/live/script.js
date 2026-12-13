@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.95";
+    LR = "v2.96";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -60584,6 +60584,7 @@ while True:
   }
   var yn = new wr(35, 1, 1, 120),
     bu = new Se(3, 2, 27),
+    buShow = new Se(12, 6, 24.5),
     b2 = new Se(23, 8, 22),
     c_ = {
       custom: 0,
@@ -60596,7 +60597,7 @@ while True:
       flip: 9,
     },
     Al = () => Math.max(1, (wn + (c_[Vo] || 0)) / 12.4);
-  yn.position.copy(bu);
+  yn.position.copy(buShow);
   var ui = new E0(yn, Kn.domElement);
   ui.enablePan = !0;
   ui.screenSpacePanning = !0;
@@ -65099,7 +65100,7 @@ while True:
       let e = document.getElementById("btnBlueprint2");
       e && (e.hidden = !n);
     }
-    ((Aa = (n ? b2 : bu).clone().multiplyScalar(Al())),
+    ((Aa = (n ? b2 : buShow).clone().multiplyScalar(Al())),
       (Ta = new Se(0, 0, 0.3)),
       (_u = performance.now()));
   }
@@ -66322,7 +66323,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     (L_(),
       (document.getElementById("blurb").textContent = e.blurb),
       wu(typeof sr < "u" && sr),
-      yn.position.copy(bu).multiplyScalar(Al()),
+      yn.position.copy(buShow).multiplyScalar(Al()),
       (ui.maxDistance = 45 * Al()),
       t1());
   }
@@ -66603,7 +66604,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       (document.getElementById("blurb").textContent = t.blurb),
       wu(Ts > 0.5 || (typeof sr < "u" && sr)),
       (n !== Hn || e !== wn) &&
-        (yn.position.copy(Ts ? b2 : bu).multiplyScalar(Al()),
+        (yn.position.copy(Ts ? b2 : buShow).multiplyScalar(Al()),
         (ui.maxDistance = 45 * Al()),
         t1()));
   }
