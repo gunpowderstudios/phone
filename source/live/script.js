@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.97";
+    LR = "v2.98";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -65680,7 +65680,7 @@ How to put a program on the phone (` +
       );
   });
   var vL =
-      "Nobody has built this phone yet, so every time below is an estimate. Stop at any stage and you still have something that works, like a treehouse: even with just a floor, you can sit in it.",
+      "This is a concept, so every time below is an estimate and may need adjusting. Stop at any stage and you still have something that works, like a treehouse: even with just a floor, you can sit in it.",
     bL = [
       [
         "Stage 1: brain, screen and keys (about 3 to 4 sessions)",
@@ -65713,7 +65713,7 @@ Safety: only charge through the charger board, never touch the battery wires tog
 5. Run the starter program: the modem should answer the AT test with OK.
 6. Connect the speaker and microphone, type a grown-up number and press CALL.
 Passed when someone answers and you can hear each other.
-Voice calls depend on your network: the UK has no 3G now, so calls use 4G Calling (VoLTE) or old 2G. This has not been tested on any phone here yet.`,
+Voice calls depend on your network: the UK has no 3G now, so calls use 4G Calling (VoLTE) or old 2G. Calling is the least certain part of this concept, so test it first.`,
       ],
       [
         "Stage 4: finish and show it off (about 1 to 2 sessions)",
@@ -65721,7 +65721,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       ],
     ],
     xL =
-      "Still being tested. These are working plans built from datasheets and shop pages, but nobody has finished one yet, so expect to find things we got wrong. You may well know a better way to make this: if you do, tell us on GitHub (github.com/gunpowderstudios/phone) and we will learn from it. Start with the Funny Bone: it is the nearest to a working phone.",
+      "A concept. These are plans built from datasheets and shop pages, so they may need adjustment as you build. You may well know a better way to make this: if you do, tell us on GitHub (github.com/gunpowderstudios/phone) and we will learn from it. Start with the Funny Bone: it is the nearest to a working phone.",
     _L = {
       cheap:
         "Funny Bone: the one we are testing first. Keypad, screen and brain are well understood. Calls are the open question (see the modem note).",
@@ -65729,7 +65729,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       standard:
         "Jaw Bone: experimental. It uses a different brain, and its pin numbers are not mapped yet, so the Pico wiring list does not apply. Build the Funny Bone first.",
       touch:
-        "Hip Bone: nearer to ready (same Pico brain as the Funny Bone) but the touch screen is untested here. Build the Funny Bone first.",
+        "Hip Bone: nearer to ready (same Pico brain as the Funny Bone) but the touch screen may need adjusting. Build the Funny Bone first.",
       vellum:
         "Back Bone: experimental. A big 6in screen board (Inkplate) with its own libraries, no starter program yet. Build the Funny Bone first.",
       glossy:
@@ -65737,7 +65737,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     };
   Object.keys(rs).forEach((n) => {
     rs[n].unshift(
-      { h: "Still being tested" },
+      { h: "A concept" },
       {
         pl: !0,
         n: "Early days",
@@ -65871,7 +65871,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
     make(
       "p",
       "bone-parts-intro",
-      "Start with the brain, screen and controls. These are learning-project plans, not a tested phone. Test mobile calling separately before buying the remaining parts.",
+      "Start with the brain, screen and controls. This is a learning-project concept, so it may need adjustment. Test mobile calling separately before buying the remaining parts.",
       Ic,
     );
     const groups = [
@@ -66680,7 +66680,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       e(
         "p",
         "bhint",
-        "Tick what you want and the parts pick themselves. You can still change any part below. These are proposed capabilities, not tested functions.",
+        "Tick what you want and the parts pick themselves. You can still change any part below. These are proposed capabilities in a concept, so they may need adjustment.",
       ));
     let i = e("div", "bwants");
     d4.forEach(([d, p, u]) => {
@@ -67505,7 +67505,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       gi(
         "p",
         "pnote",
-        "Hover a wire to light it up in the 3D view. Click its title to zoom in on it, and press Esc to zoom back out. This is a starting point from the datasheets and shop pages, not a tested design. Have an electronics engineer check it before you build.",
+        "Hover a wire to light it up in the 3D view. Click its title to zoom in on it, and press Esc to zoom back out. This is a concept built from the datasheets and shop pages, so it may need adjustment. Have an electronics engineer check it before you build.",
         Rr,
       ));
     let n = gi("div", "chips", null, Rr);
@@ -71048,7 +71048,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       }),
       (v += cardH + 6),
       C(
-        "Free and open source. This is a just-for-fun learning project. It is a starting point built from datasheets and shop pages, not a tested circuit, so check each part against its own datasheet before you switch anything on.",
+        "Free and open source. This is a just-for-fun learning project. It is a concept built from datasheets and shop pages, so it may need adjustment: check each part against its own datasheet before you switch anything on.",
         { size: 8.8, color: d },
       ),
       O("Before you start"),
@@ -71640,7 +71640,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         { size: 10 },
       ),
       C(
-        "Good to know: The Bone Phone is a learning project, not a certified phone. It cannot be relied on for emergency calls, and the code is free to use under the MIT licence. Brand names belong to their owners and are used only to say which parts fit. It is still being tested: nobody has finished one of these phones yet, and voice calls depend on your network and modem. If you know a better way to make this, tell us at github.com/gunpowderstudios/phone.",
+        "Good to know: The Bone Phone is a learning project, not a certified phone. It cannot be relied on for emergency calls, and the code is free to use under the MIT licence. Brand names belong to their owners and are used only to say which parts fit. It is a concept, so it may need adjustment, and voice calls depend on your network and modem. If you know a better way to make this, tell us at github.com/gunpowderstudios/phone.",
         { size: 8.5, color: d },
       ),
       G(
