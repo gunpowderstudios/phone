@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.99";
+    LR = "v2.100";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -71805,10 +71805,7 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
         let r = document.getElementById("phoneCard"),
           s = (r && !r.hidden ? r.getBoundingClientRect().bottom : 78) + 14;
         ((n.style.top = s + "px"),
-          n.classList.remove("nofit"),
-          !n.hidden &&
-            s + n.offsetHeight > window.innerHeight - 110 &&
-            n.classList.add("nofit"),
+          (n.style.maxHeight = Math.max(110, window.innerHeight - s - 100) + "px"),
           _2());
       };
       ((window.__helpPlace = i),
