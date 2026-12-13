@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.94";
+    LR = "v2.95-carrier";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -63673,6 +63673,54 @@ while True:
           3.9,
         ));
     }
+    {
+      // CARRIER BOARD: one printed circuit board the modules plug into (the "Lego base plate")
+      let cb = new On(),
+        cw = Math.max(3, Hn - 0.9),
+        ch = Math.max(5, wn - 1.1),
+        cg = new Us({ color: "#d8b45a", metalness: 0.6, roughness: 0.35 });
+      cb.add(Di(cw, ch, 0.08, "#17713f", 0, 0, 0, { roughness: 0.55 }));
+      if (!n.integrated)
+        [-0.95, 0.95].forEach((hx) =>
+          cb.add(Di(0.25, 5.1, 0.25, "#1b1b1d", hx, n.modBottom + 2.55, 0.16)),
+        );
+      cb.add(Di(1.6, 0.3, 0.14, "#2a2a2c", 0, n.modCy - n.modH / 2 + 0.3, 0.1));
+      cb.add(Di(0.9, 0.5, 0.3, "#f0efe8", -1.9, n.lowC - 2.2, 0.14));
+      [
+        [-1, -1],
+        [1, -1],
+        [-1, 1],
+        [1, 1],
+      ].forEach(([sx, sy]) => {
+        let sc = new Xt(new xh(0.16, 20), cg);
+        (sc.position.set(sx * (cw / 2 - 0.3), sy * (ch / 2 - 0.3), 0.045),
+          cb.add(sc));
+      });
+      [
+        [-0.7, (n.modBottom + n.lowC) / 2, 0.04, Math.abs(n.modBottom - n.lowC)],
+        [0.7, (n.modBottom + n.lowC) / 2 - 0.4, 0.04, Math.abs(n.modBottom - n.lowC) + 0.8],
+        [-1.1, n.lowC, Math.abs(-1.1 + 1.45) + 0.7, 0.04],
+      ].forEach(([tx, ty, tw, th]) =>
+        cb.add(Di(tw, th, 0.012, "#2fa863", tx, ty, 0.044)),
+      );
+      let tl = t4(2.4, 0.4, (E, L, G) => {
+        ((E.fillStyle = "#f2f2ee"),
+          (E.font = "bold 34px Arial"),
+          (E.textAlign = "center"),
+          (E.textBaseline = "middle"),
+          E.fillText("BONE BOARD", L / 2, G / 2));
+      });
+      (tl.position.set(0, -ch / 2 + 0.7, 0.048), cb.add(tl));
+      Tn.carrier = cb;
+      As(
+        cb,
+        -0.14,
+        -1.6,
+        "Carrier board (everything plugs into this)",
+        [-cw / 2 + 0.2, -ch * 0.3],
+        4,
+      );
+    }
     if (
       (n.shift &&
         Object.entries(n.shift).forEach(([E, [L, G]]) => {
@@ -63695,6 +63743,7 @@ while True:
         };
       (L("display", E.screen),
         L("pico", n.integrated ? E.screen : E.brain),
+        L("carrier", E.brain || E.modem || E.battery),
         L("keys", E.keypad),
         L("modem", E.modem),
         L("spk", E.audio),
@@ -65581,6 +65630,18 @@ while True:
       },
     };
   go.foot = go.cheap;
+  {
+    // carrier board entry: first item of the parts list on every ready-made model
+    const cbPart = {
+      k: "carrier",
+      n: "Carrier board: the base plate that everything plugs into",
+      note: "One printed circuit board, like the base plate in a Lego set. The brain pushes onto two rows of socket pins, the modem, charger, speaker, microphone, battery and keypad plug into their own connectors, and the screen clips in with its ribbon cable. The wires on the Wiring page are printed on the board as copper tracks, so there is nothing to solder or get wrong. This is a plan for a kit: the board still has to be designed and made, see carrier-board/README.md in the project on GitHub. Until then, wire it by hand as shown on the Wiring page.",
+      l: [],
+    };
+    ["cheap", "foot", "standard", "glossy"].forEach((m) => {
+      rs[m] && rs[m].splice(1, 0, cbPart);
+    });
+  }
   Object.keys(rs).forEach((n) => {
     let e = go[n];
     e &&
