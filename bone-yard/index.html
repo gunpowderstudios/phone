@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bone Yard | The Bone Phone</title>
+<meta name="description" content="Cool things to plug into your Bone Phone: radio, GPS, lights, sensors and more. Ideas to try for young makers.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thebonephone.co.uk/bone-yard/">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<meta name="theme-color" content="#ebe8df">
+<style>
+  /* LAYOUT AND LOOK: edit freely. The words live in items.json. */
+  :root { --ink: #232321; --mute: #5f5f58; --line: #d9d5c8; --bg: #ebe8df; --accent: #e8553d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 22px 64px; }
+  .back { font-size: 14px; color: var(--ink); }
+  h1 { font-size: 40px; margin: 14px 0 6px; letter-spacing: -.02em; }
+  .lead { color: var(--mute); max-width: 640px; margin: 0 0 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .chips button { font: inherit; font-size: 14px; color: var(--ink); background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .card { background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { font-size: 21px; margin: 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--mute); }
+  .card p { margin: 0; }
+  .meta { margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--mute); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .watch { font-size: 14px; background: #fff7d6; border-radius: 10px; padding: 8px 10px; }
+  .level { align-self: flex-start; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: #e6f1e6; }
+  .level.Harder { background: #f6e0da; }
+  .card a.shop { margin-top: auto; align-self: flex-start; font-weight: 700; color: #fff; background: var(--accent); text-decoration: none; border-radius: 999px; padding: 9px 16px; box-shadow: 0 3px 0 #b53c28; }
+  .notes { margin: 34px 0 0; padding: 18px 22px; background: rgba(255,255,255,.6); border: 1px solid var(--line); border-radius: 16px; }
+  .notes h2 { margin: 0 0 8px; font-size: 18px; }
+  .notes ul { margin: 0; padding-left: 20px; color: var(--mute); }
+  footer { margin-top: 28px; font-size: 14px; color: var(--mute); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/">&larr; Back to The Bone Phone</a>
+<h1>The Bone Yard</h1>
+<p class="lead" id="intro"></p>
+<div class="chips" id="chips" role="tablist" aria-label="Filter by group"></div>
+<div class="grid" id="grid"></div>
+<section class="notes"><h2>Before you buy</h2><ul id="notes"></ul></section>
+<footer><a href="/">The Bone Phone</a> &middot; <a href="/licence/">MIT licence</a></footer>
+</main>
+<script>
+(function () {
+  var D, group = "All";
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function show() {
+    var grid = document.getElementById("grid"); grid.textContent = "";
+    D.items.forEach(function (it) {
+      if (group !== "All" && it.group !== group) return;
+      var c = el("article", "card");
+      c.appendChild(el("span", "tag", it.group));
+      c.appendChild(el("h2", "", it.name));
+      c.appendChild(el("span", "level " + it.level.split(" ")[0], it.level));
+      c.appendChild(el("p", "", it.blurb));
+      var ul = el("ul", "meta"), a = el("li"), b = el("li");
+      a.appendChild(el("b", "", "Wires: ")); a.appendChild(document.createTextNode(it.wires));
+      b.appendChild(el("b", "", "Fits: ")); b.appendChild(document.createTextNode(it.fits));
+      ul.appendChild(a); ul.appendChild(b); c.appendChild(ul);
+      c.appendChild(el("p", "watch", "Watch out: " + it.watch));
+      var l = el("a", "shop", it.link.label); l.href = it.link.url; l.target = "_blank"; l.rel = "noopener"; c.appendChild(l);
+      grid.appendChild(c);
+    });
+  }
+  function chips() {
+    var box = document.getElementById("chips"); box.textContent = "";
+    ["All"].concat(D.groups).forEach(function (g) {
+      var b = el("button", g === group ? "on" : "", g); b.type = "button";
+      b.addEventListener("click", function () { group = g; chips(); show(); });
+      box.appendChild(b);
+    });
+  }
+  fetch("items.json").then(function (r) { return r.json(); }).then(function (d) {
+    D = d;
+    document.getElementById("intro").textContent = d.intro;
+    var n = document.getElementById("notes"); d.notes.forEach(function (t) { n.appendChild(el("li", "", t)); });
+    chips(); show();
+  });
+})();
+</script>
+</body>
+</html>

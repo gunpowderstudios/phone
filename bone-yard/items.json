@@ -1,0 +1,112 @@
+{
+  "intro": "Cool things to plug into your Bone Phone. Pick one, check it fits, and have a go. Every card is an idea to try, so expect to tweak things.",
+  "notes": [
+    "Plain links to shops. Prices change, so check the shop before you buy.",
+    "Ask a grown-up to check wiring before power goes on, and never connect a part you are unsure about.",
+    "Many parts share the same two wires (called I2C). Two parts with the same address cannot share, so add them one at a time.",
+    "Listening is fine, but do not build anything that transmits radio signals. That can need a licence."
+  ],
+  "groups": ["Radio", "Where am I?", "Lights", "Sound and touch", "Sensors", "Signal"],
+  "items": [
+    {
+      "name": "FM radio",
+      "group": "Radio",
+      "blurb": "Turn your phone into a pocket radio. A small chip listens to the airwaves and sends the sound to your speaker or headphones.",
+      "level": "Easy solder",
+      "wires": "2 wires (I2C), plus sound out",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "Listen only. It needs a bit of wire as an aerial, and headphones can work better than the little speaker.",
+      "link": { "label": "ScoutMakes FM Radio Board at The Pi Hut", "url": "https://thepihut.com/products/scoutmakes-fm-radio-board-stemma-qt-qwiic" }
+    },
+    {
+      "name": "GPS",
+      "group": "Where am I?",
+      "blurb": "Like a tiny satellite spotter. It listens to satellites high above and works out where you are, how fast you are going, and the time.",
+      "level": "Easy solder",
+      "wires": "2 wires (I2C) or 2 wires (serial)",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "It has its own built-in aerial and no socket for a bigger one, so it works best near a window or outside.",
+      "link": { "label": "PA1010D GPS Breakout at The Pi Hut", "url": "https://thepihut.com/products/pa1010d-gps-breakout" }
+    },
+    {
+      "name": "Rainbow lights",
+      "group": "Lights",
+      "blurb": "Tiny coloured lights you can set one by one. Make a glowing back, a ringing light, or a message light that blinks when a text arrives.",
+      "level": "Easy solder",
+      "wires": "1 data wire, plus power",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "They are bright and use more battery. Start with just two or three.",
+      "link": { "label": "Search \"NeoPixel\" at The Pi Hut", "url": "https://thepihut.com/search?q=neopixel" }
+    },
+    {
+      "name": "Buzzer",
+      "group": "Sound and touch",
+      "blurb": "A little beeper for your own ringtone. Change the pitch and the pattern and you can play a tune.",
+      "level": "Plug-in",
+      "wires": "1 wire, plus ground",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "Choose a small piezo buzzer made for 3.3 volts.",
+      "link": { "label": "Search \"piezo buzzer\" at The Pi Hut", "url": "https://thepihut.com/search?q=piezo+buzzer" }
+    },
+    {
+      "name": "Buzzing motor",
+      "group": "Sound and touch",
+      "blurb": "The shaky motor inside a normal phone. Your phone buzzes in your pocket when someone calls.",
+      "level": "Harder",
+      "wires": "1 wire, plus a driver board",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "Do not wire a motor straight to the brain. It needs a small driver board or a transistor between them.",
+      "link": { "label": "Search \"vibration motor\" at The Pi Hut", "url": "https://thepihut.com/search?q=vibration+motor" }
+    },
+    {
+      "name": "Weather sensor",
+      "group": "Sensors",
+      "blurb": "Measures how warm it is, how damp the air is and the air pressure. Show the weather on your screen.",
+      "level": "Easy solder",
+      "wires": "2 wires (I2C)",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "The phone's own warmth can make it read a bit high, so keep it away from the battery.",
+      "link": { "label": "Search \"BME280\" at The Pi Hut", "url": "https://thepihut.com/search?q=bme280" }
+    },
+    {
+      "name": "Light sensor",
+      "group": "Sensors",
+      "blurb": "Knows if it is bright or dark. Dim the screen at night, or switch on a light when it gets dark.",
+      "level": "Easy solder",
+      "wires": "2 wires (I2C)",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "It needs a small window in the case so it can see out.",
+      "link": { "label": "Search \"light sensor\" at The Pi Hut", "url": "https://thepihut.com/search?q=light+sensor" }
+    },
+    {
+      "name": "Shake sensor",
+      "group": "Sensors",
+      "blurb": "Feels movement and tilt. Wake the phone when you pick it up, or count your steps.",
+      "level": "Easy solder",
+      "wires": "2 wires (I2C)",
+      "fits": "Funny, Hip, Jaw",
+      "watch": "Look for one called an accelerometer. Check its I2C address does not match another part.",
+      "link": { "label": "Search \"accelerometer\" at The Pi Hut", "url": "https://thepihut.com/search?q=accelerometer" }
+    },
+    {
+      "name": "Better aerial",
+      "group": "Signal",
+      "blurb": "A stronger 4G aerial for the modem, so calls and texts work in more places.",
+      "level": "Plug-in",
+      "wires": "A small snap-on aerial plug",
+      "fits": "Any model with the 4G modem",
+      "watch": "It is for the 4G modem only, and the plug must match the modem. Check before you buy.",
+      "link": { "label": "Search \"4G LTE antenna\" at The Pi Hut", "url": "https://thepihut.com/search?q=4g+lte+antenna" }
+    },
+    {
+      "name": "Louder speaker",
+      "group": "Sound and touch",
+      "blurb": "A tiny amplifier and a bigger speaker for music and louder calls.",
+      "level": "Harder",
+      "wires": "Power, ground and sound wires",
+      "fits": "Funny, Hip (needs a thicker case)",
+      "watch": "A bigger speaker needs more room, so the case may need to be thicker.",
+      "link": { "label": "Search \"mini speaker amplifier\" at The Pi Hut", "url": "https://thepihut.com/search?q=speaker+amplifier" }
+    }
+  ]
+}
