@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.105";
+    LR = "v2.106";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -66027,6 +66027,11 @@ Voice calls depend on your network: the UK has no 3G now, so calls use 4G Callin
       e.addEventListener("click", () => F2(n.id)),
       v4.appendChild(e));
   });
+  {
+    let by = document.createElement("a");
+    ((by.className = "tab yard"), (by.href = "/bone-yard/"), (by.textContent = "The Bone Yard"));
+    v4.appendChild(by);
+  }
   var Jh = [
       "Calls",
       "A7682E 4G modem for texts and data. Voice calls are experimental.",

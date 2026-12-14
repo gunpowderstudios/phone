@@ -22,6 +22,7 @@
   .chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
   .card { background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card img.pic { width: 100%; height: auto; border-radius: 12px; display: block; }
   .card h2 { font-size: 21px; margin: 0; }
   .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--mute); }
   .card p { margin: 0; }
@@ -57,6 +58,7 @@
     D.items.forEach(function (it) {
       if (group !== "All" && it.group !== group) return;
       var c = el("article", "card");
+      if (it.image) { var im = el("img", "pic"); im.src = it.image; im.alt = ""; im.loading = "lazy"; c.appendChild(im); }
       c.appendChild(el("span", "tag", it.group));
       c.appendChild(el("h2", "", it.name));
       c.appendChild(el("span", "level " + it.level.split(" ")[0], it.level));

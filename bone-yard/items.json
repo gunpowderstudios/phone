@@ -6,7 +6,14 @@
     "Many parts share the same two wires (called I2C). Two parts with the same address cannot share, so add them one at a time.",
     "Listening is fine, but do not build anything that transmits radio signals. That can need a licence."
   ],
-  "groups": ["Radio", "Where am I?", "Lights", "Sound and touch", "Sensors", "Signal"],
+  "groups": [
+    "Radio",
+    "Where am I?",
+    "Lights",
+    "Sound and touch",
+    "Sensors",
+    "Signal"
+  ],
   "items": [
     {
       "name": "FM radio",
@@ -16,7 +23,11 @@
       "wires": "2 wires (I2C), plus sound out",
       "fits": "Funny, Hip, Jaw",
       "watch": "Listen only. It needs a bit of wire as an aerial, and headphones can work better than the little speaker.",
-      "link": { "label": "ScoutMakes FM Radio Board at The Pi Hut", "url": "https://thepihut.com/products/scoutmakes-fm-radio-board-stemma-qt-qwiic" }
+      "link": {
+        "label": "ScoutMakes FM Radio Board at The Pi Hut",
+        "url": "https://thepihut.com/products/scoutmakes-fm-radio-board-stemma-qt-qwiic"
+      },
+      "image": "img/fm-radio.svg"
     },
     {
       "name": "GPS",
@@ -26,7 +37,11 @@
       "wires": "2 wires (I2C) or 2 wires (serial)",
       "fits": "Funny, Hip, Jaw",
       "watch": "It has its own built-in aerial and no socket for a bigger one, so it works best near a window or outside.",
-      "link": { "label": "PA1010D GPS Breakout at The Pi Hut", "url": "https://thepihut.com/products/pa1010d-gps-breakout" }
+      "link": {
+        "label": "PA1010D GPS Breakout at The Pi Hut",
+        "url": "https://thepihut.com/products/pa1010d-gps-breakout"
+      },
+      "image": "img/gps.svg"
     },
     {
       "name": "Rainbow lights",
@@ -36,7 +51,11 @@
       "wires": "1 data wire, plus power",
       "fits": "Funny, Hip, Jaw",
       "watch": "They are bright and use more battery. Start with just two or three.",
-      "link": { "label": "Search \"NeoPixel\" at The Pi Hut", "url": "https://thepihut.com/search?q=neopixel" }
+      "link": {
+        "label": "Search \"NeoPixel\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=neopixel"
+      },
+      "image": "img/rainbow-lights.svg"
     },
     {
       "name": "Buzzer",
@@ -46,7 +65,11 @@
       "wires": "1 wire, plus ground",
       "fits": "Funny, Hip, Jaw",
       "watch": "Choose a small piezo buzzer made for 3.3 volts.",
-      "link": { "label": "Search \"piezo buzzer\" at The Pi Hut", "url": "https://thepihut.com/search?q=piezo+buzzer" }
+      "link": {
+        "label": "Search \"piezo buzzer\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=piezo+buzzer"
+      },
+      "image": "img/buzzer.svg"
     },
     {
       "name": "Buzzing motor",
@@ -56,7 +79,11 @@
       "wires": "1 wire, plus a driver board",
       "fits": "Funny, Hip, Jaw",
       "watch": "Do not wire a motor straight to the brain. It needs a small driver board or a transistor between them.",
-      "link": { "label": "Search \"vibration motor\" at The Pi Hut", "url": "https://thepihut.com/search?q=vibration+motor" }
+      "link": {
+        "label": "Search \"vibration motor\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=vibration+motor"
+      },
+      "image": "img/buzzing-motor.svg"
     },
     {
       "name": "Weather sensor",
@@ -66,7 +93,11 @@
       "wires": "2 wires (I2C)",
       "fits": "Funny, Hip, Jaw",
       "watch": "The phone's own warmth can make it read a bit high, so keep it away from the battery.",
-      "link": { "label": "Search \"BME280\" at The Pi Hut", "url": "https://thepihut.com/search?q=bme280" }
+      "link": {
+        "label": "Search \"BME280\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=bme280"
+      },
+      "image": "img/weather-sensor.svg"
     },
     {
       "name": "Light sensor",
@@ -76,7 +107,11 @@
       "wires": "2 wires (I2C)",
       "fits": "Funny, Hip, Jaw",
       "watch": "It needs a small window in the case so it can see out.",
-      "link": { "label": "Search \"light sensor\" at The Pi Hut", "url": "https://thepihut.com/search?q=light+sensor" }
+      "link": {
+        "label": "Search \"light sensor\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=light+sensor"
+      },
+      "image": "img/light-sensor.svg"
     },
     {
       "name": "Shake sensor",
@@ -86,7 +121,11 @@
       "wires": "2 wires (I2C)",
       "fits": "Funny, Hip, Jaw",
       "watch": "Look for one called an accelerometer. Check its I2C address does not match another part.",
-      "link": { "label": "Search \"accelerometer\" at The Pi Hut", "url": "https://thepihut.com/search?q=accelerometer" }
+      "link": {
+        "label": "Search \"accelerometer\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=accelerometer"
+      },
+      "image": "img/shake-sensor.svg"
     },
     {
       "name": "Better aerial",
@@ -96,7 +135,11 @@
       "wires": "A small snap-on aerial plug",
       "fits": "Any model with the 4G modem",
       "watch": "It is for the 4G modem only, and the plug must match the modem. Check before you buy.",
-      "link": { "label": "Search \"4G LTE antenna\" at The Pi Hut", "url": "https://thepihut.com/search?q=4g+lte+antenna" }
+      "link": {
+        "label": "Search \"4G LTE antenna\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=4g+lte+antenna"
+      },
+      "image": "img/better-aerial.svg"
     },
     {
       "name": "Louder speaker",
@@ -106,7 +149,11 @@
       "wires": "Power, ground and sound wires",
       "fits": "Funny, Hip (needs a thicker case)",
       "watch": "A bigger speaker needs more room, so the case may need to be thicker.",
-      "link": { "label": "Search \"mini speaker amplifier\" at The Pi Hut", "url": "https://thepihut.com/search?q=speaker+amplifier" }
+      "link": {
+        "label": "Search \"mini speaker amplifier\" at The Pi Hut",
+        "url": "https://thepihut.com/search?q=speaker+amplifier"
+      },
+      "image": "img/louder-speaker.svg"
     }
   ]
 }
