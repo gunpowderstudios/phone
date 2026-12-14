@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.103";
+    LR = "v2.104";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -64789,8 +64789,8 @@ while True:
             buf: new Float32Array(r.fftSize),
             t0: performance.now(),
           }),
-          t.gain.setValueAtTime(0.9, i),
-          t.gain.setValueAtTime(0.9, i + 3.6),
+          t.gain.setValueAtTime(0.72, i),
+          t.gain.setValueAtTime(0.72, i + 3.6),
           t.gain.linearRampToValueAtTime(0, i + 5.2),
           e.start(i, 0, 5.3),
           (kd = { src: e, g: t }));
