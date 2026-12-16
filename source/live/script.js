@@ -60472,7 +60472,7 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.106";
+    LR = "v2.107";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
@@ -65038,6 +65038,7 @@ while True:
       }
       url = u.toString();
       if (Vo === "flip" && /(^|\.)thebonephone\.co\.uk$/.test(location.hostname)) { const c2 = u.searchParams.get("colour"); url = location.origin + "/the-scotty/" + (c2 ? "?colour=" + encodeURIComponent(c2) : ""); }
+      else if (Vo !== "custom" && Vo !== "flip" && /(^|\.)thebonephone\.co\.uk$/.test(location.hostname) && !u.searchParams.get("case")) { const sl = (location.hash || "").slice(1); if (["funny-bone", "hip-bone", "jaw-bone", "back-bone", "build-your-own"].includes(sl)) { const c3 = u.searchParams.get("colour"); url = location.origin + "/" + sl + "/" + (c3 ? "?colour=" + encodeURIComponent(c3) : ""); } }
     } catch {}
     try {
       if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({ title: document.title, url }); return; }

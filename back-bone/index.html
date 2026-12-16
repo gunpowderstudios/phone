@@ -3,26 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Back Bone: DIY 3D printed colour touch screen phone | The Bone Phone</title>
-<meta name="description" content="The Back Bone is a build-it-yourself smartphone-style phone: a 4.3in full colour touch screen on an ESP32-S3 board with a 4G modem, in a thin 3D printed case.">
+<title>The Back Bone | The Bone Phone</title>
+<meta name="description" content=" DIY 3D printed colour touch screen phone:Build your own smartphone-style phone with a colour touch screen in a thin 3D printed case.">
 <link rel="canonical" href="https://thebonephone.co.uk/back-bone/">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <meta name="theme-color" content="#ebe8df">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Bone Phone">
-<meta property="og:title" content="The Back Bone: DIY 3D printed colour touch screen phone">
-<meta property="og:description" content="The Back Bone is a build-it-yourself smartphone-style phone: a 4.3in full colour touch screen on an ESP32-S3 board with a 4G modem, in a thin 3D printed case.">
+<meta property="og:title" content="The Back Bone">
+<meta property="og:description" content=" DIY 3D printed colour touch screen phone:Build your own smartphone-style phone with a colour touch screen in a thin 3D printed case.">
 <meta property="og:url" content="https://thebonephone.co.uk/back-bone/">
 <meta property="og:image" content="https://thebonephone.co.uk/og-back-bone.png">
-<meta property="og:image:alt" content="The Back Bone: a colour touch screen 3D printed DIY phone">
+<meta property="og:image:alt" content="The Back Bone">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Back Bone: DIY 3D printed colour touch screen phone">
-<meta name="twitter:description" content="The Back Bone is a build-it-yourself smartphone-style phone: a 4.3in full colour touch screen on an ESP32-S3 board with a 4G modem, in a thin 3D printed case.">
+<meta name="twitter:title" content="The Back Bone">
+<meta name="twitter:description" content=" DIY 3D printed colour touch screen phone:Build your own smartphone-style phone with a colour touch screen in a thin 3D printed case.">
 <meta name="twitter:image" content="https://thebonephone.co.uk/og-back-bone.png">
 <meta http-equiv="refresh" content="1;url=/#back-bone">
-<script>location.replace("/#back-bone");</script>
+<script>
+(function () {
+  var c = new URLSearchParams(location.search).get("colour");
+  location.replace("/" + (c ? "?colour=" + encodeURIComponent(c) : "") + "#back-bone");
+})();
+</script>
 </head>
 <body style="font:17px system-ui,sans-serif;background:#ebe8df;color:#232321;padding:24px">
 <p>Opening The Back Bone… <a href="/#back-bone">Tap here if nothing happens.</a></p>
