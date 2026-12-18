@@ -60472,13 +60472,13 @@ while True:
     time.sleep_ms(20)
 `;
   var hu = "The Bone Phone",
-    LR = "v2.108";
+    LR = "v2.109";
   document.title =
     hu + " \xA9 - Design and build your own phone and print it at home";
   document.getElementById("title").innerHTML =
     hu +
     document.getElementById("boneSvg").innerHTML +
-    '<span class="copy">\xA9</span><span class="byo">Build your own phone!</span>';
+    '<span class="copy">\xA9</span>';
   document.getElementById("ver").textContent = LR;
   var l_ = "\xA3",
     R2 = !1,

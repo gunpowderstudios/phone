@@ -303,7 +303,7 @@
   body.working #phoneCard { display: none !important; }
   @media (min-width: 701px) { #shapes { top: auto; bottom: 110px; transform: none; } }
   @media (max-width: 700px) { body:not(.buildmode) #phoneCard { display: none !important; } body.buildmode #phoneCard[hidden], body.working #phoneCard, body:has(#partsPanel:not([hidden])) #phoneCard, body:has(#wirePanel:not([hidden])) #phoneCard { display: none !important; } }
-  h1 .byo { font-size: .5em; font-weight: 600; font-style: italic; display: block; margin: 2px 0 0; color: var(--mute); white-space: nowrap; }
+  header h2.byo { font-size: 13px; font-weight: 600; font-style: italic; margin: 2px 0 0; color: var(--mute); white-space: nowrap; }
   h1 .copy, #gate h2 .copy { font-size: .48em; font-weight: 500; vertical-align: super; margin-left: 3px; color: var(--mute); }
   #btnCog { position: fixed; right: 84px; top: 15px; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--line);
     background: rgba(255,255,255,.75); color: var(--mute); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 6; }
@@ -418,6 +418,7 @@
 <div id="pintags"></div>
 <header>
   <h1 id="title">The Bone Phone</h1>
+  <h2 class="byo">Build your own phone!</h2>
   <p class="strap">No tracking. &nbsp;No socials. DUMB by design</p>
   <button id="btnIntro" aria-expanded="false">About this project &#9662;</button>
   <p class="intro-short">A free, open-source learning project. Choose your phone’s features, source the parts, design and 3D print your own case, and learn how it all works. An experimental DIY phone concept.</p>
